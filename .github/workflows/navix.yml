@@ -19,3 +19,8 @@ jobs:
           name: NaviX-iOS17
           path: NaviX/NaviX.ipa
           if-no-files-found: error
+      - run: bash NaviX/smoke.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simulator
+          path: NaviX/screen.png
