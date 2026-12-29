@@ -31,6 +31,15 @@ struct Place: Codable, Identifiable {
     var walking:Bool { mode == 1 }
     let wrist = Wrist()
     @Published var warning = ""
+    let roads = RoadIndex()
+    @Published var roadLimit = 0
+    private var pendingLimit = 0
+    private var spokenLimit = 0
+    private var lastLimitVoice = Date.distantPast
+    func clearLimit() {
+        pendingLimit = 0
+        roadLimit = 0
+    }
     var lastPush = Date.distantPast
     var lastAlert = Date.distantPast
     var announced = Set<Int>()
@@ -39,6 +48,7 @@ struct Place: Codable, Identifiable {
     }
     struct Camera: Codable, Identifiable {
         let id:Int
+        let label:String?
         let lat,lon:Double
         var point: CLLocationCoordinate2D { .init(latitude:lat,longitude:lon) }
     }
@@ -55,7 +65,15 @@ struct Place: Codable, Identifiable {
     func checkSafety(_ p:CLLocation) {
         let speed = Int(max(0,p.speed)*3.6)
         var messages = [String]()
-        if !walking && limit > 0 && speed > limit { messages.append("Vượt ngưỡng \(limit) km/h") }
+        let candidate = walking ? 0 : roads.lookup(p,scooter:mode == 2)
+        roadLimit = pendingLimit == candidate ? candidate : 0
+        pendingLimit = candidate
+        let personal = limit > 0 && (roadLimit == 0 || limit < roadLimit)
+        let threshold = personal ? limit : roadLimit
+        if !walking && threshold > 0 && speed > threshold {
+            let title = personal ? "Vượt ngưỡng cá nhân" : "Vượt mức trên bản đồ"
+            messages.append("\(title) \(threshold) km/h")
+        }
         var nearby = Set<Int>()
         if !walking {
             for cam in cameras {
@@ -65,8 +83,9 @@ struct Place: Codable, Identifiable {
                 let dx = (cam.lon-p.coordinate.longitude)*cos(p.coordinate.latitude * .pi/180)
                 let bearing = atan2(dx,cam.lat-p.coordinate.latitude)
                 if p.course >= 0 && p.speed > 2 && cos(bearing-p.course * .pi/180) < 0.6 { continue }
-                messages.append("Camera gần đây · \(Int(dist)) m")
-                if announced.insert(cam.id).inserted { say("Chú ý camera gần đây") }
+                let title = cam.label ?? "Camera đã lưu"
+                messages.append("\(title) · \(Int(dist)) m")
+                if announced.insert(cam.id).inserted { say("Chú ý, " + title + " cách khoảng \(Int(dist)) mét") }
                 break
             }
         }
@@ -74,11 +93,18 @@ struct Place: Codable, Identifiable {
         warning = messages.joined(separator:" • ")
         if warning.hasPrefix("Vượt") && Date().timeIntervalSince(lastAlert)>25 && !speaker.isSpeaking {
             lastAlert = Date()
-            say("Hãy giảm tốc độ")
+            let label = personal ? "ngưỡng cá nhân" : "giới hạn theo bản đồ"
+            say("Bạn đang vượt " + label + " \(threshold) ki lô mét một giờ. Hãy giảm tốc độ.")
+        } else if messages.isEmpty && roadLimit > 0 && !speaker.isSpeaking &&
+                    spokenLimit != roadLimit && Date().timeIntervalSince(lastLimitVoice)>12 {
+            spokenLimit = roadLimit
+            lastLimitVoice = Date()
+            say("Giới hạn theo bản đồ, \(roadLimit) ki lô mét một giờ.")
         }
         if Date().timeIntervalSince(lastPush)>3 {
             lastPush = Date()
-            wrist.send(instruction,"\(Int(next)) m · \(speed) km/h",warning)
+            let badge = roadLimit > 0 ? " · GH \(roadLimit)" : ""
+            wrist.send(instruction,"\(Int(next)) m · \(speed) km/h"+badge,warning)
         }
     }
     @Published var active = false
@@ -211,6 +237,8 @@ struct Place: Codable, Identifiable {
         pending?.cancel()
         speaker.stopSpeaking(at:.immediate)
         active = false
+        clearLimit()
+        spokenLimit = 0
         warning = ""
         announced.removeAll()
         wrist.send("Đã dừng")
@@ -223,11 +251,12 @@ struct Place: Codable, Identifiable {
         camera = .userLocation(fallback:.automatic)
     }
     func update(_ p: CLLocation) {
+        if p.horizontalAccuracy < 0 || p.horizontalAccuracy >= 35 { clearLimit(); warning = "" }
         guard p.horizontalAccuracy >= 0, p.horizontalAccuracy < 65, abs(p.timestamp.timeIntervalSinceNow) < 20 else { return }
         if fix == nil { camera = .userLocation(fallback:.automatic); notice = "" }
         fix = p
         guard active, let route, let target, p.horizontalAccuracy < 35 else { return }
-        defer { if active { checkSafety(p) } }
+
         let point = MKMapPoint(p.coordinate)
         let line = route.polyline
         let pts = line.points()
@@ -243,6 +272,7 @@ struct Place: Codable, Identifiable {
             total += length
         }
         if best > (walking ? 45 : 75) {
+            clearLimit(); warning = ""
             misses += 1
             if misses >= 3 && !busy && Date().timeIntervalSince(lastAttempt) > 20 {
                 say("Đang tìm lại tuyến")
@@ -251,6 +281,7 @@ struct Place: Codable, Identifiable {
             return
         }
         misses = 0
+        if best <= 25 { checkSafety(p) } else { clearLimit(); warning = "" }
         let traveled = progress / max(total,1) * route.distance
         remaining = max(0,route.distance-traveled)
         if remaining < 28 && point.distance(to:MKMapPoint(target.point)) < 55 {
@@ -362,5 +393,57 @@ final class Wrist: NSObject, WCSessionDelegate {
         let msg:[String:Any] = ["text":text,"detail":detail,"warning":warning,"time":Date().timeIntervalSince1970]
         try? WCSession.default.updateApplicationContext(msg)
         if WCSession.default.isReachable { WCSession.default.sendMessage(msg,replyHandler:nil) }
+    }
+}
+
+// Sorted by starting latitude. Each record spans at most 1,202 microdegrees.
+struct RoadIndex {
+    init(bytes:Data) { data = bytes }
+    let data:Data
+    init() {
+        if let url = Bundle.main.url(forResource:"speeds",withExtension:"bin"),
+           let file = try? Data(contentsOf:url,options:.mappedIfSafe), file.count % 20 == 0 {
+            data = file
+        } else { data = Data() }
+    }
+    func lookup(_ p:CLLocation, scooter:Bool) -> Int {
+        guard p.horizontalAccuracy <= 15, p.course >= 0, p.speed >= 2,
+              p.courseAccuracy >= 0, p.courseAccuracy < 35 else { return 0 }
+        let y = p.coordinate.latitude * 1e6
+        let x = p.coordinate.longitude * 1e6
+        let east = cos(p.coordinate.latitude * .pi/180) * 0.11132
+        let angle = p.course * .pi/180
+        let hx = sin(angle), hy = cos(angle)
+        return data.withUnsafeBytes { (buf:UnsafeRawBufferPointer) -> Int in
+            func value(_ i:Int) -> Double {
+                Double(Int32(littleEndian:buf.loadUnaligned(fromByteOffset:i,as:Int32.self)))
+            }
+            var lo = 0, hi = buf.count/20
+            while lo < hi {
+                let m = (lo+hi)/2
+                if value(20*m) < y-1400 { lo = m+1 } else { hi = m }
+            }
+            var best = 1e9, answer = 0
+            var candidates = [(Double,Int)]()
+            for i in stride(from:20*lo,to:buf.count,by:20) {
+                let lat = value(i)
+                if lat > y+1400 { break }
+                let lon = value(i+4)
+                if abs(lon-x)>1500 { continue }
+                let ax = (lon-x)*east, ay = (lat-y)*0.11057
+                let dx = (value(i+12)-lon)*east, dy = (value(i+8)-lat)*0.11057
+                let length = hypot(dx,dy)
+                let dot = hx*dx+hy*dy
+                guard length > 0, abs(dot) > 0.87*length else { continue }
+                let t = min(1,max(0,-(ax*dx+ay*dy)/(length*length)))
+                let d = hypot(ax+t*dx,ay+t*dy)
+                guard d <= 19 else { continue }
+                let n = Int(buf[i+16+(scooter ? 2 : 0)+(dot < 0 ? 1 : 0)])
+                candidates.append((d,n))
+                if d < best { best = d; answer = n }
+            }
+            guard best <= 11, !candidates.contains(where: { $0.1 != answer && $0.0 <= best+max(4,p.horizontalAccuracy*0.6) }) else { return 0 }
+            return answer
+        }
     }
 }

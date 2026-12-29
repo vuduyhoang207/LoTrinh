@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import MapKit
 import AVFoundation
 
@@ -9,6 +10,8 @@ import AVFoundation
 struct Dashboard: View {
     @StateObject private var d = Drive()
     @State private var query = ""
+    @State private var importing = false
+    @State private var report = ""
     @State private var settings = false
     @State private var details = false
     @AppStorage("dark") private var dark = false
@@ -26,7 +29,7 @@ struct Dashboard: View {
         Map(position:$d.camera) {
             UserAnnotation()
             ForEach(d.cameras) { cam in
-                Marker("Camera",systemImage:"camera.fill",coordinate:cam.point).tint(.red)
+                Marker(cam.label ?? "Camera đã lưu",systemImage:"camera.fill",coordinate:cam.point).tint(.red)
             }
             if let p = d.target { Marker(p.name,coordinate:p.point).tint(.orange) }
             if let r = d.route {
@@ -65,6 +68,16 @@ struct Dashboard: View {
             VStack(alignment:.leading,spacing:12) {
                 if d.busy { ProgressView().frame(maxWidth:.infinity) }
                 if !d.notice.isEmpty { Text(d.notice).font(.footnote).foregroundStyle(.secondary) }
+                if d.active && !d.walking {
+                    HStack {
+                        if d.roadLimit > 0 {
+                            Text("\(d.roadLimit)").bold().foregroundStyle(.black).frame(width:44,height:44).background(.white,in:Circle()).overlay(Circle().stroke(.red,lineWidth:4))
+                            Text("km/h · Theo bản đồ").font(.subheadline)
+                        } else { Text("Chưa xác định giới hạn").font(.subheadline) }
+                        Spacer()
+                        if d.limit > 0 { Text("Cá nhân · \(d.limit)").font(.caption) }
+                    }
+                }
                 if !d.warning.isEmpty { Text(d.warning).bold().foregroundStyle(.red) }
                 if d.active { guidance }
                 else if let p = d.target { options(p) }
@@ -76,14 +89,34 @@ struct Dashboard: View {
                 Form {
                     Section("Cảnh báo khi dẫn đường") {
                         Stepper(d.limit == 0 ? "Tốc độ · Tắt" : "Ngưỡng \(d.limit) km/h",value:$d.limit,in:0...130,step:5)
-                        Text("Ngưỡng cá nhân. Luôn tuân thủ biển báo.").font(.caption)
+                        Text("GPS tự tra giới hạn OSM khi xe đang chạy. Nếu đặt thêm ngưỡng cá nhân, ứng dụng cảnh báo theo mức thấp hơn. Luôn tuân thủ biển báo thực tế.").font(.caption)
                     }
                     Section("Camera · bán kính 300 m") {
-                        Text("\(d.database.count) điểm tốc độ tại Việt Nam. Dữ liệu cộng đồng có thể thiếu, sai chiều hoặc thuộc đường bên cạnh.")
+                        Text("\(d.database.count) điểm trên bản đồ Việt Nam gồm camera tốc độ và giám sát giao thông. Không phải mọi camera đều xử phạt. Dữ liệu cộng đồng có thể thiếu, sai chiều hoặc thuộc đường bên cạnh.")
                         Link("© OpenStreetMap contributors · ODbL",destination:URL(string:"https://www.openstreetmap.org/copyright")!)
                         Button("Lưu camera tại vị trí hiện tại") {
-                            if let c = d.fix?.coordinate { d.own.append(.init(id:-Int(Date().timeIntervalSince1970*1000),lat:c.latitude,lon:c.longitude)) }
+                            if let c = d.fix?.coordinate { d.own.append(.init(id:-Int(Date().timeIntervalSince1970*1000),label:nil,lat:c.latitude,lon:c.longitude)) }
                         }.disabled(d.fix == nil)
+                        Button("Nhập CSV · lat,lon") { importing = true }
+                            .fileImporter(isPresented:$importing,allowedContentTypes:[.commaSeparatedText,.plainText]) { result in
+                                do {
+                                    let url = try result.get()
+                                    let access = url.startAccessingSecurityScopedResource()
+                                    defer { if access { url.stopAccessingSecurityScopedResource() } }
+                                    let lines = try String(contentsOf:url,encoding:.utf8).split(whereSeparator:{ $0.isNewline })
+                                    var added = [Drive.Camera]()
+                                    var known = Set(d.cameras.map { "\($0.lat),\($0.lon)" })
+                                    for line in lines {
+                                        let row = line.split(separator:",").map { $0.trimmingCharacters(in:.whitespaces) }
+                                        guard row.count == 2, let y = Double(row[0]), let x = Double(row[1]), (8...24).contains(y), (102...110).contains(x), known.insert("\(y),\(x)").inserted else { continue }
+                                        added.append(.init(id:-Int.random(in:1...Int.max),label:"Camera đã nhập",lat:y,lon:x))
+                                        if added.count >= 1000 { break }
+                                    }
+                                    d.own += added
+                                    report = "Đã thêm \(added.count) điểm. Tối đa 1.000 mỗi lần."
+                                } catch { report = "Không đọc được tệp CSV." }
+                            }
+                        Text(report).font(.caption)
                         ForEach(d.own) { c in Text("\(c.lat), \(c.lon)") }.onDelete { d.own.remove(atOffsets:$0) }
                     }
                     Section("Apple Watch") { Text("Mở Lộ Trình trên đồng hồ đã ghép đôi để nhận hướng rẽ, tốc độ và cảnh báo từ iPhone.") }

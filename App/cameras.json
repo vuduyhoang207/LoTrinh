@@ -1,493 +1,794 @@
 {
-  "version": 0.6,
-  "generator": "Overpass API via overpass-rust v.0.3.6",
-  "osm3s": {
-    "timestamp_osm_base": "2026-12-29T04:39:04Z",
-    "timestamp_areas_base": "2026-12-29T03:59:06Z",
-    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
-  },
+  "source": "© OpenStreetMap contributors, ODbL 1.0, Geofabrik Vietnam 261228",
   "elements": [
-
-{
-  "type": "node",
-  "id": 11378989804,
-  "lat": 10.9560904,
-  "lon": 106.8129385,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "60"
-  }
-},
-{
-  "type": "node",
-  "id": 11378989805,
-  "lat": 10.9562183,
-  "lon": 106.8127039,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "60"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762894,
-  "lat": 11.8662592,
-  "lon": 109.0849566,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV001km55"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762895,
-  "lat": 11.8575338,
-  "lon": 109.0871051,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV002km56"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762896,
-  "lat": 11.8397751,
-  "lon": 109.0860621,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV003km58"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762897,
-  "lat": 11.8231765,
-  "lon": 109.0789683,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV004km60"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762898,
-  "lat": 11.8054450,
-  "lon": 109.0722216,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV005km62"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762899,
-  "lat": 11.7887068,
-  "lon": 109.0691517,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV006km64"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762900,
-  "lat": 11.7886812,
-  "lon": 109.0692746,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV006km64"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762901,
-  "lat": 11.8054151,
-  "lon": 109.0723866,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV005km62"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762902,
-  "lat": 11.8230994,
-  "lon": 109.0791108,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV004km60"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762903,
-  "lat": 11.8397267,
-  "lon": 109.0862138,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV003km58"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762904,
-  "lat": 11.8575541,
-  "lon": 109.0872431,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV002km56"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762905,
-  "lat": 11.8662671,
-  "lon": 109.0851104,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV001km55"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762906,
-  "lat": 11.7714556,
-  "lon": 109.0642404,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV007km66"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762907,
-  "lat": 11.7713891,
-  "lon": 109.0643577,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV007km66"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762908,
-  "lat": 11.7635269,
-  "lon": 109.0599646,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV008km67"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762909,
-  "lat": 11.7634631,
-  "lon": 109.0601028,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV008km67"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762910,
-  "lat": 11.7588249,
-  "lon": 109.0572652,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV009km67+6"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762911,
-  "lat": 11.7587534,
-  "lon": 109.0574056,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV009km67+6"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762912,
-  "lat": 11.7322253,
-  "lon": 109.0418582,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV010km71"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762913,
-  "lat": 11.7322135,
-  "lon": 109.0418511,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV011km71"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762914,
-  "lat": 11.7321567,
-  "lon": 109.0419786,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV010km71"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762915,
-  "lat": 11.7321443,
-  "lon": 109.0419704,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV011km71"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762916,
-  "lat": 11.7166793,
-  "lon": 109.0326189,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV012km73"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762917,
-  "lat": 11.7166116,
-  "lon": 109.0327472,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV012km73"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762918,
-  "lat": 11.7044806,
-  "lon": 109.0197064,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV013km75"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762919,
-  "lat": 11.7043618,
-  "lon": 109.0197629,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV013km75"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762920,
-  "lat": 11.7015405,
-  "lon": 109.0053764,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV014km76+7"
-  }
-},
-{
-  "type": "node",
-  "id": 11837762921,
-  "lat": 11.7014217,
-  "lon": 109.0053876,
-  "tags": {
-    "highway": "speed_camera",
-    "maxspeed": "90",
-    "ref": "CCTV014km76+7"
-  }
-},
-{
-  "type": "node",
-  "id": 13354673787,
-  "lat": 12.6597929,
-  "lon": 108.0304502,
-  "tags": {
-    "direction": "235",
-    "highway": "speed_camera",
-    "maxspeed": "50"
-  }
-},
-{
-  "type": "node",
-  "id": 13354687534,
-  "lat": 12.7119694,
-  "lon": 108.0696943,
-  "tags": {
-    "direction": "45",
-    "highway": "speed_camera",
-    "maxspeed": "50"
-  }
-},
-{
-  "type": "node",
-  "id": 13536679712,
-  "lat": 20.9155038,
-  "lon": 105.9507918,
-  "tags": {
-    "direction": "330",
-    "highway": "speed_camera"
-  }
-},
-{
-  "type": "node",
-  "id": 13536679714,
-  "lat": 20.9160432,
-  "lon": 105.9508311,
-  "tags": {
-    "direction": "5",
-    "highway": "speed_camera"
-  }
-},
-{
-  "type": "node",
-  "id": 13536709045,
-  "lat": 20.9434159,
-  "lon": 106.0007871,
-  "tags": {
-    "direction": "270",
-    "highway": "speed_camera"
-  }
-},
-{
-  "type": "node",
-  "id": 13536709046,
-  "lat": 20.9434121,
-  "lon": 106.0007888,
-  "tags": {
-    "direction": "195",
-    "highway": "speed_camera"
-  }
-},
-{
-  "type": "node",
-  "id": 13597253330,
-  "lat": 21.1520522,
-  "lon": 106.2307833,
-  "tags": {
-    "direction": "15",
-    "highway": "speed_camera",
-    "surveillance:type": "guard"
-  }
-},
-{
-  "type": "node",
-  "id": 13597253331,
-  "lat": 21.1520520,
-  "lon": 106.2307850,
-  "tags": {
-    "direction": "50",
-    "highway": "speed_camera",
-    "surveillance:type": "guard"
-  }
-},
-{
-  "type": "node",
-  "id": 13597253332,
-  "lat": 21.1520512,
-  "lon": 106.2307835,
-  "tags": {
-    "direction": "175",
-    "highway": "speed_camera",
-    "surveillance:type": "guard"
-  }
-},
-{
-  "type": "node",
-  "id": 13622013243,
-  "lat": 20.9445148,
-  "lon": 105.9914385,
-  "tags": {
-    "direction": "350",
-    "highway": "speed_camera"
-  }
-},
-{
-  "type": "node",
-  "id": 13622013244,
-  "lat": 20.9445136,
-  "lon": 105.9914387,
-  "tags": {
-    "direction": "155",
-    "highway": "speed_camera"
-  }
-},
-{
-  "type": "node",
-  "id": 13622013245,
-  "lat": 20.9445182,
-  "lon": 105.9914401,
-  "tags": {
-    "direction": "25",
-    "highway": "speed_camera"
-  }
-},
-{
-  "type": "node",
-  "id": 13995843722,
-  "lat": 21.0664671,
-  "lon": 105.9063159,
-  "tags": {
-    "highway": "speed_camera"
-  }
-},
-{
-  "type": "node",
-  "id": 14517503483,
-  "lat": 21.2990659,
-  "lon": 105.3284376,
-  "tags": {
-    "highway": "speed_camera"
-  }
-},
-{
-  "type": "node",
-  "id": 14517531970,
-  "lat": 21.3100473,
-  "lon": 105.3445994,
-  "tags": {
-    "highway": "speed_camera"
-  }
-}
-
+    {
+      "id": 309819589,
+      "lat": 21.0461294,
+      "lon": 105.7820642,
+      "tags": {
+        "man_made": "surveillance",
+        "surveillance": "public",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 4910377745,
+      "lat": 21.0503952,
+      "lon": 105.7818163,
+      "tags": {
+        "man_made": "surveillance",
+        "surveillance": "public",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 4910377746,
+      "lat": 21.0502147,
+      "lon": 105.781335,
+      "tags": {
+        "man_made": "surveillance",
+        "surveillance": "public",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 8359734753,
+      "lat": 10.9597213,
+      "lon": 106.6884558,
+      "tags": {
+        "direction": "350",
+        "man_made": "surveillance",
+        "surveillance": "yes",
+        "surveillance:type": "ALPR",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera biển số"
+    },
+    {
+      "id": 11308708357,
+      "lat": 10.9667348,
+      "lon": 106.8537194,
+      "tags": {
+        "man_made": "surveillance",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 11378989804,
+      "lat": 10.9560904,
+      "lon": 106.8129385,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "60"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11378989805,
+      "lat": 10.9562183,
+      "lon": 106.8127039,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "60"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11455085109,
+      "lat": 11.1965059,
+      "lon": 106.7231082,
+      "tags": {
+        "man_made": "surveillance",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 11837762894,
+      "lat": 11.8662592,
+      "lon": 109.0849566,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV001km55"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762895,
+      "lat": 11.8575338,
+      "lon": 109.0871051,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV002km56"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762896,
+      "lat": 11.8397751,
+      "lon": 109.0860621,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV003km58"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762897,
+      "lat": 11.8231765,
+      "lon": 109.0789683,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV004km60"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762898,
+      "lat": 11.805445,
+      "lon": 109.0722216,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV005km62"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762899,
+      "lat": 11.7887068,
+      "lon": 109.0691517,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV006km64"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762900,
+      "lat": 11.7886812,
+      "lon": 109.0692746,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV006km64"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762901,
+      "lat": 11.8054151,
+      "lon": 109.0723866,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV005km62"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762902,
+      "lat": 11.8230994,
+      "lon": 109.0791108,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV004km60"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762903,
+      "lat": 11.8397267,
+      "lon": 109.0862138,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV003km58"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762904,
+      "lat": 11.8575541,
+      "lon": 109.0872431,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV002km56"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762905,
+      "lat": 11.8662671,
+      "lon": 109.0851104,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV001km55"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762906,
+      "lat": 11.7714556,
+      "lon": 109.0642404,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV007km66"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762907,
+      "lat": 11.7713891,
+      "lon": 109.0643577,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV007km66"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762908,
+      "lat": 11.7635269,
+      "lon": 109.0599646,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV008km67"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762909,
+      "lat": 11.7634631,
+      "lon": 109.0601028,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV008km67"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762910,
+      "lat": 11.7588249,
+      "lon": 109.0572652,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV009km67+6"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762911,
+      "lat": 11.7587534,
+      "lon": 109.0574056,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV009km67+6"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762912,
+      "lat": 11.7322253,
+      "lon": 109.0418582,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV010km71"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762913,
+      "lat": 11.7322135,
+      "lon": 109.0418511,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV011km71"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762914,
+      "lat": 11.7321567,
+      "lon": 109.0419786,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV010km71"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762915,
+      "lat": 11.7321443,
+      "lon": 109.0419704,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV011km71"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762916,
+      "lat": 11.7166793,
+      "lon": 109.0326189,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV012km73"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762917,
+      "lat": 11.7166116,
+      "lon": 109.0327472,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV012km73"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762918,
+      "lat": 11.7044806,
+      "lon": 109.0197064,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV013km75"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762919,
+      "lat": 11.7043618,
+      "lon": 109.0197629,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV013km75"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762920,
+      "lat": 11.7015405,
+      "lon": 109.0053764,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV014km76+7"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11837762921,
+      "lat": 11.7014217,
+      "lon": 109.0053876,
+      "tags": {
+        "highway": "speed_camera",
+        "maxspeed": "90",
+        "ref": "CCTV014km76+7"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 11890773916,
+      "lat": 20.7819613,
+      "lon": 105.9021437,
+      "tags": {
+        "man_made": "surveillance",
+        "surveillance": "traffic",
+        "surveillance:type": "ALPR",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera biển số"
+    },
+    {
+      "id": 12690290184,
+      "lat": 21.0527623,
+      "lon": 106.9977677,
+      "tags": {
+        "direction": "20",
+        "man_made": "surveillance",
+        "surveillance": "traffic",
+        "surveillance:type": "ALPR",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera biển số"
+    },
+    {
+      "id": 13003608885,
+      "lat": 12.6784229,
+      "lon": 108.0441993,
+      "tags": {
+        "direction": "185",
+        "man_made": "surveillance",
+        "maxspeed": "50",
+        "surveillance": "ccamera_giám_sát_chấp_hành_tín_hiệu_đèn_giao_thông",
+        "surveillance:type": "ALPR",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera tín hiệu đèn"
+    },
+    {
+      "id": 13136664405,
+      "lat": 20.9928503,
+      "lon": 106.0668772,
+      "tags": {
+        "camera:mount": "pole",
+        "camera:type": "fixed",
+        "man_made": "surveillance",
+        "surveillance": "traffic",
+        "surveillance:type": "camera"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 13140235719,
+      "lat": 20.9907305,
+      "lon": 106.0840657,
+      "tags": {
+        "camera:mount": "pole",
+        "camera:type": "fixed",
+        "man_made": "surveillance",
+        "surveillance": "traffic",
+        "surveillance:type": "camera"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 13144918762,
+      "lat": 20.9849617,
+      "lon": 106.0983809,
+      "tags": {
+        "camera:mount": "pole",
+        "camera:type": "fixed",
+        "man_made": "surveillance",
+        "surveillance": "public",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 13275951997,
+      "lat": 20.9856624,
+      "lon": 106.0449536,
+      "tags": {
+        "camera:mount": "pole",
+        "camera:type": "fixed",
+        "man_made": "surveillance",
+        "surveillance": "traffic",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 13354673787,
+      "lat": 12.6597929,
+      "lon": 108.0304502,
+      "tags": {
+        "direction": "235",
+        "highway": "speed_camera",
+        "maxspeed": "50"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 13354687534,
+      "lat": 12.7119694,
+      "lon": 108.0696943,
+      "tags": {
+        "direction": "45",
+        "highway": "speed_camera",
+        "maxspeed": "50"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 13354697243,
+      "lat": 12.6824131,
+      "lon": 108.0450928,
+      "tags": {
+        "direction": "270",
+        "man_made": "surveillance",
+        "surveillance": "camera_giám_sát_chấp_hành_tín_hiệu_đèn_giao_thông",
+        "surveillance:type": "ALPR",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera tín hiệu đèn"
+    },
+    {
+      "id": 13536679712,
+      "lat": 20.9155038,
+      "lon": 105.9507918,
+      "tags": {
+        "direction": "330",
+        "highway": "speed_camera"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 13536679714,
+      "lat": 20.9160432,
+      "lon": 105.9508311,
+      "tags": {
+        "direction": "5",
+        "highway": "speed_camera"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 13536709045,
+      "lat": 20.9434159,
+      "lon": 106.0007871,
+      "tags": {
+        "direction": "270",
+        "highway": "speed_camera"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 13536709046,
+      "lat": 20.9434121,
+      "lon": 106.0007888,
+      "tags": {
+        "direction": "195",
+        "highway": "speed_camera"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 13597253330,
+      "lat": 21.1520522,
+      "lon": 106.2307833,
+      "tags": {
+        "direction": "15",
+        "highway": "speed_camera",
+        "surveillance:type": "guard"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 13597253331,
+      "lat": 21.152052,
+      "lon": 106.230785,
+      "tags": {
+        "direction": "50",
+        "highway": "speed_camera",
+        "surveillance:type": "guard"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 13597253332,
+      "lat": 21.1520512,
+      "lon": 106.2307835,
+      "tags": {
+        "direction": "175",
+        "highway": "speed_camera",
+        "surveillance:type": "guard"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 13622013243,
+      "lat": 20.9445148,
+      "lon": 105.9914385,
+      "tags": {
+        "direction": "350",
+        "highway": "speed_camera"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 13622013244,
+      "lat": 20.9445136,
+      "lon": 105.9914387,
+      "tags": {
+        "direction": "155",
+        "highway": "speed_camera"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 13622013245,
+      "lat": 20.9445182,
+      "lon": 105.9914401,
+      "tags": {
+        "direction": "25",
+        "highway": "speed_camera"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 13994525135,
+      "lat": 11.8057092,
+      "lon": 109.0724502,
+      "tags": {
+        "enforcement": "maxspeed",
+        "maxspeed": "90",
+        "type": "enforcement"
+      },
+      "label": "Điểm kiểm tra tốc độ"
+    },
+    {
+      "id": 13994525136,
+      "lat": 11.8049701,
+      "lon": 109.0722839,
+      "tags": {
+        "enforcement": "maxspeed",
+        "maxspeed": "90",
+        "type": "enforcement"
+      },
+      "label": "Điểm kiểm tra tốc độ"
+    },
+    {
+      "id": 13995843722,
+      "lat": 21.0664671,
+      "lon": 105.9063159,
+      "tags": {
+        "highway": "speed_camera"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 14064450116,
+      "lat": 10.8062097,
+      "lon": 106.629111,
+      "tags": {
+        "camera:direction": "45",
+        "camera:type": "fixed",
+        "man_made": "surveillance",
+        "name": "School",
+        "source": "survey",
+        "surveillance": "public",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 14230993478,
+      "lat": 20.9923035,
+      "lon": 105.8410183,
+      "tags": {
+        "camera:mount": "pole",
+        "camera:type": "fixed",
+        "man_made": "surveillance",
+        "surveillance": "public",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 14230993479,
+      "lat": 20.9805524,
+      "lon": 105.8411573,
+      "tags": {
+        "camera:mount": "pole",
+        "camera:type": "fixed",
+        "man_made": "surveillance",
+        "surveillance": "public",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 14230993480,
+      "lat": 20.9700113,
+      "lon": 105.8412315,
+      "tags": {
+        "camera:mount": "pole",
+        "camera:type": "fixed",
+        "man_made": "surveillance",
+        "surveillance": "public",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 14230993481,
+      "lat": 20.9960523,
+      "lon": 105.8620908,
+      "tags": {
+        "camera:mount": "pole",
+        "camera:type": "fixed",
+        "man_made": "surveillance",
+        "surveillance": "public",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 14324844803,
+      "lat": 11.0406225,
+      "lon": 106.7225903,
+      "tags": {
+        "camera:type": "fixed",
+        "man_made": "surveillance",
+        "surveillance": "traffic",
+        "surveillance:type": "camera"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 14392049880,
+      "lat": 10.8057937,
+      "lon": 106.629168,
+      "tags": {
+        "camera:direction": "17",
+        "camera:type": "fixed",
+        "man_made": "surveillance",
+        "name": "Camera giao thông",
+        "source": "survey",
+        "surveillance": "public",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 14516030593,
+      "lat": 21.29387,
+      "lon": 105.2523362,
+      "tags": {
+        "man_made": "surveillance",
+        "surveillance:type": "camera",
+        "surveillance:zone": "traffic"
+      },
+      "label": "Camera giao thông"
+    },
+    {
+      "id": 14517503483,
+      "lat": 21.2990659,
+      "lon": 105.3284376,
+      "tags": {
+        "highway": "speed_camera"
+      },
+      "label": "Camera tốc độ"
+    },
+    {
+      "id": 14517531970,
+      "lat": 21.3100473,
+      "lon": 105.3445994,
+      "tags": {
+        "highway": "speed_camera"
+      },
+      "label": "Camera tốc độ"
+    }
   ]
 }

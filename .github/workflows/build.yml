@@ -10,9 +10,15 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Check speed matching
+        run: |
+          echo 'import CoreLocation' > /tmp/test.swift
+          sed -n '/^struct RoadIndex {/,$p' App/Drive.swift >> /tmp/test.swift
+          cat Tests/RoadIndex.swift >> /tmp/test.swift
+          swift /tmp/test.swift
       - name: Build iPhone IPA
         shell: bash
         run: |
@@ -21,7 +27,7 @@ jobs:
           mkdir Payload
           ditto out/LoTrinh.app Payload/LoTrinh.app
           app=Payload/LoTrinh.app
-          cp App/cameras.json "$app/"
+          cp App/speeds.bin App/cameras.json "$app/"
           xcodebuild -project Watch.xcodeproj -target LoTrinhWatch -configuration Release -sdk watchos CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/watchout" build
           watch="$app/Watch/LoTrinhWatch.app"
           ditto watchout/LoTrinhWatch.app "$watch"
@@ -37,7 +43,7 @@ jobs:
           zip -qry LoTrinh.ipa Payload
           unzip -tq LoTrinh.ipa
           shasum -a 256 LoTrinh.ipa
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: LoTrinh-iOS17
           path: LoTrinh.ipa
