@@ -151,7 +151,6 @@ struct Place: Codable, Identifiable {
     @Published var choice = 0
     @Published var mode = 0
     var walking:Bool { mode == 1 }
-    let wrist = Wrist()
     @Published var warning = ""
     let roads = RoadIndex()
     @Published var roadLimit = 0
@@ -227,11 +226,6 @@ struct Place: Codable, Identifiable {
             spokenLimit = roadLimit
             lastLimitVoice = Date()
             say("Giới hạn theo bản đồ, \(roadLimit) ki lô mét một giờ.")
-        }
-        if Date().timeIntervalSince(lastPush)>3 {
-            lastPush = Date()
-            let badge = roadLimit > 0 ? " · GH \(roadLimit)" : ""
-            wrist.send(instruction,"\(Int(next)) m · \(speed) km/h"+badge,warning)
         }
     }
     @Published var active = false
@@ -381,7 +375,6 @@ struct Place: Codable, Identifiable {
         gps.distanceFilter = 3
         camera = .userLocation(followsHeading:true, fallback:.automatic)
         refreshLive(start:true)
-        wrist.send(instruction,"\(Int(next)) m")
         say(instruction)
     }
     func stop() {
@@ -397,7 +390,6 @@ struct Place: Codable, Identifiable {
         warning = ""
         announced.removeAll()
         clearTurns()
-        wrist.send("Đã dừng")
         busy = false
         gps.distanceFilter = 5
         target = nil
@@ -465,7 +457,6 @@ struct Place: Codable, Identifiable {
     }
 }
 
-import WatchConnectivity
 
 struct Segment {
     let instructions: String
@@ -542,32 +533,6 @@ struct Trip {
         expectedTravelTime = leg.summary.time
         name = "Xe máy · Valhalla · © OpenStreetMap contributors"
         steps = leg.maneuvers.map { Segment(instructions:$0.instruction,distance:$0.length*1000) }
-    }
-}
-
-final class Wrist: NSObject, WCSessionDelegate {
-    override init() {
-        super.init()
-        if WCSession.isSupported() { WCSession.default.delegate = self; WCSession.default.activate() }
-    }
-    func session(_ session:WCSession, activationDidCompleteWith state:WCSessionActivationState,error:Error?) {}
-    func session(_ session:WCSession,didReceiveMessage message:[String:Any],replyHandler:@escaping ([String:Any])->Void) {
-        replyHandler(session.applicationContext)
-    }
-    func sessionDidBecomeInactive(_ session:WCSession) {}
-    func sessionDidDeactivate(_ session:WCSession) { session.activate() }
-    var status:String {
-        guard WCSession.isSupported(),WCSession.default.activationState == .activated else { return "Chưa có phiên kết nối Watch." }
-        let session = WCSession.default
-        if !session.isPaired { return "Chưa ghép đôi Apple Watch." }
-        if !session.isWatchAppInstalled { return "Chưa cài được Lộ Trình trên Apple Watch." }
-        return session.isReachable ? "Apple Watch đang kết nối." : "Đã cài. Mở Lộ Trình trên đồng hồ."
-    }
-    func send(_ text:String, _ detail:String = "", _ warning:String = "") {
-        guard WCSession.isSupported(), WCSession.default.activationState == .activated, WCSession.default.isWatchAppInstalled else { return }
-        let msg:[String:Any] = ["text":text,"detail":detail,"warning":warning,"time":Date().timeIntervalSince1970]
-        try? WCSession.default.updateApplicationContext(msg)
-        if WCSession.default.isReachable { WCSession.default.sendMessage(msg,replyHandler:nil) }
     }
 }
 

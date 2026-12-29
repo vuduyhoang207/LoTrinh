@@ -156,9 +156,8 @@ struct Dashboard: View {
                         Button("Kiểm tra lại") { Task { await d.checkAlerts() } }
                         Text("Đeo và mở khóa Watch, bật phản chiếu Lộ Trình trong Watch → Thông báo rồi khóa iPhone. iOS chọn thiết bị hiển thị. Ứng dụng không xác nhận được Watch đã nhận.").font(.caption)
                     }
-                    Section("Ứng dụng riêng trên Watch") {
-                        Text("Chỉ dành cho đồng hồ có cài Lộ Trình. Phản chiếu thông báo không cần bước này.").font(.caption)
-                        Button("Kiểm tra ứng dụng Watch") { d.notice = d.wrist.status; settings = false }
+                    Section("Lộ Trình 1.4.2 · iPhone") {
+                        Text("Bản thử chỉ dùng phản chiếu thông báo của iOS. Không kèm ứng dụng watchOS.")
                     }
                 }.navigationTitle("Cảnh báo").toolbar { Button("Xong") { settings = false } }
             }
