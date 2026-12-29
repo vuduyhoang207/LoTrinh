@@ -26,6 +26,12 @@ struct Dashboard: View {
         d.search(q)
     }
     var body: some View {
+        Group {
+        if d.offline, let streets = d.streets {
+            StreetCanvas(d:d,streets:streets)
+        } else if d.offline {
+            ProgressView("Đang mở bản đồ Hà Nội…")
+        } else {
         Map(position:$d.camera) {
             UserAnnotation()
             ForEach(d.cameras) { cam in
@@ -39,6 +45,8 @@ struct Dashboard: View {
         }
         .mapStyle(.standard(elevation:.realistic,showsTraffic:true))
         .mapControls { MapCompass(); MapScaleView() }
+        }
+        }
         .safeAreaInset(edge:.top) {
             HStack {
                 if d.active {
@@ -52,7 +60,7 @@ struct Dashboard: View {
                     }
                 } else {
                     Image(systemName:"location.north.circle.fill").foregroundStyle(.mint)
-                    Text("Lộ Trình").font(.headline)
+                    Button(d.offline ? "Hà Nội · Offline" : "Lộ Trình") { d.offline.toggle() }.font(.headline).foregroundStyle(.white)
                     Spacer()
                     Button { settings = true } label: { Image(systemName:"slider.horizontal.3") }
                     Button { dark.toggle() } label: { Image(systemName:dark ? "sun.max" : "moon") }
@@ -84,9 +92,14 @@ struct Dashboard: View {
                 else { searchPanel }
             }.padding().frame(maxWidth:.infinity).background(.regularMaterial,in:RoundedRectangle(cornerRadius:24)).padding(10)
         }
+        .onChange(of:d.offline) { _,_ in query = ""; d.loadOffline() }
         .sheet(isPresented:$settings) {
             NavigationStack {
                 Form {
+                    Section("Bản đồ Hà Nội") {
+                        Toggle("Dùng ngoại tuyến",isOn:$d.offline)
+                        Text("Tây Mỗ và nội thành. Tìm tên đường hoặc chạm bản đồ. Tuyến thử nghiệm chưa xét đủ biển cấm rẽ và hạn chế theo giờ.")
+                    }
                     Section("Cảnh báo khi dẫn đường") {
                         Stepper(d.limit == 0 ? "Tốc độ · Tắt" : "Ngưỡng \(d.limit) km/h",value:$d.limit,in:0...130,step:5)
                         Text("GPS tự tra giới hạn OSM khi xe đang chạy. Nếu đặt thêm ngưỡng cá nhân, ứng dụng cảnh báo theo mức thấp hơn. Luôn tuân thủ biển báo thực tế.").font(.caption)
@@ -127,6 +140,14 @@ struct Dashboard: View {
                         Text("Bấm Bắt đầu trước khi khóa máy. Bật Hoạt động trực tiếp trong Cài đặt để xem chỉ dẫn. Vị trí được cập nhật khi đang dẫn đường. Nhấn Dừng để kết thúc.")
                     }
                     Section("Apple Watch") {
+                        Toggle("Thông báo trước khi rẽ",isOn:$d.mirror)
+                        Text("Không cần app đồng hồ để nhận thông báo phản chiếu. Bật trong Watch → Thông báo, đeo và mở khóa đồng hồ, khóa iPhone.")
+                        Button("Gửi thử sau 10 giây") {
+                            let c = UNMutableNotificationContent()
+                            c.title = "Lộ Trình · Thử thông báo"
+                            c.body = "Đồng hồ đã nhận chỉ dẫn thử."
+                            UNUserNotificationCenter.current().add(.init(identifier:"demo",content:c,trigger:UNTimeIntervalNotificationTrigger(timeInterval:10,repeats:false)),withCompletionHandler:nil)
+                        }.disabled(!d.mirror)
                         Text("Trong Watch → Đồng hồ của tôi → Ứng dụng có sẵn, chọn Cài đặt. Nếu thiếu ứng dụng, hãy kiểm tra chữ ký watchOS.")
                         Button("Kiểm tra kết nối") { d.notice = d.wrist.status; settings = false }
                     }
@@ -152,18 +173,19 @@ struct Dashboard: View {
         VStack(alignment:.leading,spacing:12) {
             HStack {
                 Image(systemName:"magnifyingglass")
-                TextField("Bạn muốn đi đâu?",text:$query).focused($focus).submitLabel(.search).onSubmit { find(query) }
+                TextField(d.offline ? "Tên đường tại Hà Nội" : "Bạn muốn đi đâu?",text:$query).focused($focus).submitLabel(.search).onSubmit { find(query) }
                 if !query.isEmpty {
                     Button { query = ""; d.stop() } label: { Image(systemName:"xmark.circle.fill") }
                 }
                 Button("Tìm") { find(query) }.bold()
             }.padding(12).background(.background,in:Capsule())
-            ScrollView(.horizontal,showsIndicators:false) {
+            if d.offline { Text("Chạm bản đồ để chọn đích · Hà Nội").font(.caption) } else { ScrollView(.horizontal,showsIndicators:false) {
                 HStack {
                     ForEach(["Trạm xăng","Trạm sạc","Cà phê","Bãi đỗ xe","ATM","Bệnh viện","Nhà thuốc"],id: \.self) { q in
                         Button(q) { find(q) }.buttonStyle(.bordered).buttonBorderShape(.capsule)
                     }
                 }
+            }
             }
             let items = query.isEmpty ? d.saved : d.places
             if !items.isEmpty {
@@ -204,7 +226,7 @@ struct Dashboard: View {
                 Text("Xe máy").tag(2)
                 Text("Đi bộ").tag(1)
             }.pickerStyle(.segmented).onChange(of:d.mode) { _,_ in d.plan(p) }
-            if d.mode == 2 { Text("Gửi vị trí và đích tới Valhalla (OSM). Kiểm tra biển cấm xe máy trước khi đi.").font(.caption) }
+            if d.mode == 2 && !d.offline { Text("Gửi vị trí và đích tới Valhalla (OSM). Kiểm tra biển cấm xe máy trước khi đi.").font(.caption) }
             if let r = d.route {
                 ScrollView(.horizontal,showsIndicators:false) {
                     HStack {
@@ -235,6 +257,80 @@ struct Dashboard: View {
             Spacer()
             Button("Các chặng") { details = true }
             Button("Dừng",role:.destructive) { query = ""; d.stop() }.buttonStyle(.borderedProminent)
+        }
+    }
+}
+
+struct StreetCanvas:View {
+    @ObservedObject var d:Drive
+    let streets:Streets
+    @State private var center:CLLocationCoordinate2D?
+    @State private var scale = 2.0
+    @GestureState private var offset:CGSize = .zero
+    var body:some View {
+        let focus = center ?? d.fix?.coordinate ?? .init(latitude:21.025,longitude:105.81)
+        let origin = CLLocationCoordinate2D(latitude:focus.latitude+offset.height*scale/110700,longitude:focus.longitude-offset.width*scale/104000)
+        GeometryReader { geo in
+            Canvas { context,size in
+                func xy(_ c:CLLocationCoordinate2D)->CGPoint {
+                    CGPoint(x:size.width/2+(c.longitude-origin.longitude)*104000/scale,y:size.height/2-(c.latitude-origin.latitude)*110700/scale)
+                }
+                let bounds = CGRect(origin:.zero,size:size)
+                context.fill(Path(bounds),with:.color(Color(uiColor:.secondarySystemBackground)))
+                let radius = 1+Int(max(size.width,size.height)*scale/1000)
+                var lines = [Path(),Path(),Path()]
+                var used = Set<Int>()
+                var labels = [(String,CGPoint)]()
+                for id in streets.nearby(origin,radius).sorted() {
+                    let w = streets.ways[id], k = w[1]
+                    if k == 0 && scale>4 { continue }
+                    lines[k].move(to:xy(streets.points[w[4]]))
+                    for i in w.dropFirst(5) { lines[k].addLine(to:xy(streets.points[i])) }
+                    let mid = xy(streets.points[w[4+(w.count-4)/2]])
+                    let label = streets.names[w[0]]
+                    if !label.isEmpty && bounds.contains(mid) && !used.contains(w[0]) && (k>0 || scale<=1) &&
+                        !labels.contains(where:{ abs($0.1.x-mid.x)<125 && abs($0.1.y-mid.y)<34 }) {
+                        used.insert(w[0]); labels.append((label,mid))
+                    }
+                }
+                for k in 0...2 {
+                    context.stroke(lines[k],with:.color(k == 2 ? .orange.opacity(0.72) : .gray.opacity(0.46)),lineWidth:CGFloat(k+1)*1.6)
+                }
+                if let line = d.route?.polyline {
+                    var path = Path()
+                    for i in 0..<line.pointCount {
+                        let pt = xy(line.points()[i].coordinate)
+                        if i == 0 { path.move(to:pt) } else { path.addLine(to:pt) }
+                    }
+                    context.stroke(path,with:.color(.blue),lineWidth:7)
+                }
+                for (name,pt) in labels { context.draw(Text(name).font(.caption2.bold()),at:pt) }
+                for c in d.cameras where bounds.contains(xy(c.point)) {
+                    context.draw(Image(systemName:"camera.fill"),at:xy(c.point))
+                }
+                if let dst = d.target { context.draw(Image(systemName:"mappin.circle.fill"),at:xy(dst.point)) }
+                if let loc = d.fix {
+                    let p = xy(loc.coordinate)
+                    context.fill(Path(ellipseIn:CGRect(x:p.x-8,y:p.y-8,width:16,height:16)),with:.color(.cyan))
+                }
+            }
+            .gesture(DragGesture(minimumDistance:8).updating($offset) { v,o,_ in o = v.translation }.onEnded { v in
+                center = .init(latitude:focus.latitude+v.translation.height*scale/110700,longitude:focus.longitude-v.translation.width*scale/104000)
+            })
+            .onTapGesture { pt in
+                guard !d.active else { return }
+                let c = CLLocationCoordinate2D(latitude:origin.latitude-(pt.y-geo.size.height/2)*scale/110700,longitude:origin.longitude+(pt.x-geo.size.width/2)*scale/104000)
+                d.plan(Place("Điểm đã chọn",c))
+            }
+            .overlay(alignment:.trailing) {
+                VStack(spacing:20) {
+                    Button { scale = max(0.5,scale/2) } label:{ Image(systemName:"plus") }
+                    Button { scale = min(8,scale*2) } label:{ Image(systemName:"minus") }
+                    Button { center = nil } label:{ Image(systemName:"location.fill") }
+                }.font(.title2).padding().background(.regularMaterial,in:Capsule()).padding(8)
+            }
+            .overlay(alignment:.bottomLeading) { Text("Hà Nội · © OpenStreetMap contributors").font(.caption2).padding(4).background(.regularMaterial) }
+            .onChange(of:d.active) { _,_ in center = nil }
         }
     }
 }

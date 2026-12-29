@@ -1,3 +1,4 @@
+import UserNotifications
 import ActivityKit
 import SwiftUI
 import CoreLocation
@@ -10,6 +11,11 @@ struct Place: Codable, Identifiable {
     let lat, lon: Double
     var id: String { "\(lat),\(lon)" }
     var point: CLLocationCoordinate2D { .init(latitude: lat, longitude: lon) }
+    init(_ title:String,_ c:CLLocationCoordinate2D) {
+        name = title
+        lat = c.latitude; lon = c.longitude
+        address = String(format:"Hà Nội · %.5f, %.5f",lat,lon)
+    }
     init(_ item: MKMapItem) {
         name = item.name ?? "Điểm đến"
         address = item.placemark.title ?? ""
@@ -19,6 +25,42 @@ struct Place: Codable, Identifiable {
 }
 
 @MainActor final class Drive: NSObject, ObservableObject, CLLocationManagerDelegate {
+    @Published var streets:Streets?
+    @Published var offline = false
+    @Published var mirror = UserDefaults.standard.bool(forKey:"mirror") {
+        didSet {
+            UserDefaults.standard.set(mirror,forKey:"mirror")
+            if mirror {
+                UNUserNotificationCenter.current().requestAuthorization(options:[.alert,.sound]) { allowed,_ in
+                    if !allowed { Task { @MainActor in self.mirror = false; self.notice = "Bật thông báo trong Cài đặt iPhone." } }
+                }
+            }
+        }
+    }
+    func notifyTurn(_ message:String) {
+        guard mirror else { return }
+        let content = UNMutableNotificationContent()
+        content.title = "Lộ Trình"
+        content.body = message
+        content.threadIdentifier = "guidance"
+        content.sound = muted ? nil : .default
+        UNUserNotificationCenter.current().add(.init(identifier:"turn",content:content,trigger:nil),withCompletionHandler:nil)
+    }
+    func loadOffline() {
+        stop()
+        if !offline || streets != nil { return }
+        busy = true
+        pending = Task {
+            let result = await Task.detached { () -> Streets? in
+                guard let url = Bundle.main.url(forResource:"hanoi",withExtension:"json") else { return nil }
+                return try? Streets(url)
+            }.value
+            guard !Task.isCancelled else { return }
+            streets = result
+            busy = false
+            if result == nil { offline = false; notice = "Không mở được bản đồ." }
+        }
+    }
     let gps = CLLocationManager()
     private var live:Activity<TripActivity>?
     private var refreshed = Date.distantPast
@@ -179,6 +221,13 @@ struct Place: Codable, Identifiable {
         UserDefaults.standard.set(try? JSONEncoder().encode(saved), forKey:"pins")
     }
     func search(_ text: String) {
+        if offline {
+            guard let streets,!text.isEmpty else { return }
+            let origin = fix?.coordinate ?? CLLocationCoordinate2D(latitude:21.025,longitude:105.81)
+            places = streets.search(text,near:origin).map { Place($0.0,$0.1) }
+            notice = places.isEmpty ? "Thử tên đường hoặc chạm vào bản đồ." : ""
+            return
+        }
         guard !text.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else { return }
         pending?.cancel()
         busy = true
@@ -221,7 +270,13 @@ struct Place: Codable, Identifiable {
             req.requestsAlternateRoutes = !active
             do {
                 let result:[Trip]
-                if mode == 2 {
+                if offline {
+                    guard let streets else { throw URLError(.resourceUnavailable) }
+                    let vehicle = mode
+                    let path = await Task.detached { streets.path(start.coordinate,p.point,vehicle) }.value
+                    guard let path else { throw URLError(.resourceUnavailable) }
+                    result = [Trip(path,vehicle)]
+                } else if mode == 2 {
                     result = [try await Trip(from:start.coordinate,to:p.point)]
                 } else {
                     let response = try await MKDirections(request:req).calculate()
@@ -234,7 +289,7 @@ struct Place: Codable, Identifiable {
                 if active { begin() } else { camera = .rect(routes[0].polyline.boundingMapRect) }
             } catch {
                 guard !Task.isCancelled else { return }
-                notice = mode == 2 ? "Valhalla chưa tìm được tuyến xe máy. Thử lại sau." : "Không có tuyến mới. Kiểm tra mạng và vùng hỗ trợ Apple Maps."
+                notice = offline ? "Chưa tìm được đường. Chọn điểm gần đường trong vùng Hà Nội đã lưu." : mode == 2 ? "Valhalla chưa tìm được tuyến xe máy. Thử lại sau." : "Không có tuyến mới. Kiểm tra mạng và vùng hỗ trợ Apple Maps."
             }
             busy = false
         }
@@ -281,6 +336,7 @@ struct Place: Codable, Identifiable {
         spokenLimit = 0
         warning = ""
         announced.removeAll()
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers:["turn"])
         wrist.send("Đã dừng")
         busy = false
         gps.distanceFilter = 5
@@ -340,6 +396,7 @@ struct Place: Codable, Identifiable {
                 next = max(0,end-traveled)
                 if !warned && next < (walking ? 35 : 160) && next > 12 && list.indices.contains(index+1) && !list[index+1].instructions.isEmpty {
                     warned = true
+                    notifyTurn("Sau \(Int(next)) m · " + list[index+1].instructions)
                     say("Sau \(Int(next)) mét, " + list[index+1].instructions)
                 }
                 break
@@ -359,6 +416,13 @@ struct Trip {
     let distance, expectedTravelTime: Double
     let polyline: MKPolyline
     let steps: [Segment]
+    init(_ path:Streets.PathData,_ mode:Int) {
+        name = "Ngoại tuyến · Kiểm tra biển cấm rẽ và đường hạn chế"
+        distance = path.meters
+        expectedTravelTime = path.meters / [8.0,1.3,7.0][mode]
+        polyline = MKPolyline(coordinates:path.coords,count:path.coords.count)
+        steps = path.turns.map { Segment(instructions:$0.0,distance:$0.1) }
+    }
     init(_ r: MKRoute) {
         name = r.name
         distance = r.distance
@@ -427,6 +491,9 @@ final class Wrist: NSObject, WCSessionDelegate {
         if WCSession.isSupported() { WCSession.default.delegate = self; WCSession.default.activate() }
     }
     func session(_ session:WCSession, activationDidCompleteWith state:WCSessionActivationState,error:Error?) {}
+    func session(_ session:WCSession,didReceiveMessage message:[String:Any],replyHandler:@escaping ([String:Any])->Void) {
+        replyHandler(session.applicationContext)
+    }
     func sessionDidBecomeInactive(_ session:WCSession) {}
     func sessionDidDeactivate(_ session:WCSession) { session.activate() }
     var status:String {
