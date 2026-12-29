@@ -1,0 +1,37 @@
+name: LoTrinh iOS 17
+on:
+  workflow_dispatch:
+  push:
+    paths: ['App/**', 'LoTrinh.xcodeproj/**', '.github/workflows/build.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build iPhone IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          xcodebuild -project LoTrinh.xcodeproj -target LoTrinh -configuration Release -sdk iphoneos ARCHS=arm64 IPHONEOS_DEPLOYMENT_TARGET=17.0 CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/out" build
+          mkdir Payload
+          ditto out/LoTrinh.app Payload/LoTrinh.app
+          app=Payload/LoTrinh.app
+          plutil -lint "$app/Info.plist"
+          test "$(plutil -extract MinimumOSVersion raw "$app/Info.plist")" = 17.0
+          xcrun lipo "$app/LoTrinh" -verify_arch arm64
+          codesign --force --sign - --timestamp=none "$app"
+          codesign --verify --strict "$app"
+          zip -qry LoTrinh.ipa Payload
+          unzip -tq LoTrinh.ipa
+          shasum -a 256 LoTrinh.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LoTrinh-iOS17
+          path: LoTrinh.ipa
+          if-no-files-found: error
+          retention-days: 14
