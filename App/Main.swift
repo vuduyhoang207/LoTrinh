@@ -423,7 +423,7 @@ import CarPlay
 import Combine
 
 // No restricted entitlement is requested by the sideload build.
-@MainActor final class CarScene: NSObject, CPTemplateApplicationSceneDelegate {
+@MainActor final class CarScene: NSObject, @preconcurrency CPTemplateApplicationSceneDelegate {
     private let drive = Drive.shared
     private var observation: AnyCancellable?
     private var template: CPMapTemplate?
@@ -444,7 +444,7 @@ import Combine
             self?.sync()
         }
     }
-    func templateApplicationScene(_ scene: CPTemplateApplicationScene, didDisconnectInterfaceController controller: CPInterfaceController, from window: CPWindow) {
+    func templateApplicationScene(_ scene: CPTemplateApplicationScene, didDisconnect controller: CPInterfaceController, from window: CPWindow) {
         observation = nil
         navigation?.cancelTrip()
         navigation = nil
@@ -455,7 +455,7 @@ import Combine
     }
     private func sync() {
         guard let map = template else { return }
-        let state = drive.active || drive.monitor ? "Dừng" : drive.route != nil ? "Bắt đầu" : "Cảnh báo"
+        let state = drive.active || drive.monitor ? "Dừng" : drive.route != nil ? "Bắt đầu" : drive.target != nil ? "Tìm tuyến" : "Cảnh báo"
         if state != actionState {
             actionState = state
             map.trailingNavigationBarButtons = [CPBarButton(title:state) { [weak self] _ in
@@ -474,7 +474,7 @@ import Combine
         }
         if currentLine !== route.polyline {
             navigation?.cancelTrip()
-            let choice = CPRouteChoice(summaryVariants:[route.name.isEmpty ? "Lộ Trình" : route.name],additionalInformationVariants:nil,selectionSummaryVariants:nil)
+            let choice = CPRouteChoice(summaryVariants:[route.name.isEmpty ? "Lộ Trình" : route.name],additionalInformationVariants:["Lộ Trình"],selectionSummaryVariants:[dest.name])
             let item = MKMapItem(placemark:MKPlacemark(coordinate:dest.point))
             item.name = dest.name
             let trip = CPTrip(origin:MKMapItem.forCurrentLocation(),destination:item,routeChoices:[choice])
