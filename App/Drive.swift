@@ -1,3 +1,4 @@
+import ActivityKit
 import SwiftUI
 import CoreLocation
 import MapKit
@@ -19,6 +20,25 @@ struct Place: Codable, Identifiable {
 
 @MainActor final class Drive: NSObject, ObservableObject, CLLocationManagerDelegate {
     let gps = CLLocationManager()
+    private var live:Activity<TripActivity>?
+    private var refreshed = Date.distantPast
+    private var liveTurn = ""
+    private func refreshLive(start:Bool = false) {
+        guard active else { return }
+        let turn = misses > 0 ? "Đang kiểm tra lại tuyến" : instruction
+        guard start || turn != liveTurn || Date().timeIntervalSince(refreshed) >= 5 else { return }
+        refreshed = Date()
+        liveTurn = turn
+        func dist(_ d:Double) -> String { d < 1000 ? "\(Int(d)) m" : String(format:"%.1f km",d/1000) }
+        let state = TripActivity.ContentState(turn:turn,next:misses > 0 ? "—" : dist(next),left:dist(remaining),alert:warning)
+        let content = ActivityContent(state:state,staleDate:Date().addingTimeInterval(60))
+        if let live {
+            Task { await live.update(content) }
+        } else if start && ActivityAuthorizationInfo().areActivitiesEnabled {
+            do { live = try Activity.request(attributes:TripActivity(),content:content,pushType:nil) }
+            catch { notice = "Không thể hiện chỉ dẫn trên màn hình khóa." }
+        }
+    }
     let speaker = AVSpeechSynthesizer()
     @Published var camera: MapCameraPosition = .region(.init(center: .init(latitude: 21.028, longitude: 105.84), latitudinalMeters: 14000, longitudinalMeters: 14000))
     @Published var fix: CLLocation?
@@ -61,7 +81,10 @@ struct Place: Codable, Identifiable {
     @Published var own = (try? JSONDecoder().decode([Camera].self,from:UserDefaults.standard.data(forKey:"own") ?? Data())) ?? [] {
         didSet { UserDefaults.standard.set(try? JSONEncoder().encode(own),forKey:"own") }
     }
-    var cameras:[Camera] { database + own }
+    @Published var observations = UserDefaults.standard.bool(forKey:"observations") {
+        didSet { UserDefaults.standard.set(observations,forKey:"observations") }
+    }
+    var cameras:[Camera] { (observations ? database : database.filter { $0.label != "Quan sát giao thông" }) + own }
     func checkSafety(_ p:CLLocation) {
         let speed = Int(max(0,p.speed)*3.6)
         var messages = [String]()
@@ -74,11 +97,13 @@ struct Place: Codable, Identifiable {
             let title = personal ? "Vượt ngưỡng cá nhân" : "Vượt mức trên bản đồ"
             messages.append("\(title) \(threshold) km/h")
         }
-        var nearby = Set<Int>()
+
         if !walking {
-            for cam in cameras {
+            for cam in cameras.filter({ abs($0.lat-p.coordinate.latitude)<0.005 && abs($0.lon-p.coordinate.longitude)<0.005 }).sorted(by:{
+                MKMapPoint(p.coordinate).distance(to:MKMapPoint($0.point)) < MKMapPoint(p.coordinate).distance(to:MKMapPoint($1.point))
+            }) {
                 let dist = MKMapPoint(p.coordinate).distance(to:MKMapPoint(cam.point))
-                if dist < 500 { nearby.insert(cam.id) }
+
                 guard dist < 300 else { continue }
                 let dx = (cam.lon-p.coordinate.longitude)*cos(p.coordinate.latitude * .pi/180)
                 let bearing = atan2(dx,cam.lat-p.coordinate.latitude)
@@ -89,7 +114,7 @@ struct Place: Codable, Identifiable {
                 break
             }
         }
-        announced.formIntersection(nearby)
+        announced = announced.filter { id in cameras.contains { $0.id == id && MKMapPoint(p.coordinate).distance(to:MKMapPoint($0.point)) < 500 } }
         warning = messages.joined(separator:" • ")
         if warning.hasPrefix("Vượt") && Date().timeIntervalSince(lastAlert)>25 && !speaker.isSpeaking {
             lastAlert = Date()
@@ -124,6 +149,7 @@ struct Place: Codable, Identifiable {
 
     override init() {
         super.init()
+        for old in Activity<TripActivity>.activities { Task { await old.end(nil,dismissalPolicy:.immediate) } }
         gps.delegate = self
         gps.desiredAccuracy = kCLLocationAccuracyBest
         gps.distanceFilter = 5
@@ -223,6 +249,15 @@ struct Place: Codable, Identifiable {
     func begin() {
         guard let route else { return }
         step = 0
+        gps.activityType = walking ? .fitness : .automotiveNavigation
+        gps.pausesLocationUpdatesAutomatically = false
+        gps.showsBackgroundLocationIndicator = true
+        gps.allowsBackgroundLocationUpdates = true
+        gps.startUpdatingLocation()
+        let audio = AVAudioSession.sharedInstance()
+        try? audio.setCategory(.playback,mode:.voicePrompt,options:[.mixWithOthers])
+        try? audio.setActive(true)
+        speaker.usesApplicationAudioSession = true
         active = true
         warned = false
         misses = 0
@@ -230,6 +265,7 @@ struct Place: Codable, Identifiable {
         next = steps.first?.distance ?? remaining
         gps.distanceFilter = 3
         camera = .userLocation(followsHeading:true, fallback:.automatic)
+        refreshLive(start:true)
         wrist.send(instruction,"\(Int(next)) m")
         say(instruction)
     }
@@ -237,6 +273,10 @@ struct Place: Codable, Identifiable {
         pending?.cancel()
         speaker.stopSpeaking(at:.immediate)
         active = false
+        gps.allowsBackgroundLocationUpdates = false
+        gps.pausesLocationUpdatesAutomatically = true
+        try? AVAudioSession.sharedInstance().setActive(false,options:.notifyOthersOnDeactivation)
+        if let current = live { live = nil; Task { await current.end(nil,dismissalPolicy:.immediate) } }
         clearLimit()
         spokenLimit = 0
         warning = ""
@@ -258,6 +298,7 @@ struct Place: Codable, Identifiable {
         guard active, let route, let target, p.horizontalAccuracy < 35 else { return }
 
         let point = MKMapPoint(p.coordinate)
+        defer { if active { refreshLive() } }
         let line = route.polyline
         let pts = line.points()
         var best = Double.infinity, progress = 0.0, total = 0.0
@@ -388,6 +429,13 @@ final class Wrist: NSObject, WCSessionDelegate {
     func session(_ session:WCSession, activationDidCompleteWith state:WCSessionActivationState,error:Error?) {}
     func sessionDidBecomeInactive(_ session:WCSession) {}
     func sessionDidDeactivate(_ session:WCSession) { session.activate() }
+    var status:String {
+        guard WCSession.isSupported(),WCSession.default.activationState == .activated else { return "Chưa có phiên kết nối Watch." }
+        let session = WCSession.default
+        if !session.isPaired { return "Chưa ghép đôi Apple Watch." }
+        if !session.isWatchAppInstalled { return "Chưa cài được Lộ Trình trên Apple Watch." }
+        return session.isReachable ? "Apple Watch đang kết nối." : "Đã cài. Mở Lộ Trình trên đồng hồ."
+    }
     func send(_ text:String, _ detail:String = "", _ warning:String = "") {
         guard WCSession.isSupported(), WCSession.default.activationState == .activated, WCSession.default.isWatchAppInstalled else { return }
         let msg:[String:Any] = ["text":text,"detail":detail,"warning":warning,"time":Date().timeIntervalSince1970]

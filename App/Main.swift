@@ -92,6 +92,10 @@ struct Dashboard: View {
                         Text("GPS tự tra giới hạn OSM khi xe đang chạy. Nếu đặt thêm ngưỡng cá nhân, ứng dụng cảnh báo theo mức thấp hơn. Luôn tuân thủ biển báo thực tế.").font(.caption)
                     }
                     Section("Camera · bán kính 300 m") {
+                        Toggle("Thêm camera quan sát TP.HCM và Đà Nẵng",isOn:$d.observations)
+                        Text("Nút giao AI là vị trí ước tính, không phải tọa độ từng thiết bị.").font(.caption)
+                        Link("Danh sách Công an Hà Nội qua Dân trí",destination:URL(string:"https://dantri.com.vn/thoi-su/chi-tiet-danh-sach-vi-tri-lap-dat-gan-4300-camera-ai-o-ha-noi-20260401235825954.htm")!)
+                        Text("Camera quan sát · tranlong5252 (MIT)").font(.caption)
                         Text("\(d.database.count) điểm trên bản đồ Việt Nam gồm camera tốc độ và giám sát giao thông. Không phải mọi camera đều xử phạt. Dữ liệu cộng đồng có thể thiếu, sai chiều hoặc thuộc đường bên cạnh.")
                         Link("© OpenStreetMap contributors · ODbL",destination:URL(string:"https://www.openstreetmap.org/copyright")!)
                         Button("Lưu camera tại vị trí hiện tại") {
@@ -119,7 +123,13 @@ struct Dashboard: View {
                         Text(report).font(.caption)
                         ForEach(d.own) { c in Text("\(c.lat), \(c.lon)") }.onDelete { d.own.remove(atOffsets:$0) }
                     }
-                    Section("Apple Watch") { Text("Mở Lộ Trình trên đồng hồ đã ghép đôi để nhận hướng rẽ, tốc độ và cảnh báo từ iPhone.") }
+                    Section("Màn hình khóa") {
+                        Text("Bấm Bắt đầu trước khi khóa máy. Bật Hoạt động trực tiếp trong Cài đặt để xem chỉ dẫn. Vị trí được cập nhật khi đang dẫn đường. Nhấn Dừng để kết thúc.")
+                    }
+                    Section("Apple Watch") {
+                        Text("Trong Watch → Đồng hồ của tôi → Ứng dụng có sẵn, chọn Cài đặt. Nếu thiếu ứng dụng, hãy kiểm tra chữ ký watchOS.")
+                        Button("Kiểm tra kết nối") { d.notice = d.wrist.status; settings = false }
+                    }
                 }.navigationTitle("Cảnh báo").toolbar { Button("Xong") { settings = false } }
             }
         }

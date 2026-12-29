@@ -789,6 +789,4847 @@
         "highway": "speed_camera"
       },
       "label": "Camera tốc độ"
+    },
+    {
+      "id": 30000000069,
+      "lat": 21.0259447,
+      "lon": 105.8516786,
+      "label": "Nút giao camera AI",
+      "junction": "hang khay / ba trieu"
+    },
+    {
+      "id": 30000000070,
+      "lat": 21.0263959,
+      "lon": 105.8500986,
+      "label": "Nút giao camera AI",
+      "junction": "trang thi / quang trung"
+    },
+    {
+      "id": 30000000071,
+      "lat": 21.0270442,
+      "lon": 105.8477905,
+      "label": "Nút giao camera AI",
+      "junction": "trang thi / phu doan"
+    },
+    {
+      "id": 30000000072,
+      "lat": 21.0275475,
+      "lon": 105.8459889,
+      "label": "Nút giao camera AI",
+      "junction": "trang thi / quan su"
+    },
+    {
+      "id": 30000000073,
+      "lat": 21.0269191,
+      "lon": 105.8437592,
+      "label": "Nút giao camera AI",
+      "junction": "hai ba trung / phan boi chau"
+    },
+    {
+      "id": 30000000074,
+      "lat": 21.0263771,
+      "lon": 105.8456154,
+      "label": "Nút giao camera AI",
+      "junction": "hai ba trung / quan su"
+    },
+    {
+      "id": 30000000075,
+      "lat": 21.0251837,
+      "lon": 105.8496991,
+      "label": "Nút giao camera AI",
+      "junction": "hai ba trung / quang trung"
+    },
+    {
+      "id": 30000000076,
+      "lat": 21.0247164,
+      "lon": 105.8513284,
+      "label": "Nút giao camera AI",
+      "junction": "hai ba trung / ba trieu"
+    },
+    {
+      "id": 30000000077,
+      "lat": 21.0242487,
+      "lon": 105.8529397,
+      "label": "Nút giao camera AI",
+      "junction": "hai ba trung / hang bai"
+    },
+    {
+      "id": 30000000078,
+      "lat": 21.023716,
+      "lon": 105.8547547,
+      "label": "Nút giao camera AI",
+      "junction": "hai ba trung / ngo quyen"
+    },
+    {
+      "id": 30000000079,
+      "lat": 21.0231564,
+      "lon": 105.8566143,
+      "label": "Nút giao camera AI",
+      "junction": "hai ba trung / phan chu trinh"
+    },
+    {
+      "id": 30000000080,
+      "lat": 21.0257694,
+      "lon": 105.8454267,
+      "label": "Nút giao camera AI",
+      "junction": "quan su / tho nhuom"
+    },
+    {
+      "id": 30000000081,
+      "lat": 21.0254436,
+      "lon": 105.8432716,
+      "label": "Nút giao camera AI",
+      "junction": "ly thuong kiet / phan boi chau"
+    },
+    {
+      "id": 30000000082,
+      "lat": 21.0249069,
+      "lon": 105.8451257,
+      "label": "Nút giao camera AI",
+      "junction": "ly thuong kiet / quan su"
+    },
+    {
+      "id": 30000000083,
+      "lat": 21.0243752,
+      "lon": 105.8468626,
+      "label": "Nút giao camera AI",
+      "junction": "ly thuong kiet / da tuong"
+    },
+    {
+      "id": 30000000084,
+      "lat": 21.0237053,
+      "lon": 105.8491985,
+      "label": "Nút giao camera AI",
+      "junction": "ly thuong kiet / quang trung"
+    },
+    {
+      "id": 30000000085,
+      "lat": 21.023226,
+      "lon": 105.8508198,
+      "label": "Nút giao camera AI",
+      "junction": "ly thuong kiet / ba trieu"
+    },
+    {
+      "id": 30000000086,
+      "lat": 21.0227149,
+      "lon": 105.852593,
+      "label": "Nút giao camera AI",
+      "junction": "ly thuong kiet / hang bai"
+    },
+    {
+      "id": 30000000087,
+      "lat": 21.0222221,
+      "lon": 105.8542857,
+      "label": "Nút giao camera AI",
+      "junction": "ly thuong kiet / ngo quyen"
+    },
+    {
+      "id": 30000000088,
+      "lat": 21.0216867,
+      "lon": 105.8561315,
+      "label": "Nút giao camera AI",
+      "junction": "ly thuong kiet / phan chu trinh"
+    },
+    {
+      "id": 30000000089,
+      "lat": 21.0227009,
+      "lon": 105.8488361,
+      "label": "Nút giao camera AI",
+      "junction": "quang trung / tho nhuom"
+    },
+    {
+      "id": 30000000090,
+      "lat": 21.0220391,
+      "lon": 105.8486244,
+      "label": "Nút giao camera AI",
+      "junction": "quang trung / tran hung dao"
+    },
+    {
+      "id": 30000000091,
+      "lat": 21.0190967,
+      "lon": 105.8476612,
+      "label": "Nút giao camera AI",
+      "junction": "quang trung / nguyen du"
+    },
+    {
+      "id": 30000000092,
+      "lat": 21.0187503,
+      "lon": 105.8493412,
+      "label": "Nút giao camera AI",
+      "junction": "ba trieu / nguyen du"
+    },
+    {
+      "id": 30000000093,
+      "lat": 21.0169984,
+      "lon": 105.8492523,
+      "label": "Nút giao camera AI",
+      "junction": "ba trieu / tran nhan tong"
+    },
+    {
+      "id": 30000000094,
+      "lat": 21.0152083,
+      "lon": 105.8491983,
+      "label": "Nút giao camera AI",
+      "junction": "ba trieu / tue tinh"
+    },
+    {
+      "id": 30000000095,
+      "lat": 21.0133873,
+      "lon": 105.8491504,
+      "label": "Nút giao camera AI",
+      "junction": "ba trieu / to hien thanh"
+    },
+    {
+      "id": 30000000096,
+      "lat": 21.0118669,
+      "lon": 105.849114,
+      "label": "Nút giao camera AI",
+      "junction": "ba trieu / doan tran nghiep"
+    },
+    {
+      "id": 30000000097,
+      "lat": 21.0106586,
+      "lon": 105.8490747,
+      "label": "Nút giao camera AI",
+      "junction": "ba trieu / le dai hanh"
+    },
+    {
+      "id": 30000000098,
+      "lat": 21.0136037,
+      "lon": 105.851722,
+      "label": "Nút giao camera AI",
+      "junction": "hue / to hien thanh"
+    },
+    {
+      "id": 30000000099,
+      "lat": 21.0151545,
+      "lon": 105.8515578,
+      "label": "Nút giao camera AI",
+      "junction": "hue / tue tinh"
+    },
+    {
+      "id": 30000000100,
+      "lat": 21.0168343,
+      "lon": 105.8514047,
+      "label": "Nút giao camera AI",
+      "junction": "hue / tran xuan soan"
+    },
+    {
+      "id": 30000000101,
+      "lat": 21.0182926,
+      "lon": 105.851603,
+      "label": "Nút giao camera AI",
+      "junction": "hue / nguyen du"
+    },
+    {
+      "id": 30000000102,
+      "lat": 21.0088046,
+      "lon": 105.8514191,
+      "label": "Nút giao camera AI",
+      "junction": "hue / dai co viet"
+    },
+    {
+      "id": 30000000103,
+      "lat": 21.0197634,
+      "lon": 105.8519368,
+      "label": "Nút giao camera AI",
+      "junction": "hang bai / ham long"
+    },
+    {
+      "id": 30000000104,
+      "lat": 21.0209829,
+      "lon": 105.8522331,
+      "label": "Nút giao camera AI",
+      "junction": "hang bai / tran hung dao"
+    },
+    {
+      "id": 30000000105,
+      "lat": 21.0254887,
+      "lon": 105.8532462,
+      "label": "Nút giao camera AI",
+      "junction": "hang bai / trang tien"
+    },
+    {
+      "id": 30000000106,
+      "lat": 21.0249161,
+      "lon": 105.8551509,
+      "label": "Nút giao camera AI",
+      "junction": "ngo quyen / trang tien"
+    },
+    {
+      "id": 30000000107,
+      "lat": 21.0205574,
+      "lon": 105.8537007,
+      "label": "Nút giao camera AI",
+      "junction": "ngo quyen / tran hung dao"
+    },
+    {
+      "id": 30000000108,
+      "lat": 21.0191659,
+      "lon": 105.8532227,
+      "label": "Nút giao camera AI",
+      "junction": "ngo quyen / ham long"
+    },
+    {
+      "id": 30000000109,
+      "lat": 21.0180897,
+      "lon": 105.8528936,
+      "label": "Nút giao camera AI",
+      "junction": "ngo thi nham / le van huu"
+    },
+    {
+      "id": 30000000110,
+      "lat": 21.0168194,
+      "lon": 105.8529519,
+      "label": "Nút giao camera AI",
+      "junction": "ngo thi nham / tran xuan soan"
+    },
+    {
+      "id": 30000000111,
+      "lat": 21.0152758,
+      "lon": 105.8531356,
+      "label": "Nút giao camera AI",
+      "junction": "ngo thi nham / hoa ma"
+    },
+    {
+      "id": 30000000112,
+      "lat": 21.0199953,
+      "lon": 105.8555751,
+      "label": "Nút giao camera AI",
+      "junction": "tran hung dao / phan chu trinh"
+    },
+    {
+      "id": 30000000113,
+      "lat": 21.019044,
+      "lon": 105.8587079,
+      "label": "Nút giao camera AI",
+      "junction": "tran hung dao / le thanh tong"
+    },
+    {
+      "id": 30000000114,
+      "lat": 21.0195937,
+      "lon": 105.8569529,
+      "label": "Nút giao camera AI",
+      "junction": "tran hung dao / phan huy chu"
+    },
+    {
+      "id": 30000000115,
+      "lat": 21.0183662,
+      "lon": 105.855011,
+      "label": "Nút giao camera AI",
+      "junction": "lo duc / phan chu trinh"
+    },
+    {
+      "id": 30000000116,
+      "lat": 21.0159717,
+      "lon": 105.8563444,
+      "label": "Nút giao camera AI",
+      "junction": "lo duc / hoa ma"
+    },
+    {
+      "id": 30000000117,
+      "lat": 21.0143607,
+      "lon": 105.8572727,
+      "label": "Nút giao camera AI",
+      "junction": "lo duc / nguyen cong tru"
+    },
+    {
+      "id": 30000000118,
+      "lat": 21.0127586,
+      "lon": 105.8582827,
+      "label": "Nút giao camera AI",
+      "junction": "lo duc / yec xanh"
+    },
+    {
+      "id": 30000000119,
+      "lat": 21.0091442,
+      "lon": 105.8608904,
+      "label": "Nút giao camera AI",
+      "junction": "lo duc / tran khat chan"
+    },
+    {
+      "id": 30000000120,
+      "lat": 21.0406866,
+      "lon": 105.8499093,
+      "label": "Nút giao camera AI",
+      "junction": "hang dau / tran nhat duat"
+    },
+    {
+      "id": 30000000121,
+      "lat": 21.0400597,
+      "lon": 105.8477713,
+      "label": "Nút giao camera AI",
+      "junction": "hang dau / hang giay"
+    },
+    {
+      "id": 30000000122,
+      "lat": 21.0398976,
+      "lon": 105.8471764,
+      "label": "Nút giao camera AI",
+      "junction": "phan dinh phung / hang cot"
+    },
+    {
+      "id": 30000000123,
+      "lat": 21.0406502,
+      "lon": 105.8419827,
+      "label": "Nút giao camera AI",
+      "junction": "phan dinh phung / cua bac"
+    },
+    {
+      "id": 30000000124,
+      "lat": 21.0409919,
+      "lon": 105.8400471,
+      "label": "Nút giao camera AI",
+      "junction": "phan dinh phung / hoang dieu"
+    },
+    {
+      "id": 30000000125,
+      "lat": 21.042714,
+      "lon": 105.8359577,
+      "label": "Nút giao camera AI",
+      "junction": "quan thanh / thanh nien"
+    },
+    {
+      "id": 30000000126,
+      "lat": 21.0428167,
+      "lon": 105.8401489,
+      "label": "Nút giao camera AI",
+      "junction": "quan thanh / nguyen bieu"
+    },
+    {
+      "id": 30000000127,
+      "lat": 21.0423597,
+      "lon": 105.8425612,
+      "label": "Nút giao camera AI",
+      "junction": "quan thanh / cua bac"
+    },
+    {
+      "id": 30000000128,
+      "lat": 21.0412085,
+      "lon": 105.8446083,
+      "label": "Nút giao camera AI",
+      "junction": "quan thanh / hang bun"
+    },
+    {
+      "id": 30000000129,
+      "lat": 21.0329117,
+      "lon": 105.8389085,
+      "label": "Nút giao camera AI",
+      "junction": "hoang dieu / dien bien phu"
+    },
+    {
+      "id": 30000000130,
+      "lat": 21.031165,
+      "lon": 105.8386706,
+      "label": "Nút giao camera AI",
+      "junction": "hoang dieu / tran phu"
+    },
+    {
+      "id": 30000000131,
+      "lat": 21.0340448,
+      "lon": 105.8346126,
+      "label": "Nút giao camera AI",
+      "junction": "hung vuong / le hong phong"
+    },
+    {
+      "id": 30000000132,
+      "lat": 21.0320108,
+      "lon": 105.8342082,
+      "label": "Nút giao camera AI",
+      "junction": "hung vuong / tran phu"
+    },
+    {
+      "id": 30000000133,
+      "lat": 21.0309978,
+      "lon": 105.8340451,
+      "label": "Nút giao camera AI",
+      "junction": "hung vuong / nguyen thai hoc"
+    },
+    {
+      "id": 30000000134,
+      "lat": 21.0313827,
+      "lon": 105.832755,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen thai hoc / trinh hoai duc"
+    },
+    {
+      "id": 30000000135,
+      "lat": 21.0304125,
+      "lon": 105.8360258,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen thai hoc / ton duc thang"
+    },
+    {
+      "id": 30000000136,
+      "lat": 21.0322249,
+      "lon": 105.833105,
+      "label": "Nút giao camera AI",
+      "junction": "tran phu / le truc"
+    },
+    {
+      "id": 30000000137,
+      "lat": 21.0316263,
+      "lon": 105.8362732,
+      "label": "Nút giao camera AI",
+      "junction": "tran phu / chu van an"
+    },
+    {
+      "id": 30000000138,
+      "lat": 20.9819094,
+      "lon": 105.7900036,
+      "label": "Nút giao camera AI",
+      "junction": "tran phu / nguyen van loc"
+    },
+    {
+      "id": 30000000139,
+      "lat": 21.0336716,
+      "lon": 105.836627,
+      "label": "Nút giao camera AI",
+      "junction": "chu van an / le hong phong"
+    },
+    {
+      "id": 30000000140,
+      "lat": 21.0344357,
+      "lon": 105.8317055,
+      "label": "Nút giao camera AI",
+      "junction": "doi can / ngoc ha"
+    },
+    {
+      "id": 30000000141,
+      "lat": 21.0371388,
+      "lon": 105.815011,
+      "label": "Nút giao camera AI",
+      "junction": "doi can / lieu giai"
+    },
+    {
+      "id": 30000000142,
+      "lat": 21.0277768,
+      "lon": 105.8341773,
+      "label": "Nút giao camera AI",
+      "junction": "ton duc thang / cat linh"
+    },
+    {
+      "id": 30000000143,
+      "lat": 21.0313127,
+      "lon": 105.8216353,
+      "label": "Nút giao camera AI",
+      "junction": "kim ma / nui truc"
+    },
+    {
+      "id": 30000000144,
+      "lat": 21.030551,
+      "lon": 105.8172607,
+      "label": "Nút giao camera AI",
+      "junction": "kim ma / ngoc khanh"
+    },
+    {
+      "id": 30000000145,
+      "lat": 21.0302541,
+      "lon": 105.8128071,
+      "label": "Nút giao camera AI",
+      "junction": "kim ma / lieu giai"
+    },
+    {
+      "id": 30000000146,
+      "lat": 21.0313228,
+      "lon": 105.8132301,
+      "label": "Nút giao camera AI",
+      "junction": "dao tan / lieu giai"
+    },
+    {
+      "id": 30000000147,
+      "lat": 21.0344033,
+      "lon": 105.8051416,
+      "label": "Nút giao camera AI",
+      "junction": "dao tan / buoi"
+    },
+    {
+      "id": 30000000148,
+      "lat": 21.0369046,
+      "lon": 105.8018753,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen khanh toan / duong quang ham"
+    },
+    {
+      "id": 30000000149,
+      "lat": 21.0390212,
+      "lon": 105.7976827,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen khanh toan / nguyen van huyen"
+    },
+    {
+      "id": 30000000150,
+      "lat": 21.0812137,
+      "lon": 105.818082,
+      "label": "Nút giao camera AI",
+      "junction": "au co / lac long quan"
+    },
+    {
+      "id": 30000000151,
+      "lat": 21.0507083,
+      "lon": 105.8396676,
+      "label": "Nút giao camera AI",
+      "junction": "yen phu / thanh nien"
+    },
+    {
+      "id": 30000000152,
+      "lat": 21.0467125,
+      "lon": 105.8437688,
+      "label": "Nút giao camera AI",
+      "junction": "yen phu / cua bac"
+    },
+    {
+      "id": 30000000153,
+      "lat": 21.0437238,
+      "lon": 105.8473278,
+      "label": "Nút giao camera AI",
+      "junction": "yen phu / hang than"
+    },
+    {
+      "id": 30000000154,
+      "lat": 21.0313753,
+      "lon": 105.8567492,
+      "label": "Nút giao camera AI",
+      "junction": "tran quang khai / ham tu quan"
+    },
+    {
+      "id": 30000000155,
+      "lat": 21.0291912,
+      "lon": 105.8577934,
+      "label": "Nút giao camera AI",
+      "junction": "tran quang khai / chuong duong do"
+    },
+    {
+      "id": 30000000156,
+      "lat": 21.0250573,
+      "lon": 105.859962,
+      "label": "Nút giao camera AI",
+      "junction": "tran quang khai / trang tien"
+    },
+    {
+      "id": 30000000157,
+      "lat": 21.0240886,
+      "lon": 105.8607079,
+      "label": "Nút giao camera AI",
+      "junction": "tran khanh du / cau dat"
+    },
+    {
+      "id": 30000000158,
+      "lat": 21.0131818,
+      "lon": 105.8631055,
+      "label": "Nút giao camera AI",
+      "junction": "tran khanh du / luong yen"
+    },
+    {
+      "id": 30000000159,
+      "lat": 21.0088214,
+      "lon": 105.8659159,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen khoai / lang yen"
+    },
+    {
+      "id": 30000000160,
+      "lat": 21.0088767,
+      "lon": 105.8546918,
+      "label": "Nút giao camera AI",
+      "junction": "tran khat chan / vo thi sau"
+    },
+    {
+      "id": 30000000161,
+      "lat": 21.008144,
+      "lon": 105.846064,
+      "label": "Nút giao camera AI",
+      "junction": "dai co viet / nguyen dinh chieu"
+    },
+    {
+      "id": 30000000162,
+      "lat": 21.0084298,
+      "lon": 105.8477662,
+      "label": "Nút giao camera AI",
+      "junction": "dai co viet / hoa lu"
+    },
+    {
+      "id": 30000000163,
+      "lat": 21.0110554,
+      "lon": 105.8370022,
+      "label": "Nút giao camera AI",
+      "junction": "xa dan / pham ngoc thach"
+    },
+    {
+      "id": 30000000164,
+      "lat": 21.014199,
+      "lon": 105.834042,
+      "label": "Nút giao camera AI",
+      "junction": "xa dan / nam dong"
+    },
+    {
+      "id": 30000000165,
+      "lat": 21.0259419,
+      "lon": 105.8415228,
+      "label": "Nút giao camera AI",
+      "junction": "le duan / ly thuong kiet"
+    },
+    {
+      "id": 30000000166,
+      "lat": 21.0206551,
+      "lon": 105.8414183,
+      "label": "Nút giao camera AI",
+      "junction": "le duan / nguyen du"
+    },
+    {
+      "id": 30000000167,
+      "lat": 21.0175459,
+      "lon": 105.8414107,
+      "label": "Nút giao camera AI",
+      "junction": "le duan / tran nhan tong"
+    },
+    {
+      "id": 30000000168,
+      "lat": 20.9977789,
+      "lon": 105.8412819,
+      "label": "Nút giao camera AI",
+      "junction": "giai phong / truong chinh"
+    },
+    {
+      "id": 30000000169,
+      "lat": 20.9767351,
+      "lon": 105.8410743,
+      "label": "Nút giao camera AI",
+      "junction": "giai phong / truong dinh"
+    },
+    {
+      "id": 30000000170,
+      "lat": 21.0339223,
+      "lon": 105.8139284,
+      "label": "Nút giao camera AI",
+      "junction": "lieu giai / phan ke binh"
+    },
+    {
+      "id": 30000000171,
+      "lat": 21.0249101,
+      "lon": 105.811523,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen chi thanh / la thanh"
+    },
+    {
+      "id": 30000000172,
+      "lat": 21.0227257,
+      "lon": 105.8097448,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen chi thanh / chua lang"
+    },
+    {
+      "id": 30000000173,
+      "lat": 21.0198743,
+      "lon": 105.8082259,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen chi thanh / huynh thuc khang"
+    },
+    {
+      "id": 30000000174,
+      "lat": 21.015511,
+      "lon": 105.8049859,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen chi thanh / lang"
+    },
+    {
+      "id": 30000000175,
+      "lat": 21.015033,
+      "lon": 105.8044761,
+      "label": "Nút giao camera AI",
+      "junction": "tran duy hung / nguyen khang"
+    },
+    {
+      "id": 30000000176,
+      "lat": 21.0104698,
+      "lon": 105.7994398,
+      "label": "Nút giao camera AI",
+      "junction": "tran duy hung / hoang dao thuy"
+    },
+    {
+      "id": 30000000177,
+      "lat": 21.0076507,
+      "lon": 105.7958549,
+      "label": "Nút giao camera AI",
+      "junction": "tran duy hung / hoang minh giam"
+    },
+    {
+      "id": 30000000178,
+      "lat": 21.005359,
+      "lon": 105.7923039,
+      "label": "Nút giao camera AI",
+      "junction": "tran duy hung / pham hung"
+    },
+    {
+      "id": 30000000179,
+      "lat": 21.0295689,
+      "lon": 105.8273507,
+      "label": "Nút giao camera AI",
+      "junction": "giang vo / cat linh"
+    },
+    {
+      "id": 30000000180,
+      "lat": 21.0263316,
+      "lon": 105.8231219,
+      "label": "Nút giao camera AI",
+      "junction": "giang vo / tran huy lieu"
+    },
+    {
+      "id": 30000000181,
+      "lat": 21.0165113,
+      "lon": 105.8150059,
+      "label": "Nút giao camera AI",
+      "junction": "lang ha / thai ha"
+    },
+    {
+      "id": 30000000182,
+      "lat": 21.0148285,
+      "lon": 105.8136905,
+      "label": "Nút giao camera AI",
+      "junction": "lang ha / hoang ngoc phach"
+    },
+    {
+      "id": 30000000183,
+      "lat": 21.0108561,
+      "lon": 105.8110312,
+      "label": "Nút giao camera AI",
+      "junction": "lang ha / lang"
+    },
+    {
+      "id": 30000000184,
+      "lat": 21.0053257,
+      "lon": 105.8046844,
+      "label": "Nút giao camera AI",
+      "junction": "le van luong / hoang dao thuy"
+    },
+    {
+      "id": 30000000185,
+      "lat": 21.0022393,
+      "lon": 105.8002942,
+      "label": "Nút giao camera AI",
+      "junction": "le van luong / nguyen tuan"
+    },
+    {
+      "id": 30000000186,
+      "lat": 20.9995451,
+      "lon": 105.7970668,
+      "label": "Nút giao camera AI",
+      "junction": "le van luong / khuat duy tien"
+    },
+    {
+      "id": 30000000187,
+      "lat": 21.0211645,
+      "lon": 105.8258404,
+      "label": "Nút giao camera AI",
+      "junction": "la thanh / hoang cau"
+    },
+    {
+      "id": 30000000188,
+      "lat": 21.0134752,
+      "lon": 105.8268997,
+      "label": "Nút giao camera AI",
+      "junction": "tay son / ho dac di"
+    },
+    {
+      "id": 30000000189,
+      "lat": 21.0057479,
+      "lon": 105.8225293,
+      "label": "Nút giao camera AI",
+      "junction": "tay son / thai thinh"
+    },
+    {
+      "id": 30000000190,
+      "lat": 21.0083505,
+      "lon": 105.8338348,
+      "label": "Nút giao camera AI",
+      "junction": "pham ngoc thach / luong dinh cua"
+    },
+    {
+      "id": 30000000191,
+      "lat": 21.0061628,
+      "lon": 105.8311475,
+      "label": "Nút giao camera AI",
+      "junction": "chua boc / ton that tung"
+    },
+    {
+      "id": 30000000192,
+      "lat": 21.01384,
+      "lon": 105.8188085,
+      "label": "Nút giao camera AI",
+      "junction": "thai ha / yen lang"
+    },
+    {
+      "id": 30000000193,
+      "lat": 21.0181163,
+      "lon": 105.8117774,
+      "label": "Nút giao camera AI",
+      "junction": "huynh thuc khang / nguyen hong"
+    },
+    {
+      "id": 30000000194,
+      "lat": 21.0006896,
+      "lon": 105.8290197,
+      "label": "Nút giao camera AI",
+      "junction": "truong chinh / ton that tung"
+    },
+    {
+      "id": 30000000195,
+      "lat": 20.9966485,
+      "lon": 105.8457451,
+      "label": "Nút giao camera AI",
+      "junction": "dai la / tran dai nghia"
+    },
+    {
+      "id": 30000000196,
+      "lat": 20.9959883,
+      "lon": 105.8499334,
+      "label": "Nút giao camera AI",
+      "junction": "dai la / bach mai"
+    },
+    {
+      "id": 30000000197,
+      "lat": 21.0229528,
+      "lon": 105.9053186,
+      "label": "Nút giao camera AI",
+      "junction": "co linh / thach ban"
+    },
+    {
+      "id": 30000000198,
+      "lat": 21.046833,
+      "lon": 105.8781959,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen van cu / nguyen son"
+    },
+    {
+      "id": 30000000199,
+      "lat": 21.0508208,
+      "lon": 105.8846079,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen van cu / ngoc lam"
+    },
+    {
+      "id": 30000000200,
+      "lat": 21.0704371,
+      "lon": 105.809017,
+      "label": "Nút giao camera AI",
+      "junction": "vo chi cong / nguyen hoang ton"
+    },
+    {
+      "id": 30000000201,
+      "lat": 21.0648207,
+      "lon": 105.8058868,
+      "label": "Nút giao camera AI",
+      "junction": "vo chi cong / xuan la"
+    },
+    {
+      "id": 30000000202,
+      "lat": 21.0087457,
+      "lon": 105.8143886,
+      "label": "Nút giao camera AI",
+      "junction": "lang / yen lang"
+    },
+    {
+      "id": 30000000203,
+      "lat": 21.0486755,
+      "lon": 105.8064634,
+      "label": "Nút giao camera AI",
+      "junction": "lac long quan / thuy khue"
+    },
+    {
+      "id": 30000000204,
+      "lat": 21.0475631,
+      "lon": 105.8060405,
+      "label": "Nút giao camera AI",
+      "junction": "lac long quan / hoang hoa tham"
+    },
+    {
+      "id": 30000000205,
+      "lat": 21.0461067,
+      "lon": 105.7976613,
+      "label": "Nút giao camera AI",
+      "junction": "hoang quoc viet / nguyen van huyen"
+    },
+    {
+      "id": 30000000206,
+      "lat": 21.0461877,
+      "lon": 105.7946208,
+      "label": "Nút giao camera AI",
+      "junction": "hoang quoc viet / nghia tan"
+    },
+    {
+      "id": 30000000207,
+      "lat": 21.0460782,
+      "lon": 105.7902894,
+      "label": "Nút giao camera AI",
+      "junction": "hoang quoc viet / nguyen phong sac"
+    },
+    {
+      "id": 30000000208,
+      "lat": 21.0461423,
+      "lon": 105.7812763,
+      "label": "Nút giao camera AI",
+      "junction": "hoang quoc viet / pham van dong"
+    },
+    {
+      "id": 30000000209,
+      "lat": 21.0402016,
+      "lon": 105.7904927,
+      "label": "Nút giao camera AI",
+      "junction": "tran dang ninh / nguyen phong sac"
+    },
+    {
+      "id": 30000000210,
+      "lat": 21.0352736,
+      "lon": 105.7935472,
+      "label": "Nút giao camera AI",
+      "junction": "tran dang ninh / cau giay"
+    },
+    {
+      "id": 30000000211,
+      "lat": 21.0359338,
+      "lon": 105.7915385,
+      "label": "Nút giao camera AI",
+      "junction": "cau giay / tran quy kien"
+    },
+    {
+      "id": 30000000212,
+      "lat": 21.036372,
+      "lon": 105.7896516,
+      "label": "Nút giao camera AI",
+      "junction": "xuan thuy / nguyen phong sac"
+    },
+    {
+      "id": 30000000213,
+      "lat": 21.036275,
+      "lon": 105.7808802,
+      "label": "Nút giao camera AI",
+      "junction": "xuan thuy / pham hung"
+    },
+    {
+      "id": 30000000214,
+      "lat": 21.0382034,
+      "lon": 105.7720317,
+      "label": "Nút giao camera AI",
+      "junction": "le duc tho / ho tung mau"
+    },
+    {
+      "id": 30000000215,
+      "lat": 21.0334303,
+      "lon": 105.7697697,
+      "label": "Nút giao camera AI",
+      "junction": "le duc tho / ham nghi"
+    },
+    {
+      "id": 30000000216,
+      "lat": 20.9994235,
+      "lon": 105.8145588,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen trai / cu loc"
+    },
+    {
+      "id": 30000000217,
+      "lat": 20.9915858,
+      "lon": 105.8032512,
+      "label": "Nút giao camera AI",
+      "junction": "nguyen trai / khuat duy tien"
+    },
+    {
+      "id": 30000000218,
+      "lat": 21.0287842,
+      "lon": 105.7792554,
+      "label": "Nút giao camera AI",
+      "junction": "pham hung / ton that thuyet"
+    },
+    {
+      "id": 30000000219,
+      "lat": 21.0174832,
+      "lon": 105.7819973,
+      "label": "Nút giao camera AI",
+      "junction": "pham hung / me tri"
+    },
+    {
+      "id": 30000000220,
+      "lat": 21.0117028,
+      "lon": 105.7868004,
+      "label": "Nút giao camera AI",
+      "junction": "pham hung / do duc duc"
+    },
+    {
+      "id": 30000000221,
+      "lat": 20.9690126,
+      "lon": 105.8287838,
+      "label": "Nút giao camera AI",
+      "junction": "nghiem xuan yem / nguyen huu tho"
+    },
+    {
+      "id": 30000000222,
+      "lat": 21.0773449,
+      "lon": 105.7873186,
+      "label": "Nút giao camera AI",
+      "junction": "pham van dong / xuan dinh"
+    },
+    {
+      "id": 40000000223,
+      "lat": 10.7918902432446,
+      "lon": 106.691054105759,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000224,
+      "lat": 10.8797100979598,
+      "lon": 106.677986383438,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000225,
+      "lat": 10.8361932799182,
+      "lon": 106.713809967041,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000226,
+      "lat": 10.7726452614037,
+      "lon": 106.691064834595,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000227,
+      "lat": 10.8032933150268,
+      "lon": 106.684530973434,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000228,
+      "lat": 10.8010801833774,
+      "lon": 106.715161800385,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000229,
+      "lat": 10.7821519725547,
+      "lon": 106.636122465134,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000230,
+      "lat": 10.796827763223,
+      "lon": 106.790762543678,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000231,
+      "lat": 10.8349709243101,
+      "lon": 106.765716075897,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000232,
+      "lat": 10.8243119827038,
+      "lon": 106.686521172523,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000233,
+      "lat": 10.7736992353084,
+      "lon": 106.509790420532,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000234,
+      "lat": 10.7536098581137,
+      "lon": 106.575021743774,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000235,
+      "lat": 10.7576784340111,
+      "lon": 106.658009290695,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000236,
+      "lat": 10.781944,
+      "lon": 106.704602,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000237,
+      "lat": 10.8129465937096,
+      "lon": 106.664902567863,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000238,
+      "lat": 10.7304200365785,
+      "lon": 106.577017307281,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000239,
+      "lat": 10.7590644777735,
+      "lon": 106.571368575096,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000240,
+      "lat": 10.7697784337206,
+      "lon": 106.670830249786,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000241,
+      "lat": 10.5777657286059,
+      "lon": 107.055587768555,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000242,
+      "lat": 10.7052043577961,
+      "lon": 106.737660169601,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000243,
+      "lat": 10.8619248135124,
+      "lon": 106.654415130615,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000244,
+      "lat": 10.7918902432446,
+      "lon": 106.671452522278,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000245,
+      "lat": 10.7927439077816,
+      "lon": 106.696075201035,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000246,
+      "lat": 10.7659102810674,
+      "lon": 106.77956700325,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000247,
+      "lat": 10.7409610852775,
+      "lon": 106.7367374897,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000248,
+      "lat": 10.7866311946675,
+      "lon": 106.693720221519,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000249,
+      "lat": 10.7748059039379,
+      "lon": 106.690624952316,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000250,
+      "lat": 10.7917743133057,
+      "lon": 106.695774793625,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000251,
+      "lat": 10.7710748334425,
+      "lon": 106.70635342598,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000252,
+      "lat": 10.7956526724414,
+      "lon": 106.696085929871,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000253,
+      "lat": 10.8041364085074,
+      "lon": 106.637651324272,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000254,
+      "lat": 10.7891447995017,
+      "lon": 106.71642780304,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000255,
+      "lat": 10.7526506780822,
+      "lon": 106.723862886429,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000256,
+      "lat": 10.7826315159924,
+      "lon": 106.706235408783,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000257,
+      "lat": 10.7483923035435,
+      "lon": 106.636669635773,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000258,
+      "lat": 10.7635071530486,
+      "lon": 106.703719496727,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000259,
+      "lat": 10.8663923069317,
+      "lon": 106.762282848358,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000260,
+      "lat": 10.8021551350728,
+      "lon": 106.711503267288,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000261,
+      "lat": 10.7843441648872,
+      "lon": 106.691552996635,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000262,
+      "lat": 10.7541368788109,
+      "lon": 106.519575119019,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000263,
+      "lat": 10.7858618271433,
+      "lon": 106.6664904356,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000264,
+      "lat": 10.8291383225836,
+      "lon": 106.722366213799,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000265,
+      "lat": 10.8114079914905,
+      "lon": 106.695753335953,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000266,
+      "lat": 10.7869104851311,
+      "lon": 106.664623618126,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000267,
+      "lat": 10.7024001433989,
+      "lon": 106.634652614593,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000268,
+      "lat": 10.7865626894198,
+      "lon": 106.701729297638,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000269,
+      "lat": 10.8208924000834,
+      "lon": 106.792302131653,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000270,
+      "lat": 10.7961796195486,
+      "lon": 106.778848171234,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000271,
+      "lat": 10.8012277259948,
+      "lon": 106.712324023247,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000272,
+      "lat": 10.7662581006404,
+      "lon": 106.678780317307,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000273,
+      "lat": 10.8411932946322,
+      "lon": 106.743823885918,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000274,
+      "lat": 10.7730352321784,
+      "lon": 106.690050959587,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000275,
+      "lat": 10.7767346595405,
+      "lon": 106.511378288269,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000276,
+      "lat": 10.7456043005395,
+      "lon": 106.65856719017,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000277,
+      "lat": 10.7900142805592,
+      "lon": 106.595411896706,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000278,
+      "lat": 10.622985857355,
+      "lon": 107.055587768555,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000279,
+      "lat": 10.766405660338,
+      "lon": 106.524939537048,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000280,
+      "lat": 10.7832164525575,
+      "lon": 106.701187491417,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000281,
+      "lat": 10.6484508725221,
+      "lon": 106.655831336975,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000282,
+      "lat": 10.7937134991298,
+      "lon": 106.651657819748,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000283,
+      "lat": 10.7860515343869,
+      "lon": 106.55412197113,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000284,
+      "lat": 10.7947673992211,
+      "lon": 106.59654378891,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000285,
+      "lat": 10.7697468141455,
+      "lon": 106.775082349777,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000286,
+      "lat": 10.7489509551128,
+      "lon": 106.581823825836,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000287,
+      "lat": 10.7991305062692,
+      "lon": 106.723707318306,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000288,
+      "lat": 10.779137682017,
+      "lon": 106.702335476875,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000289,
+      "lat": 10.768197450899,
+      "lon": 106.666828393936,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000290,
+      "lat": 10.8532003648042,
+      "lon": 106.633172035217,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000291,
+      "lat": 10.7536415,
+      "lon": 106.6864407,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000292,
+      "lat": 10.8351289878163,
+      "lon": 106.663491725922,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000293,
+      "lat": 10.8354978023394,
+      "lon": 106.765801906586,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000294,
+      "lat": 10.7709694352995,
+      "lon": 106.701128482819,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000295,
+      "lat": 10.8589376668263,
+      "lon": 106.711578369141,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000296,
+      "lat": 10.7546955197447,
+      "lon": 106.662520766258,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000297,
+      "lat": 10.7629906888237,
+      "lon": 106.567468643188,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000298,
+      "lat": 10.8960825794088,
+      "lon": 106.718090772629,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000299,
+      "lat": 11.00805287907,
+      "lon": 106.669006347656,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000300,
+      "lat": 10.9836400150392,
+      "lon": 106.576770544052,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000301,
+      "lat": 10.7489404145267,
+      "lon": 106.660348176956,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000302,
+      "lat": 10.6341211316771,
+      "lon": 107.048034667969,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000303,
+      "lat": 10.7805394362678,
+      "lon": 106.693907976151,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000304,
+      "lat": 10.7644610285251,
+      "lon": 106.659817099571,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000305,
+      "lat": 10.765389,
+      "lon": 106.681205,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000306,
+      "lat": 10.7846919631639,
+      "lon": 106.695957183838,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000307,
+      "lat": 10.7621527500863,
+      "lon": 106.657199263573,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000308,
+      "lat": 10.8502078623705,
+      "lon": 106.813673973084,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000309,
+      "lat": 10.7985614089434,
+      "lon": 106.726276874542,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000310,
+      "lat": 10.7235786992945,
+      "lon": 106.697700619698,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000311,
+      "lat": 10.7747057769436,
+      "lon": 106.699481606483,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000312,
+      "lat": 10.7857353555811,
+      "lon": 106.706600189209,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000313,
+      "lat": 10.7560025246799,
+      "lon": 106.701278686523,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000314,
+      "lat": 10.7344045962095,
+      "lon": 106.559443473816,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000315,
+      "lat": 10.7028218314316,
+      "lon": 106.633536815643,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000316,
+      "lat": 10.830049838744,
+      "lon": 106.804490089417,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000317,
+      "lat": 10.771135,
+      "lon": 106.693342,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000318,
+      "lat": 10.8616719345273,
+      "lon": 106.602745056152,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000319,
+      "lat": 10.7521974381054,
+      "lon": 106.610255241394,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000320,
+      "lat": 10.8144114199963,
+      "lon": 106.71005487442,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000321,
+      "lat": 10.7625269242757,
+      "lon": 106.686580181122,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000322,
+      "lat": 10.7990303873734,
+      "lon": 106.727387309074,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000323,
+      "lat": 10.7576520833075,
+      "lon": 106.669279932976,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000324,
+      "lat": 10.8093424582973,
+      "lon": 106.615083217621,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000325,
+      "lat": 10.8006480938667,
+      "lon": 106.661823391914,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000326,
+      "lat": 10.7692988698081,
+      "lon": 106.696676015854,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000327,
+      "lat": 10.8163926125139,
+      "lon": 106.791679859161,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000328,
+      "lat": 10.7713172490313,
+      "lon": 106.716717481613,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000329,
+      "lat": 10.7087675702381,
+      "lon": 106.572275161743,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000330,
+      "lat": 10.7805078178228,
+      "lon": 106.698188781738,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000331,
+      "lat": 10.784426,
+      "lon": 106.699659,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000332,
+      "lat": 10.7596494601112,
+      "lon": 106.684375405312,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000333,
+      "lat": 10.7878590168447,
+      "lon": 106.691815853119,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000334,
+      "lat": 10.865064709737,
+      "lon": 106.759042739868,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000335,
+      "lat": 10.8700853140978,
+      "lon": 106.814097762108,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000336,
+      "lat": 10.7978184191454,
+      "lon": 106.721127033234,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000337,
+      "lat": 10.846467192202,
+      "lon": 106.670604944229,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000338,
+      "lat": 10.7991621227557,
+      "lon": 106.729398965836,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000339,
+      "lat": 10.7449876687987,
+      "lon": 106.704325675964,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000340,
+      "lat": 10.8022710610062,
+      "lon": 106.746608018875,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000341,
+      "lat": 10.7601975506409,
+      "lon": 106.653256416321,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000342,
+      "lat": 10.7816671586319,
+      "lon": 106.681677103043,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000343,
+      "lat": 10.7825155824841,
+      "lon": 106.683688759804,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000344,
+      "lat": 10.8141637700114,
+      "lon": 106.668593287468,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000345,
+      "lat": 10.7886020312638,
+      "lon": 106.6847884655,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000346,
+      "lat": 10.7904463853615,
+      "lon": 106.652473211288,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000347,
+      "lat": 10.760766720521,
+      "lon": 106.67405962944,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000348,
+      "lat": 10.8452343413582,
+      "lon": 106.786707043648,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000349,
+      "lat": 10.773841521503,
+      "lon": 106.621397137642,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000350,
+      "lat": 10.7859250629045,
+      "lon": 106.641583442688,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000351,
+      "lat": 10.8451078948305,
+      "lon": 106.71789765358,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000352,
+      "lat": 10.8081937627675,
+      "lon": 106.69519007206,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000353,
+      "lat": 10.8310719980749,
+      "lon": 106.676913499832,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000354,
+      "lat": 10.7738836803625,
+      "lon": 106.621649265289,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000355,
+      "lat": 10.777768,
+      "lon": 106.68202,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000356,
+      "lat": 10.7939137404315,
+      "lon": 106.576459407806,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000357,
+      "lat": 10.9846089851621,
+      "lon": 106.66610956192,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000358,
+      "lat": 10.7767873576075,
+      "lon": 106.697995662689,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000359,
+      "lat": 10.8419361769392,
+      "lon": 106.676613092422,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000360,
+      "lat": 10.763649,
+      "lon": 106.659903,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000361,
+      "lat": 10.563928386027,
+      "lon": 107.059192657471,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000362,
+      "lat": 10.774816,
+      "lon": 106.700909,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000363,
+      "lat": 10.7650143803183,
+      "lon": 106.498975753784,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000364,
+      "lat": 10.8235795946401,
+      "lon": 106.629202365875,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000365,
+      "lat": 10.8511456568495,
+      "lon": 106.757980585098,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000366,
+      "lat": 10.8031773894881,
+      "lon": 106.692352294922,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000367,
+      "lat": 10.702737493872,
+      "lon": 106.570858955383,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000368,
+      "lat": 10.8601019727034,
+      "lon": 106.698827147484,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000369,
+      "lat": 10.8013067666529,
+      "lon": 106.662268638611,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000370,
+      "lat": 10.7568773715932,
+      "lon": 106.684874296188,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000371,
+      "lat": 10.788566,
+      "lon": 106.699558,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000372,
+      "lat": 10.8160870038835,
+      "lon": 106.680099964142,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000373,
+      "lat": 10.7275738904052,
+      "lon": 106.677889823914,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000374,
+      "lat": 10.7497256871815,
+      "lon": 106.649479866028,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000375,
+      "lat": 10.7492250102216,
+      "lon": 106.580879688263,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000376,
+      "lat": 10.7528720275909,
+      "lon": 106.702179908752,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000377,
+      "lat": 10.7903304548658,
+      "lon": 106.754236221313,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000378,
+      "lat": 10.7045402040992,
+      "lon": 106.732370853424,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000379,
+      "lat": 10.8048741133609,
+      "lon": 106.664215922356,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000380,
+      "lat": 10.7282010989927,
+      "lon": 106.700441837311,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000381,
+      "lat": 10.8026188385378,
+      "lon": 106.698435544968,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000382,
+      "lat": 10.7920852162229,
+      "lon": 106.699739098549,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000383,
+      "lat": 10.769072262419,
+      "lon": 106.683275699615,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000384,
+      "lat": 10.7564346782916,
+      "lon": 106.719351410866,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000385,
+      "lat": 10.7689774034613,
+      "lon": 106.694637537003,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000386,
+      "lat": 10.7882331590867,
+      "lon": 106.703939437866,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000387,
+      "lat": 10.8619827649163,
+      "lon": 106.653299331665,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000388,
+      "lat": 10.7307995207108,
+      "lon": 106.732006072998,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000389,
+      "lat": 10.7291234621994,
+      "lon": 106.700549125671,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000390,
+      "lat": 10.8730512767713,
+      "lon": 106.732392311096,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000391,
+      "lat": 10.8374050930507,
+      "lon": 106.732848286629,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000392,
+      "lat": 10.7681342114135,
+      "lon": 106.773290634155,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000393,
+      "lat": 10.8055485847835,
+      "lon": 106.817160844803,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000394,
+      "lat": 10.8522309658882,
+      "lon": 106.626455783844,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000395,
+      "lat": 10.7485662234825,
+      "lon": 106.594237089157,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000396,
+      "lat": 10.7617627652255,
+      "lon": 106.5702688694,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000397,
+      "lat": 10.7911261587324,
+      "lon": 106.718181967735,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000398,
+      "lat": 10.8533952979021,
+      "lon": 106.751462817192,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000399,
+      "lat": 10.8442965283387,
+      "lon": 106.640124320984,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000400,
+      "lat": 10.7817830924671,
+      "lon": 106.696933507919,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000401,
+      "lat": 10.7654465210122,
+      "lon": 106.60413980484,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000402,
+      "lat": 10.839438820585,
+      "lon": 106.647216081619,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000403,
+      "lat": 10.7971913554037,
+      "lon": 106.681151390076,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000404,
+      "lat": 10.7878115903301,
+      "lon": 106.677889823914,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000405,
+      "lat": 10.7703792050172,
+      "lon": 106.686387062073,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000406,
+      "lat": 10.9929925503389,
+      "lon": 106.655187606812,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000407,
+      "lat": 10.7190774577163,
+      "lon": 106.655761599541,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000408,
+      "lat": 10.8227260178037,
+      "lon": 106.629813909531,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000409,
+      "lat": 10.8135788937036,
+      "lon": 106.579173803329,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000410,
+      "lat": 10.8146485314923,
+      "lon": 106.671742200851,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000411,
+      "lat": 10.7710959130666,
+      "lon": 106.673265695572,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000412,
+      "lat": 10.7232729964823,
+      "lon": 106.660873889923,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000413,
+      "lat": 10.7731,
+      "lon": 106.70004,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000414,
+      "lat": 10.782987,
+      "lon": 106.698076,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000415,
+      "lat": 10.7763973916927,
+      "lon": 106.601006984711,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000416,
+      "lat": 10.7643450880206,
+      "lon": 106.707345843315,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000417,
+      "lat": 10.6882837981823,
+      "lon": 106.585782766342,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000418,
+      "lat": 10.7682501504601,
+      "lon": 106.695769429207,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000419,
+      "lat": 10.7803181070833,
+      "lon": 106.532835960388,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000420,
+      "lat": 10.7980239271457,
+      "lon": 106.6437292099,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000421,
+      "lat": 10.8136315853096,
+      "lon": 106.665363907814,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000422,
+      "lat": 10.8620881310764,
+      "lon": 106.649731993675,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000423,
+      "lat": 10.7025688186824,
+      "lon": 106.571438312531,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000424,
+      "lat": 10.7611040058688,
+      "lon": 106.683179140091,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000425,
+      "lat": 10.8536007677866,
+      "lon": 106.751317977905,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000426,
+      "lat": 10.7669642785384,
+      "lon": 106.676344871521,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000427,
+      "lat": 10.8133575888573,
+      "lon": 106.709566712379,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000428,
+      "lat": 10.827699912827,
+      "lon": 106.805992126465,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000429,
+      "lat": 10.7717072215258,
+      "lon": 106.697888374329,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000430,
+      "lat": 10.7536309389593,
+      "lon": 106.633923053741,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000431,
+      "lat": 10.7554228054478,
+      "lon": 106.723868250847,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000432,
+      "lat": 10.8082464553192,
+      "lon": 106.618773937225,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000433,
+      "lat": 10.7548430851016,
+      "lon": 106.658910512924,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000434,
+      "lat": 10.7601026888897,
+      "lon": 106.574045419693,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000435,
+      "lat": 10.7828791919741,
+      "lon": 106.672096252441,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000436,
+      "lat": 10.7525663544172,
+      "lon": 106.667847633362,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000437,
+      "lat": 10.8253815821995,
+      "lon": 106.603088378906,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000438,
+      "lat": 10.7848974801384,
+      "lon": 106.683104038239,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000439,
+      "lat": 10.759539,
+      "lon": 106.668851,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000440,
+      "lat": 10.7908574113044,
+      "lon": 106.555495262146,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000441,
+      "lat": 10.9802907242505,
+      "lon": 106.610898971558,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000442,
+      "lat": 10.8021340576256,
+      "lon": 106.745932102203,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000443,
+      "lat": 10.7899088890498,
+      "lon": 106.689380407333,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000444,
+      "lat": 10.7912052020479,
+      "lon": 106.796894073486,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000445,
+      "lat": 10.8244331690453,
+      "lon": 106.769192218781,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000446,
+      "lat": 10.7999419950356,
+      "lon": 106.640210151672,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000447,
+      "lat": 10.7478547321893,
+      "lon": 106.585021018982,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000448,
+      "lat": 10.9929293585276,
+      "lon": 106.655960083008,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000449,
+      "lat": 10.7675334356397,
+      "lon": 106.695860624313,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000450,
+      "lat": 10.756524271036,
+      "lon": 106.591758728027,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000451,
+      "lat": 10.8111972234488,
+      "lon": 106.676033735275,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000452,
+      "lat": 10.8167087590452,
+      "lon": 106.774277687073,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000453,
+      "lat": 10.7688034952946,
+      "lon": 106.651834845543,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000454,
+      "lat": 10.7601553898663,
+      "lon": 106.786760687828,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000455,
+      "lat": 10.8018284344744,
+      "lon": 106.64838552475,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000456,
+      "lat": 10.7375142028136,
+      "lon": 106.656239032745,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000457,
+      "lat": 10.7581738268099,
+      "lon": 106.606982946396,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000458,
+      "lat": 10.7326336873021,
+      "lon": 106.516485214233,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000459,
+      "lat": 10.8885285926454,
+      "lon": 106.596522331238,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000460,
+      "lat": 10.7957475229889,
+      "lon": 106.638236045837,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000461,
+      "lat": 10.8605550497817,
+      "lon": 106.692035794258,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000462,
+      "lat": 10.8664976715355,
+      "lon": 106.761660575867,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000463,
+      "lat": 10.7543371464344,
+      "lon": 106.634910106659,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000464,
+      "lat": 10.7302724592873,
+      "lon": 106.577425003052,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000465,
+      "lat": 10.8244858587438,
+      "lon": 106.713847517967,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000466,
+      "lat": 10.7433433113335,
+      "lon": 106.729581356049,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000467,
+      "lat": 10.75418958083,
+      "lon": 106.643235683441,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000468,
+      "lat": 10.7579524811918,
+      "lon": 106.699776649475,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000469,
+      "lat": 10.7596125693667,
+      "lon": 106.713321805,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000470,
+      "lat": 10.7820887360004,
+      "lon": 106.739709377289,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000471,
+      "lat": 10.7684240589462,
+      "lon": 106.684364676476,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000472,
+      "lat": 10.6939873445986,
+      "lon": 106.610469818115,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000473,
+      "lat": 10.7692092808607,
+      "lon": 106.669843196869,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000474,
+      "lat": 10.7642238774455,
+      "lon": 106.590535640717,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000475,
+      "lat": 11.0087690153912,
+      "lon": 106.668190956116,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000476,
+      "lat": 10.9974791343309,
+      "lon": 106.682739257813,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000477,
+      "lat": 10.7892923479795,
+      "lon": 106.660181879997,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000478,
+      "lat": 10.8456979781692,
+      "lon": 106.718176603317,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000479,
+      "lat": 10.7562818435485,
+      "lon": 106.685163974762,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000480,
+      "lat": 10.7909838807122,
+      "lon": 106.792902946472,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000481,
+      "lat": 10.8618299839181,
+      "lon": 106.649796366692,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000482,
+      "lat": 10.752102573838,
+      "lon": 106.725064516068,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000483,
+      "lat": 10.7965537514336,
+      "lon": 106.778896450996,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000484,
+      "lat": 10.8445494220268,
+      "lon": 106.78128361702,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000485,
+      "lat": 10.8491120089147,
+      "lon": 106.624749898911,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000486,
+      "lat": 10.7888760503025,
+      "lon": 106.514360904694,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000487,
+      "lat": 10.8067078290005,
+      "lon": 106.823662519455,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000488,
+      "lat": 10.7573411448313,
+      "lon": 106.678184866905,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000489,
+      "lat": 10.8017125083701,
+      "lon": 106.649898290634,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000490,
+      "lat": 10.7904358462274,
+      "lon": 106.781616210938,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000491,
+      "lat": 10.8133259738659,
+      "lon": 106.668566465378,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000492,
+      "lat": 10.7445238765742,
+      "lon": 106.539101600647,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000493,
+      "lat": 10.7739732679194,
+      "lon": 106.528930664063,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000494,
+      "lat": 10.7970385413523,
+      "lon": 106.645912528038,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000495,
+      "lat": 10.7832480707178,
+      "lon": 106.788783073425,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000496,
+      "lat": 10.8610924193788,
+      "lon": 106.686226129532,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000497,
+      "lat": 10.7790955238933,
+      "lon": 106.518802642822,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000498,
+      "lat": 10.7698416728609,
+      "lon": 106.694197654724,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000499,
+      "lat": 10.5148176695387,
+      "lon": 107.088375091553,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000500,
+      "lat": 10.979005766129,
+      "lon": 106.617078781128,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000501,
+      "lat": 10.8006744408059,
+      "lon": 106.660782694817,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000502,
+      "lat": 10.8266672041268,
+      "lon": 106.755888462067,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000503,
+      "lat": 10.775708,
+      "lon": 106.700359,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000504,
+      "lat": 10.7711749616441,
+      "lon": 106.699524521828,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000505,
+      "lat": 10.7765712954739,
+      "lon": 106.683694124222,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000506,
+      "lat": 10.8366990807787,
+      "lon": 106.658325791359,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000507,
+      "lat": 10.8023975256098,
+      "lon": 106.641572713852,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000508,
+      "lat": 10.8589007882855,
+      "lon": 106.777850389481,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000509,
+      "lat": 10.7625638146636,
+      "lon": 106.708472371101,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000510,
+      "lat": 10.8418834903115,
+      "lon": 106.746854782104,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000511,
+      "lat": 10.767465,
+      "lon": 106.674156,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000512,
+      "lat": 10.4997959914388,
+      "lon": 107.101764678955,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000513,
+      "lat": 10.9827974297384,
+      "lon": 106.592037677765,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000514,
+      "lat": 10.838553676621,
+      "lon": 106.675518751144,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000515,
+      "lat": 10.7700419300508,
+      "lon": 106.682138442993,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000516,
+      "lat": 10.7652778808151,
+      "lon": 106.690131425858,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000517,
+      "lat": 10.8502078623705,
+      "lon": 106.652623414993,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000518,
+      "lat": 10.7937556552044,
+      "lon": 106.66899561882,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000519,
+      "lat": 10.8566248466676,
+      "lon": 106.639485955238,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000520,
+      "lat": 10.75113811876,
+      "lon": 106.68364584446,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000521,
+      "lat": 10.783880433226,
+      "lon": 106.670325994492,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000522,
+      "lat": 10.7997417577515,
+      "lon": 106.730428934097,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000523,
+      "lat": 10.7916478442304,
+      "lon": 106.689380407333,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000524,
+      "lat": 10.7778940148849,
+      "lon": 106.665540933609,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000525,
+      "lat": 10.7958634513952,
+      "lon": 106.681923866272,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000526,
+      "lat": 10.7727295794518,
+      "lon": 106.679091453552,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000527,
+      "lat": 10.7563292750288,
+      "lon": 106.592434644699,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000528,
+      "lat": 10.8200809679719,
+      "lon": 106.704116463661,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000529,
+      "lat": 10.8037570167341,
+      "lon": 106.632571220398,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000530,
+      "lat": 10.7497836602495,
+      "lon": 106.642361283302,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000531,
+      "lat": 10.7771984022141,
+      "lon": 106.701825857162,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000532,
+      "lat": 10.8592853785591,
+      "lon": 106.70542538166,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000533,
+      "lat": 10.7559709036596,
+      "lon": 106.624610424042,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000534,
+      "lat": 10.779127,
+      "lon": 106.697417,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000535,
+      "lat": 10.775615,
+      "lon": 106.699042,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000536,
+      "lat": 10.7414565055181,
+      "lon": 106.598871946335,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000537,
+      "lat": 10.7604188946108,
+      "lon": 106.677095890045,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000538,
+      "lat": 10.8266882798502,
+      "lon": 106.760228276253,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000539,
+      "lat": 10.7964536316791,
+      "lon": 106.647017598152,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000540,
+      "lat": 10.7581316657523,
+      "lon": 106.715644598007,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000541,
+      "lat": 10.5455338805464,
+      "lon": 107.071552276611,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000542,
+      "lat": 10.8243804793376,
+      "lon": 106.808009147644,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000543,
+      "lat": 10.6965544326304,
+      "lon": 106.596699357033,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000544,
+      "lat": 10.8428107736029,
+      "lon": 106.828694343567,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000545,
+      "lat": 10.6895647333739,
+      "lon": 106.702550053597,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000546,
+      "lat": 10.8822808688795,
+      "lon": 106.769835948944,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000547,
+      "lat": 10.7561079280569,
+      "lon": 106.683527827263,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000548,
+      "lat": 10.7114030554397,
+      "lon": 106.59907579422,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000549,
+      "lat": 10.7687191761474,
+      "lon": 106.703091859818,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000550,
+      "lat": 10.8498285289366,
+      "lon": 106.587703227997,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000551,
+      "lat": 10.8004004325254,
+      "lon": 106.665455102921,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000552,
+      "lat": 10.7524240581789,
+      "lon": 106.669510602951,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000553,
+      "lat": 10.7617258747396,
+      "lon": 106.569678783417,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000554,
+      "lat": 10.8619616916798,
+      "lon": 106.671023368835,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000555,
+      "lat": 10.82640375746,
+      "lon": 106.806828975677,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000556,
+      "lat": 10.7884439432433,
+      "lon": 106.617207527161,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000557,
+      "lat": 10.8289275670072,
+      "lon": 106.722747087479,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000558,
+      "lat": 10.8462459116556,
+      "lon": 106.52880191803,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000559,
+      "lat": 10.7685031082248,
+      "lon": 106.683892607689,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000560,
+      "lat": 10.8536955999934,
+      "lon": 106.679220199585,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000561,
+      "lat": 10.7547007899372,
+      "lon": 106.669499874115,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000562,
+      "lat": 10.7873373247725,
+      "lon": 106.704819202423,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000563,
+      "lat": 10.8495545656016,
+      "lon": 106.718916893005,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000564,
+      "lat": 10.768198,
+      "lon": 106.668459,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000565,
+      "lat": 10.809674419948,
+      "lon": 106.712254285812,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000566,
+      "lat": 10.7517441974476,
+      "lon": 106.624084711075,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000567,
+      "lat": 10.757040746338,
+      "lon": 106.717768907547,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000568,
+      "lat": 10.8403450366927,
+      "lon": 106.716363430023,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000569,
+      "lat": 10.761236,
+      "lon": 106.700404,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000570,
+      "lat": 10.795418,
+      "lon": 106.655729,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000571,
+      "lat": 10.8992431864459,
+      "lon": 106.819392442703,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000572,
+      "lat": 10.8295124133666,
+      "lon": 106.52455329895,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000573,
+      "lat": 10.7801916331905,
+      "lon": 106.516485214233,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000574,
+      "lat": 10.7843863222755,
+      "lon": 106.684466600418,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000575,
+      "lat": 10.861629788009,
+      "lon": 106.678490638733,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000576,
+      "lat": 10.705952846726,
+      "lon": 106.597981452942,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000577,
+      "lat": 10.790705,
+      "lon": 106.697491,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000578,
+      "lat": 10.8616403246391,
+      "lon": 106.663309335709,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000579,
+      "lat": 10.9801854000247,
+      "lon": 106.611521244049,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000580,
+      "lat": 10.7790322866967,
+      "lon": 106.700012683868,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000581,
+      "lat": 10.7704213643614,
+      "lon": 106.631401777267,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000582,
+      "lat": 10.6059447275766,
+      "lon": 107.05472946167,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000583,
+      "lat": 10.7554702370632,
+      "lon": 106.723374724388,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000584,
+      "lat": 10.8344440453534,
+      "lon": 106.606779098511,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000585,
+      "lat": 10.9967629705727,
+      "lon": 106.684069633484,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000586,
+      "lat": 10.8306083386046,
+      "lon": 106.67790055275,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000587,
+      "lat": 10.820344420197,
+      "lon": 106.683468818665,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000588,
+      "lat": 10.7557179353779,
+      "lon": 106.666420698166,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000589,
+      "lat": 10.8018653200436,
+      "lon": 106.645107865334,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000590,
+      "lat": 10.7652936908376,
+      "lon": 106.707260012627,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000591,
+      "lat": 10.7994361321658,
+      "lon": 106.619310379028,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000592,
+      "lat": 10.7946620093783,
+      "lon": 106.650145053864,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000593,
+      "lat": 10.788032914001,
+      "lon": 106.517043113709,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000594,
+      "lat": 10.9836610796409,
+      "lon": 106.577167510986,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000595,
+      "lat": 10.7537258027461,
+      "lon": 106.653825044632,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000596,
+      "lat": 10.7980555437486,
+      "lon": 106.658374071121,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000597,
+      "lat": 10.8112288386645,
+      "lon": 106.695485115051,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000598,
+      "lat": 10.8444440496827,
+      "lon": 106.718230247498,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000599,
+      "lat": 10.773652,
+      "lon": 106.689579,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000600,
+      "lat": 10.7971175831128,
+      "lon": 106.664553880692,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000601,
+      "lat": 10.7995520591487,
+      "lon": 106.731228232384,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000602,
+      "lat": 10.7958318345615,
+      "lon": 106.515905857086,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000603,
+      "lat": 10.774969,
+      "lon": 106.686639,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000604,
+      "lat": 10.9707271314364,
+      "lon": 106.713767051697,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000605,
+      "lat": 10.777922,
+      "lon": 106.689658,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000606,
+      "lat": 10.9698845093027,
+      "lon": 106.715397834778,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000607,
+      "lat": 10.773823,
+      "lon": 106.67782,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000608,
+      "lat": 10.7470852656437,
+      "lon": 106.595476269722,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000609,
+      "lat": 10.7845127944049,
+      "lon": 106.678436994553,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000610,
+      "lat": 10.7793063144528,
+      "lon": 106.682181358337,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000611,
+      "lat": 10.7782523601788,
+      "lon": 106.573798656464,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000612,
+      "lat": 10.7612726484012,
+      "lon": 106.675046682358,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000613,
+      "lat": 10.7702052976598,
+      "lon": 106.697469949722,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000614,
+      "lat": 10.7281852870275,
+      "lon": 106.607261896133,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000615,
+      "lat": 10.775301268578,
+      "lon": 106.70676112175,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000616,
+      "lat": 10.8125250596398,
+      "lon": 106.577596664429,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000617,
+      "lat": 10.780518,
+      "lon": 106.695957,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000618,
+      "lat": 10.7708113380158,
+      "lon": 106.658003926277,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000619,
+      "lat": 10.7663399395947,
+      "lon": 106.688103715542,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000620,
+      "lat": 10.7839015119534,
+      "lon": 106.69704079628,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000621,
+      "lat": 10.7747690150491,
+      "lon": 106.647881269455,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000622,
+      "lat": 10.8613452988547,
+      "lon": 106.682245731354,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000623,
+      "lat": 11.0027871174418,
+      "lon": 106.675293445587,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000624,
+      "lat": 10.8102803807443,
+      "lon": 106.712415218353,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000625,
+      "lat": 10.7704951431996,
+      "lon": 106.658336520195,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000626,
+      "lat": 10.777664,
+      "lon": 106.681336,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000627,
+      "lat": 10.8444335124463,
+      "lon": 106.781578660011,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000628,
+      "lat": 10.7480971664479,
+      "lon": 106.635103225708,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000629,
+      "lat": 10.7987511081718,
+      "lon": 106.662569046021,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000630,
+      "lat": 10.8261245037402,
+      "lon": 106.689493060112,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000631,
+      "lat": 10.7887970063747,
+      "lon": 106.716953516006,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000632,
+      "lat": 10.770674,
+      "lon": 106.702639,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000633,
+      "lat": 10.8883494860312,
+      "lon": 106.596280932426,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000634,
+      "lat": 10.7675070857977,
+      "lon": 106.706036925316,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000635,
+      "lat": 10.7632541910898,
+      "lon": 106.703810691834,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000636,
+      "lat": 10.8446442571047,
+      "lon": 106.640725135803,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000637,
+      "lat": 10.759206770879,
+      "lon": 106.665605306625,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000638,
+      "lat": 10.7923592320866,
+      "lon": 106.694144010544,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000639,
+      "lat": 10.765059,
+      "lon": 106.68172,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000640,
+      "lat": 10.8016545453012,
+      "lon": 106.71106338501,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000641,
+      "lat": 10.8230474266509,
+      "lon": 106.702968478203,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000642,
+      "lat": 10.5881433260604,
+      "lon": 107.055244445801,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000643,
+      "lat": 10.9733392447841,
+      "lon": 106.639308929443,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000644,
+      "lat": 10.8647433460363,
+      "lon": 106.724211573601,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000645,
+      "lat": 10.786135848679,
+      "lon": 106.680936813354,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000646,
+      "lat": 10.7688351149688,
+      "lon": 106.652623414993,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000647,
+      "lat": 10.7814721788992,
+      "lon": 106.692835092545,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000648,
+      "lat": 10.7667745592657,
+      "lon": 106.706455349922,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000649,
+      "lat": 10.7887074232314,
+      "lon": 106.703531742096,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000650,
+      "lat": 10.7980089972696,
+      "lon": 106.724379211664,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000651,
+      "lat": 10.8045368770814,
+      "lon": 106.792543530464,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000652,
+      "lat": 10.7990461956223,
+      "lon": 106.641937494278,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000653,
+      "lat": 10.7693146796196,
+      "lon": 106.526484489441,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000654,
+      "lat": 10.7998787622235,
+      "lon": 106.706600189209,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000655,
+      "lat": 10.7550275416962,
+      "lon": 106.643267869949,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000656,
+      "lat": 10.769962881176,
+      "lon": 106.591436862946,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000657,
+      "lat": 10.7982347044359,
+      "lon": 106.560130119324,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000658,
+      "lat": 10.8068184838962,
+      "lon": 106.711615920067,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000659,
+      "lat": 10.7131108376067,
+      "lon": 106.731684207916,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000660,
+      "lat": 10.7667007795163,
+      "lon": 106.64261341095,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000661,
+      "lat": 10.8228313977916,
+      "lon": 106.703445911407,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000662,
+      "lat": 10.8655019745646,
+      "lon": 106.793106794357,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000663,
+      "lat": 10.739928078758,
+      "lon": 106.703596115112,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000664,
+      "lat": 10.7702738066308,
+      "lon": 106.77515745163,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000665,
+      "lat": 10.9835768212251,
+      "lon": 106.666603088379,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000666,
+      "lat": 10.7604452450726,
+      "lon": 106.712136268616,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000667,
+      "lat": 10.8346442594662,
+      "lon": 106.664371490479,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000668,
+      "lat": 10.7589116443632,
+      "lon": 106.677567958832,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000669,
+      "lat": 10.8028664980496,
+      "lon": 106.709464788437,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000670,
+      "lat": 10.7388529049553,
+      "lon": 106.689584255218,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000671,
+      "lat": 10.7592436616732,
+      "lon": 106.713917255402,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000672,
+      "lat": 10.7708851167585,
+      "lon": 106.551203727722,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000673,
+      "lat": 10.791464,
+      "lon": 106.687554,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000674,
+      "lat": 10.8005216285264,
+      "lon": 106.664301753044,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000675,
+      "lat": 10.7650143803183,
+      "lon": 106.692867279053,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000676,
+      "lat": 10.7379990877391,
+      "lon": 106.721824407578,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000677,
+      "lat": 10.7909628024813,
+      "lon": 106.791990995407,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000678,
+      "lat": 10.7801863634439,
+      "lon": 106.684262752533,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000679,
+      "lat": 10.898568926428,
+      "lon": 106.820733547211,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000680,
+      "lat": 10.7677758540786,
+      "lon": 106.671495437622,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000681,
+      "lat": 10.7496677141024,
+      "lon": 106.754032373428,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000682,
+      "lat": 10.840819218446,
+      "lon": 106.74354493618,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000683,
+      "lat": 10.7298402682344,
+      "lon": 106.581319570541,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000684,
+      "lat": 10.8015491578746,
+      "lon": 106.713750958443,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000685,
+      "lat": 10.5004711387125,
+      "lon": 107.099533081055,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000686,
+      "lat": 10.8007429428369,
+      "lon": 106.709132194519,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000687,
+      "lat": 10.7817936319045,
+      "lon": 106.512622833252,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000688,
+      "lat": 10.7596389198989,
+      "lon": 106.698489189148,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000689,
+      "lat": 10.7778940148849,
+      "lon": 106.701037287712,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000690,
+      "lat": 10.8053483512381,
+      "lon": 106.695023775101,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000691,
+      "lat": 10.7490827124077,
+      "lon": 106.659994125366,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000692,
+      "lat": 10.7860304558102,
+      "lon": 106.690008044243,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000693,
+      "lat": 10.7284488196731,
+      "lon": 106.677117347717,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000694,
+      "lat": 10.7743421575788,
+      "lon": 106.688017845154,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000695,
+      "lat": 10.7661000008843,
+      "lon": 106.590557098389,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000696,
+      "lat": 10.8049478837466,
+      "lon": 106.791937351227,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000697,
+      "lat": 10.7289864255581,
+      "lon": 106.700313091278,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000698,
+      "lat": 10.8062968247449,
+      "lon": 106.6783618927,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000699,
+      "lat": 10.8267936584446,
+      "lon": 106.679542064667,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000700,
+      "lat": 10.8168141411482,
+      "lon": 106.711433529854,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000701,
+      "lat": 10.865338658848,
+      "lon": 106.793847084045,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000702,
+      "lat": 10.7587798913611,
+      "lon": 106.692545413971,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000703,
+      "lat": 10.8260981590362,
+      "lon": 106.680099964142,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000704,
+      "lat": 10.7980818909152,
+      "lon": 106.723358631134,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000705,
+      "lat": 10.8083518403949,
+      "lon": 106.709260940552,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000706,
+      "lat": 10.6524259645754,
+      "lon": 106.654586791992,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000707,
+      "lat": 10.7587008395322,
+      "lon": 106.662740707397,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000708,
+      "lat": 10.767891793263,
+      "lon": 106.685453653336,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000709,
+      "lat": 10.7712223907807,
+      "lon": 106.695914268494,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000710,
+      "lat": 10.7375247437985,
+      "lon": 106.730353832245,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000711,
+      "lat": 10.7767662783818,
+      "lon": 106.700028777123,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000712,
+      "lat": 10.781431,
+      "lon": 106.699614,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000713,
+      "lat": 10.7577416756903,
+      "lon": 106.674488782883,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000714,
+      "lat": 10.8675723883698,
+      "lon": 106.615512371063,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000715,
+      "lat": 10.7466952613032,
+      "lon": 106.660562753677,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000716,
+      "lat": 10.797381,
+      "lon": 106.672665,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000717,
+      "lat": 10.8076721060064,
+      "lon": 106.664478778839,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000718,
+      "lat": 10.8142322689639,
+      "lon": 106.712779998779,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000719,
+      "lat": 10.7753434272331,
+      "lon": 106.780436038971,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000720,
+      "lat": 10.8036621687159,
+      "lon": 106.721674203873,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000721,
+      "lat": 10.7199365991593,
+      "lon": 106.655665040016,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000722,
+      "lat": 10.8509770648006,
+      "lon": 106.75500869751,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000723,
+      "lat": 10.7509852813336,
+      "lon": 106.658996343613,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000724,
+      "lat": 10.829417573494,
+      "lon": 106.6819024086,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000725,
+      "lat": 10.7672172373829,
+      "lon": 106.59831404686,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000726,
+      "lat": 10.8528104982269,
+      "lon": 106.632506847382,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000727,
+      "lat": 10.8104489957249,
+      "lon": 106.7762196064,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000728,
+      "lat": 10.7379358419233,
+      "lon": 106.721234321594,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000729,
+      "lat": 10.7673753365528,
+      "lon": 106.699846386909,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000730,
+      "lat": 10.7621422099615,
+      "lon": 106.656598448753,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000731,
+      "lat": 10.8242434860543,
+      "lon": 106.714024543762,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000732,
+      "lat": 10.8530844585776,
+      "lon": 106.73014998436,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000733,
+      "lat": 10.7974969832732,
+      "lon": 106.720730066299,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000734,
+      "lat": 10.7893713917772,
+      "lon": 106.690120697021,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000735,
+      "lat": 10.7544425503934,
+      "lon": 106.642913818359,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000736,
+      "lat": 10.7584267930315,
+      "lon": 106.661485433578,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000737,
+      "lat": 10.7550749733738,
+      "lon": 106.67188167572,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000738,
+      "lat": 10.7904674636287,
+      "lon": 106.701471805573,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000739,
+      "lat": 10.9827974297384,
+      "lon": 106.591501235962,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000740,
+      "lat": 10.7636125538021,
+      "lon": 106.659564971924,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000741,
+      "lat": 10.7899721239599,
+      "lon": 106.514682769775,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000742,
+      "lat": 10.788633648858,
+      "lon": 106.69774889946,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000743,
+      "lat": 10.7482763568618,
+      "lon": 106.58505320549,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000744,
+      "lat": 10.7927439077816,
+      "lon": 106.707404851913,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000745,
+      "lat": 10.7890446772791,
+      "lon": 106.660680770874,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000746,
+      "lat": 10.8012804197692,
+      "lon": 106.711969971657,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000747,
+      "lat": 10.7953154258079,
+      "lon": 106.709818840027,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000748,
+      "lat": 10.8105965337175,
+      "lon": 106.709175109863,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000749,
+      "lat": 10.7712645500069,
+      "lon": 106.687191724777,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000750,
+      "lat": 10.7965800987319,
+      "lon": 106.613742113113,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000751,
+      "lat": 10.7622528812529,
+      "lon": 106.676441431046,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000752,
+      "lat": 10.7535782368426,
+      "lon": 106.669569611549,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000753,
+      "lat": 10.7794538677567,
+      "lon": 106.678587198257,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000754,
+      "lat": 10.809194919668,
+      "lon": 106.756038665771,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000755,
+      "lat": 10.8600387525913,
+      "lon": 106.645692586899,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000756,
+      "lat": 10.767428,
+      "lon": 106.674596,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000757,
+      "lat": 10.7802232516687,
+      "lon": 106.677144169807,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000758,
+      "lat": 10.8262720340397,
+      "lon": 106.689149737358,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000759,
+      "lat": 10.8343386694508,
+      "lon": 106.607272624969,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000760,
+      "lat": 10.7711380723106,
+      "lon": 106.672922372818,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000761,
+      "lat": 10.792733368728,
+      "lon": 106.806946992874,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000762,
+      "lat": 10.7143336880567,
+      "lon": 106.736941337585,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000763,
+      "lat": 10.7668302628021,
+      "lon": 106.688015724794,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000764,
+      "lat": 10.6241668905482,
+      "lon": 107.054214477539,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000765,
+      "lat": 10.8030720025958,
+      "lon": 106.710022687912,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000766,
+      "lat": 10.776014,
+      "lon": 106.691731,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000767,
+      "lat": 10.775996885673,
+      "lon": 106.780489683151,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000768,
+      "lat": 10.8029560769717,
+      "lon": 106.610062122345,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000769,
+      "lat": 10.973507767433,
+      "lon": 106.639952659607,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000770,
+      "lat": 10.7763868520664,
+      "lon": 106.663513183594,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000771,
+      "lat": 10.8474892954581,
+      "lon": 106.635167598724,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000772,
+      "lat": 10.8001422321862,
+      "lon": 106.711294054985,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000773,
+      "lat": 10.795078299042,
+      "lon": 106.718080043793,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000774,
+      "lat": 10.76009,
+      "lon": 106.669124,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000775,
+      "lat": 10.6852580285724,
+      "lon": 106.571159362793,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000776,
+      "lat": 10.8015070028935,
+      "lon": 106.665642857552,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000777,
+      "lat": 10.6487988269479,
+      "lon": 107.040996551514,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000778,
+      "lat": 10.772307988975,
+      "lon": 106.698939800262,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000779,
+      "lat": 10.7445238765742,
+      "lon": 106.701600551605,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000780,
+      "lat": 10.7993728992472,
+      "lon": 106.677471399307,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000781,
+      "lat": 10.7499628496621,
+      "lon": 106.593507528305,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000782,
+      "lat": 10.7381993660681,
+      "lon": 106.718316078186,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000783,
+      "lat": 10.7778307774358,
+      "lon": 106.656131744385,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000784,
+      "lat": 10.8239589613426,
+      "lon": 106.713756322861,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000785,
+      "lat": 10.7087254022885,
+      "lon": 106.572715044022,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000786,
+      "lat": 10.7715702042204,
+      "lon": 106.693022847176,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000787,
+      "lat": 10.5993642352589,
+      "lon": 107.054386138916,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000788,
+      "lat": 10.8118084503619,
+      "lon": 106.519918441772,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000789,
+      "lat": 10.7563292750288,
+      "lon": 106.666474342346,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000790,
+      "lat": 10.7420784148825,
+      "lon": 106.688178777695,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000791,
+      "lat": 10.9791953504657,
+      "lon": 106.616520881653,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000792,
+      "lat": 10.8172620146729,
+      "lon": 106.713198423386,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000793,
+      "lat": 10.7800124617515,
+      "lon": 106.68729364872,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000794,
+      "lat": 10.7535518857808,
+      "lon": 106.651153564453,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000795,
+      "lat": 10.7817936319045,
+      "lon": 106.740009784698,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000796,
+      "lat": 16.07411,
+      "lon": 108.21639,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000797,
+      "lat": 16.0626,
+      "lon": 108.17891,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000798,
+      "lat": 16.01169,
+      "lon": 108.1842,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000799,
+      "lat": 16.06078,
+      "lon": 108.22277,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000800,
+      "lat": 16.07598,
+      "lon": 108.22217,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000801,
+      "lat": 16.06552,
+      "lon": 108.20124,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000802,
+      "lat": 16.07441,
+      "lon": 108.21785,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000803,
+      "lat": 16.07152,
+      "lon": 108.22428,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000804,
+      "lat": 16.06996,
+      "lon": 108.21234,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000805,
+      "lat": 16.07028,
+      "lon": 108.20959,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000806,
+      "lat": 16.06494,
+      "lon": 108.21759,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000807,
+      "lat": 16.06599,
+      "lon": 108.2162,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000808,
+      "lat": 16.06432,
+      "lon": 108.21754,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000809,
+      "lat": 16.071,
+      "lon": 108.20998,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000810,
+      "lat": 16.07103,
+      "lon": 108.20035,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000811,
+      "lat": 16.07031,
+      "lon": 108.20146,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000812,
+      "lat": 16.06562,
+      "lon": 108.15459,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000813,
+      "lat": 16.0571,
+      "lon": 108.17169,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000814,
+      "lat": 16.07285,
+      "lon": 108.14998,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000815,
+      "lat": 16.0809,
+      "lon": 108.15598,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000816,
+      "lat": 16.08429,
+      "lon": 108.1584,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000817,
+      "lat": 16.11429,
+      "lon": 108.25693,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000818,
+      "lat": 16.04454,
+      "lon": 108.24002,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000819,
+      "lat": 16.04481,
+      "lon": 108.24032,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000820,
+      "lat": 16.06684,
+      "lon": 108.20184,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000821,
+      "lat": 16.06863,
+      "lon": 108.18336,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000822,
+      "lat": 16.05694,
+      "lon": 108.16732,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000823,
+      "lat": 16.0678,
+      "lon": 108.14828,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000824,
+      "lat": 16.05052,
+      "lon": 108.22213,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000825,
+      "lat": 16.03861,
+      "lon": 108.24357,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000826,
+      "lat": 16.06707,
+      "lon": 108.22253,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000827,
+      "lat": 16.06736,
+      "lon": 108.22234,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000828,
+      "lat": 16.07071,
+      "lon": 108.19894,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000829,
+      "lat": 16.08885,
+      "lon": 108.24086,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000830,
+      "lat": 16.08119,
+      "lon": 108.22894,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000831,
+      "lat": 16.08691,
+      "lon": 108.23064,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000832,
+      "lat": 16.08646,
+      "lon": 108.22976,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000833,
+      "lat": 16.09549,
+      "lon": 108.24477,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000834,
+      "lat": 16.10182,
+      "lon": 108.24788,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000835,
+      "lat": 16.07371,
+      "lon": 108.14978,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000836,
+      "lat": 16.06216,
+      "lon": 108.2324,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000837,
+      "lat": 16.06219,
+      "lon": 108.23281,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000838,
+      "lat": 16.06477,
+      "lon": 108.24237,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000839,
+      "lat": 16.07149,
+      "lon": 108.21212,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000840,
+      "lat": 16.0712,
+      "lon": 108.19175,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000841,
+      "lat": 16.07175,
+      "lon": 108.18677,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000842,
+      "lat": 16.06342,
+      "lon": 108.15795,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000843,
+      "lat": 16.06378,
+      "lon": 108.21794,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000844,
+      "lat": 16.05538,
+      "lon": 108.23802,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000845,
+      "lat": 16.01634,
+      "lon": 108.25411,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000846,
+      "lat": 16.06002,
+      "lon": 108.22351,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000847,
+      "lat": 16.06229,
+      "lon": 108.23019,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000848,
+      "lat": 16.025,
+      "lon": 108.20985,
+      "label": "Quan sát giao thông"
+    },
+    {
+      "id": 40000000849,
+      "lat": 16.46572,
+      "lon": 107.59148,
+      "label": "Quan sát giao thông"
     }
-  ]
+  ],
+  "hanoi": "https://dantri.com.vn/thoi-su/chi-tiet-danh-sach-vi-tri-lap-dat-gan-4300-camera-ai-o-ha-noi-20260401235825954.htm"
 }
