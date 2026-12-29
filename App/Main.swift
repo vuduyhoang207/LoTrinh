@@ -75,6 +75,7 @@ struct Dashboard: View {
         }
         .safeAreaInset(edge:.bottom) {
             VStack(alignment:.leading,spacing:12) {
+                if d.staleGPS { Label("Đang chờ vị trí mới",systemImage:"location.slash").foregroundStyle(.orange) }
                 if d.busy { ProgressView().frame(maxWidth:.infinity) }
                 if !d.notice.isEmpty { Text(d.notice).font(.footnote).foregroundStyle(.secondary) }
                 if (d.active || d.monitor) && !d.walking {
@@ -103,7 +104,7 @@ struct Dashboard: View {
                         Text("Dữ liệu OSM Việt Nam, không cần mạng. Nhập vĩ độ,kinh độ để đến điểm ở xa. Tìm tên đường hoặc chạm bản đồ. Tuyến thử nghiệm chưa xét đủ biển cấm rẽ và hạn chế theo giờ.")
                     }
                     Section("Cảnh báo khi dẫn đường") {
-                        Stepper(d.limit == 0 ? "Tốc độ · Tắt" : "Ngưỡng \(d.limit) km/h",value:$d.limit,in:0...130,step:5)
+                        Stepper(d.limit == 0 ? "Ngưỡng cá nhân · Tắt" : "Ngưỡng \(d.limit) km/h",value:$d.limit,in:0...130,step:5)
                         Text("GPS tự tra giới hạn OSM khi xe đang chạy. Nếu đặt thêm ngưỡng cá nhân, ứng dụng cảnh báo theo mức thấp hơn. Luôn tuân thủ biển báo thực tế.").font(.caption)
                     }
                     Section("Camera · bán kính 500 m") {
@@ -306,13 +307,17 @@ struct Dashboard: View {
         }
     }
     private var speedText: String {
-        guard let f = d.fix, f.speed >= 0, f.horizontalAccuracy < 35, abs(f.timestamp.timeIntervalSinceNow) < 20 else { return "— km/h" }
+        guard !d.staleGPS, let f = d.fix, f.speed >= 0, f.horizontalAccuracy < 35, abs(f.timestamp.timeIntervalSinceNow) < 20 else { return "— km/h" }
         return "\(Int(f.speed*3.6)) km/h"
     }
     var guidance: some View {
         HStack {
             VStack(alignment:.leading) {
                 Text(distance(d.remaining)).font(.title.bold())
+                if let r = d.route, r.distance > 0, !d.staleGPS {
+                    let eta = Date().addingTimeInterval(r.expectedTravelTime * d.remaining / r.distance)
+                    Text("Dự kiến " + eta.formatted(date:.omitted,time:.shortened)).font(.caption)
+                }
                 Text(speedText).monospacedDigit()
             }
             Spacer()
@@ -409,6 +414,21 @@ struct StreetCanvas:View {
 }
 
 enum GoogleRoute {
+    static func coordinate(_ input:String) -> (Double,Double)? {
+        var value = input.trimmingCharacters(in:.whitespacesAndNewlines)
+        if let link = URLComponents(string:value), link.scheme == "https",
+           ["maps.apple.com","www.google.com","maps.google.com"].contains(link.host ?? "") {
+            let items = link.queryItems ?? []
+            for key in ["destination","daddr","ll","coordinate","query","q"] {
+                if let found = items.first(where:{$0.name == key})?.value { value = found; break }
+            }
+        }
+        let pair = value.split(separator:",",omittingEmptySubsequences:false)
+        guard pair.count == 2,let y = Double(pair[0].trimmingCharacters(in:.whitespaces)),
+              let x = Double(pair[1].trimmingCharacters(in:.whitespaces)),
+              (-90...90).contains(y),(-180...180).contains(x) else { return nil }
+        return (y,x)
+    }
     static func link(_ lat:Double,_ lon:Double,_ mode:Int) -> URL? {
         guard (-90...90).contains(lat), (-180...180).contains(lon), (0...2).contains(mode) else { return nil }
         var url = URLComponents(string:"https://www.google.com/maps/dir/")
@@ -513,7 +533,7 @@ private struct CarMap: View {
             }
             HStack {
                 if d.roadLimit > 0 { Text("\(d.roadLimit)").bold().padding(9).background(.white,in:Circle()).foregroundStyle(.black).overlay(Circle().stroke(.red,lineWidth:3)) }
-                Text(!d.warning.isEmpty ? d.warning : d.active ? d.instruction : d.monitor ? "Đang cảnh báo" : d.target?.name ?? "Chọn đích trên iPhone khi dừng xe")
+                Text(d.staleGPS ? "Đang chờ vị trí mới" : !d.warning.isEmpty ? d.warning : d.active ? d.instruction : d.monitor ? "Đang cảnh báo" : d.target?.name ?? "Chọn đích trên iPhone khi dừng xe")
                     .lineLimit(2).font(.headline)
             }.padding(10).background(.regularMaterial,in:RoundedRectangle(cornerRadius:16)).padding()
         }

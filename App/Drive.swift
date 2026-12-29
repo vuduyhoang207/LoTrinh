@@ -27,6 +27,21 @@ struct Place: Codable, Identifiable {
 @MainActor final class Drive: NSObject, ObservableObject, CLLocationManagerDelegate {
     static let shared = Drive()
     @Published var monitor = false
+    @Published var staleGPS = false
+    private var expiry: Task<Void,Never>?
+    private func armExpiry() {
+        expiry?.cancel()
+        staleGPS = false
+        let delay = min(20,max(0,20+(fix?.timestamp.timeIntervalSinceNow ?? -20)))
+        expiry = Task { [weak self] in
+            try? await Task.sleep(nanoseconds:UInt64(delay*1e9))
+            guard !Task.isCancelled, let self, self.monitor || self.active else { return }
+            self.staleGPS = true
+            self.clearLimit()
+            self.warning = ""
+            self.refreshLive()
+        }
+    }
     @Published var streets:Streets?
     @Published var offline = false
     @Published var notificationInfo = "Đang kiểm tra quyền…"
@@ -137,7 +152,7 @@ struct Place: Codable, Identifiable {
     private var liveTurn = ""
     private func refreshLive(start:Bool = false) {
         guard active else { return }
-        let turn = misses > 0 ? "Đang kiểm tra lại tuyến" : instruction
+        let turn = staleGPS ? "Đang chờ vị trí mới" : misses > 0 ? "Đang kiểm tra lại tuyến" : instruction
         guard start || turn != liveTurn || Date().timeIntervalSince(refreshed) >= (inBackground && next > 550 ? 12 : 5) else { return }
         refreshed = Date()
         liveTurn = turn
@@ -355,6 +370,13 @@ struct Place: Codable, Identifiable {
         UserDefaults.standard.set(try? JSONEncoder().encode(saved), forKey:"pins")
     }
     func search(_ text: String) {
+        if let c = GoogleRoute.coordinate(text) {
+            pending?.cancel()
+            places = [Place("Điểm tọa độ",.init(latitude:c.0,longitude:c.1))]
+            busy = false
+            notice = ""
+            return
+        }
         if offline {
             guard let streets,!text.isEmpty else { return }
             let origin = fix?.coordinate ?? CLLocationCoordinate2D(latitude:21.025,longitude:105.81)
@@ -449,6 +471,7 @@ struct Place: Codable, Identifiable {
         guard gps.authorizationStatus == .authorizedAlways || gps.authorizationStatus == .authorizedWhenInUse else { return }
         if walking { mode = 0 }
         monitor = true
+        armExpiry()
         gps.activityType = .automotiveNavigation
         gps.showsBackgroundLocationIndicator = true
         gps.allowsBackgroundLocationUpdates = true
@@ -471,6 +494,7 @@ struct Place: Codable, Identifiable {
         rules.lastStep = -1
         rules.lastBand = 501
         active = true
+        armExpiry()
         warned = false
         misses = 0
         remaining = route.distance
@@ -485,6 +509,8 @@ struct Place: Codable, Identifiable {
         speaker.stopSpeaking(at:.immediate)
         active = false
         monitor = false
+        expiry?.cancel()
+        staleGPS = false
         lastAlert = .distantPast
         gps.allowsBackgroundLocationUpdates = false
         gps.pausesLocationUpdatesAutomatically = true
@@ -510,6 +536,7 @@ struct Place: Codable, Identifiable {
         guard p.horizontalAccuracy >= 0, p.horizontalAccuracy < 65, abs(p.timestamp.timeIntervalSinceNow) < 20 else { return }
         if fix == nil { camera = .userLocation(fallback:.automatic); notice = "" }
         fix = p
+        if active || monitor { armExpiry() }
         if monitor && !active && p.horizontalAccuracy < 35 {
             alerts.removeAll(keepingCapacity:true)
             checkSafety(p)
