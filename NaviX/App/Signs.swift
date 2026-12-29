@@ -12,7 +12,7 @@ struct TrafficClock {
     }
 }
 final class Signs: @unchecked Sendable {
-    struct Sign:Decodable {
+    struct Sign:Codable {
         let y,x,mask:Int
         let label:String
         let h:[Int]
@@ -20,6 +20,7 @@ final class Signs: @unchecked Sendable {
     struct Package:Decodable { let rules:[[Int]], points:[Sign] }
     static let shared = Signs()
     let turns:[Int:[[Int]]], zones:[Int:[Sign]]
+    init(_ signs:[Sign]) { turns = [:]; zones = Dictionary(grouping:signs,by:{$0.y/5000*100000+$0.x/5000}) }
     init() {
         let url = Bundle.main.url(forResource:"traffic",withExtension:"json") ?? URL(fileURLWithPath:"App/traffic.json")
         let package = try? JSONDecoder().decode(Package.self,from:Data(contentsOf:url))

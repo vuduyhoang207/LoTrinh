@@ -24,7 +24,7 @@ import BackgroundTasks
         }
         .backgroundTask(.appRefresh(Self.identifier)) {
             let result = await Traffic.shared.refresh()
-            Self.schedule(result)
+            await Self.schedule(result)
         }
     }
 }
@@ -74,6 +74,9 @@ struct DriveView: View {
     @State private var target: MKMapItem?
     @State private var route: MKRoute?
     @State private var step = 0
+    @State private var announced = -1
+    @State private var showFees = false
+    @State private var arrived = false
     @State private var busy = false
     @State private var note = ""
     @State private var retry = Date.distantPast
@@ -133,9 +136,10 @@ struct DriveView: View {
                         .font(.title2.bold()).foregroundStyle(.black).frame(width:58,height:58)
                         .background(.white,in:Circle()).overlay(Circle().stroke(.red,lineWidth:5))
                     Spacer()
+                    Button {showFees = true} label: { Label("Phí",systemImage:"ticket") }.buttonStyle(.bordered)
                     if route != nil {
                         Button("Kết thúc") {
-                            route = nil; target = nil; note = ""; traffic.clear()
+                            endTrip()
                             camera = .userLocation(fallback:.automatic)
                         }.buttonStyle(.bordered).disabled(busy)
                     } else { Label("Ô tô",systemImage:"car.fill") }
@@ -145,7 +149,19 @@ struct DriveView: View {
                 .background(Color(red:0.03,green:0.11,blue:0.2),in:RoundedRectangle(cornerRadius:22)).padding(.horizontal)
         }
         .onAppear { gps.manager.requestWhenInUseAuthorization() }
-        .onReceive(timer) { _ in tick() }
+        .sheet(isPresented:$showFees) { TollSheet(traffic:traffic) }
+        .onReceive(gps.$fix.compactMap { $0 }) { tick($0) }
+        .onReceive(timer) { _ in
+            if abs(gps.fix?.timestamp.timeIntervalSinceNow ?? 10) >= 5 {
+                speed = "–"; traffic.clear()
+            }
+        }
+    }
+    func endTrip() {
+        gps.manager.allowsBackgroundLocationUpdates = false
+        gps.manager.pausesLocationUpdatesAutomatically = true
+        route = nil; target = nil; note = ""; traffic.setTrip(false)
+        announced = -1; arrived = false
     }
     func search() async {
         guard !busy, !query.isEmpty else { return }
@@ -176,17 +192,24 @@ struct DriveView: View {
             let response = try await MKDirections(request:request).calculate()
             guard let best = response.routes.min(by:{ $0.expectedTravelTime < $1.expectedTravelTime }) else { throw URLError(.badServerResponse) }
             route = best; step = 0; target = destination; results = []; note = ""
+            gps.manager.showsBackgroundLocationIndicator = true
+            gps.manager.pausesLocationUpdatesAutomatically = false
+            gps.manager.allowsBackgroundLocationUpdates = true
+            traffic.setTrip(true)
+            arrived = false; announced = -1
+            traffic.guidance(turns.first?.instructions ?? "Bắt đầu dẫn đường")
             camera = .userLocation(followsHeading:true,fallback:.automatic)
         } catch { note = "Không tính được tuyến. Kiểm tra mạng và vùng hỗ trợ Apple Maps." }
     }
-    func tick() {
-        guard let p = gps.fix, abs(p.timestamp.timeIntervalSinceNow)<5, (0...20).contains(p.horizontalAccuracy) else {
+    func tick(_ p:CLLocation) {
+        guard abs(p.timestamp.timeIntervalSinceNow)<5, (0...20).contains(p.horizontalAccuracy) else {
             speed = "–"; traffic.clear(); return
         }
         speed = p.speed < 0 ? "–" : String(Int((p.speed*3.6).rounded()))
         traffic.evaluate(p)
         guard let route, let target, !busy else { return }
         if p.distance(from:CLLocation(latitude:target.placemark.coordinate.latitude,longitude:target.placemark.coordinate.longitude)) < 30 {
+            if !arrived { traffic.guidance("Đã gần điểm đến"); arrived = true }
             note = "Đã gần điểm đến"; return
         }
         if route.polyline.distanceFrom(p.coordinate) > 60 {
@@ -200,6 +223,17 @@ struct DriveView: View {
         note = ""
         let list = turns
         if step+1 < list.count && list[step+1].polyline.distanceFrom(p.coordinate)<18 &&
-            list[step].polyline.distanceFrom(p.coordinate)>20 { step += 1 }
+            list[step].polyline.distanceFrom(p.coordinate)>20 {
+            step += 1
+            if announced != step {traffic.guidance(list[step].instructions)}
+        }
+        if step+1 < list.count && announced != step+1 {
+            let next = list[step+1]
+            let distance = MKMapPoint(p.coordinate).distance(to:next.polyline.points()[0])
+            if distance < min(350,max(70,p.speed*12)) {
+                announced = step+1
+                traffic.guidance((distance>25 ? "Sau "+String(Int(distance))+" mét, " : "") + next.instructions)
+            }
+        }
     }
 }

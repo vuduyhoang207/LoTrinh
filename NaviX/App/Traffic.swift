@@ -15,60 +15,107 @@ struct Inventory: Decodable { let elements:[Site] }
     @Published var warning = ""
     @Published var limit = 0
     @Published var fast = false
-    private let roads = RoadIndex()
+    private var roads = RoadIndex()
     private var sites = [Site]()
-    private let cache = URL.applicationSupportDirectory.appending(path:"sites.json")
+    private let cache = URL.applicationSupportDirectory.appending(path:"roads12.json")
     private var busy = false
     private let voice = AVSpeechSynthesizer()
     private var spoken = [String:Date]()
     private var since: Date?
     private var previous = Date.distantPast
+    private var signs = Signs.shared
+    private var base = [Site]()
+    private var stamp = 0
+    private var entered:Station?
+    private var passed = Date.distantPast
+    private var trip = false
+    @Published var feeStatus = "VEC · bản đi kèm ngày 29/12/2026"
+    @Published var vec = (try? JSONDecoder().decode(VEC.self,from:Data(contentsOf:Bundle.main.url(forResource:"vec",withExtension:"json")!))) ?? VEC(stations:[],prices:[:])
+    private let fees = URL.applicationSupportDirectory.appending(path:"vec12.json")
     private init() {
         if let url = Bundle.main.url(forResource:"cameras",withExtension:"json"),
            let data = try? Data(contentsOf:url), let inventory = try? JSONDecoder().decode(Inventory.self,from:data) {
             sites = inventory.elements
+            base = sites.filter { $0.id >= 30000000000 || $0.label.contains("AI") || $0.label.contains("Quan sát") }
         }
-        if let data = try? Data(contentsOf:cache),let list = try? JSONDecoder().decode([Site].self,from:data), !list.isEmpty {
-            sites = list
-            status = "Camera và trạm · " + Date(timeIntervalSince1970:UserDefaults.standard.double(forKey:"checked")).formatted(date:.numeric,time:.omitted)
+        if let data = try? Data(contentsOf:cache), let pack = try? Snapshot.read(data) { apply(pack) }
+        if let data = try? Data(contentsOf:fees),let v = try? JSONDecoder().decode(VEC.self,from:data) {
+            vec = v
+            feeStatus = "VEC · " + Date(timeIntervalSince1970:UserDefaults.standard.double(forKey:"fee12")).formatted(date:.numeric,time:.omitted)
         }
     }
+    private func apply(_ pack:Snapshot) {
+        stamp = pack.stamp
+        roads = RoadIndex(bytes:pack.speeds)
+        signs = Signs(pack.points)
+        sites = base + pack.cameras
+        status = "Đường bộ · " + Date(timeIntervalSince1970:Double(stamp)).formatted(date:.numeric,time:.omitted)
+    }
     func refresh() async -> Bool {
-        guard !busy else { return false }
-        let last = UserDefaults.standard.double(forKey:"checked")
-        if due(Date().timeIntervalSince1970-last) == 0 { return true }
-        if Date().timeIntervalSince1970-UserDefaults.standard.double(forKey:"attempt") < 3600 { return false }
+        guard !busy else {return false}
+        let prefs = UserDefaults.standard
+        func pending(_ key:String)->Bool {due(Date().timeIntervalSince1970-prefs.double(forKey:key)) != 0}
+        if !pending("roads12") && !pending("fee12") {return true}
+        guard Date().timeIntervalSince1970-prefs.double(forKey:"try12") > 1800 else {return false}
         busy = true
-        UserDefaults.standard.set(Date().timeIntervalSince1970,forKey:"attempt")
-        defer { busy = false }
-        do {
-                var url = URLComponents(string:"https://overpass-api.de/api/interpreter")!
-                url.queryItems = [URLQueryItem(name:"data",value:#"[out:json][timeout:35];area["ISO3166-1"="VN"][admin_level=2]->.vn;(node(area.vn)[highway=speed_camera];node(area.vn)[enforcement=maxspeed];node(area.vn)[barrier=toll_booth];node(area.vn)[highway=toll_gantry];);out body;"#)]
-                var req = URLRequest(url:url.url!,timeoutInterval:55)
-                req.setValue("NaviXVN/1.0 (github.com/vuduyhoang207/LoTrinh)",forHTTPHeaderField:"User-Agent")
-                let (data,res) = try await URLSession.shared.data(for:req)
-                struct Node:Decodable { let id:Int,lat,lon:Double,tags:[String:String] }
-                struct Response:Decodable { let remark:String?, elements:[Node] }
-                let feed = try JSONDecoder().decode(Response.self,from:data)
-                guard (res as? HTTPURLResponse)?.statusCode == 200, feed.remark == nil,
-                      feed.elements.count < 20000, feed.elements.contains(where:{$0.tags["highway"] == "speed_camera"}),
-                      feed.elements.contains(where:{$0.tags["barrier"] == "toll_booth"}) else { throw URLError(.badServerResponse) }
-            var next = sites.filter { !["Camera tốc độ","Điểm kiểm tra tốc độ","Trạm thu phí"].contains($0.label) }
-            for n in feed.elements where (8...24).contains(n.lat) && (102...118).contains(n.lon) {
-                let toll = n.tags["barrier"] == "toll_booth" || n.tags["highway"] == "toll_gantry"
-                next.append(Site(id:n.id,label:toll ? "Trạm thu phí" : "Camera tốc độ",lat:n.lat,lon:n.lon))
-            }
-            try Task.checkCancellation()
-            try FileManager.default.createDirectory(at:cache.deletingLastPathComponent(),withIntermediateDirectories:true)
-            try JSONEncoder().encode(next).write(to:cache,options:.atomic)
-            sites = next
-            UserDefaults.standard.set(Date().timeIntervalSince1970,forKey:"checked")
-            status = "Camera và trạm · " + Date().formatted(date:.numeric,time:.omitted)
-            return true
-        } catch {
-            status = "Chưa cập nhật · dùng bản đã lưu"
-            return false
+        defer {busy = false}
+        prefs.set(Date().timeIntervalSince1970,forKey:"try12")
+        try? FileManager.default.createDirectory(at:cache.deletingLastPathComponent(),withIntermediateDirectories:true)
+        if pending("roads12") {
+            do {
+                let url = URL(string:"https://raw.githubusercontent.com/vuduyhoang207/NaviX-OpenData/main/roads.json")!
+                let (data,response) = try await URLSession.shared.data(from:url)
+                guard (response as? HTTPURLResponse)?.statusCode == 200, data.count < 60000000 else {throw URLError(.badServerResponse)}
+                let pack = try await Task.detached(priority:.utility){try Snapshot.read(data)}.value
+                let age = Date().timeIntervalSince1970-Double(pack.stamp)
+                guard pack.stamp >= stamp, age > -86400, age < 864000 else {throw URLError(.badServerResponse)}
+                try Task.checkCancellation()
+                try data.write(to:cache,options:.atomic)
+                apply(pack)
+                prefs.set(Date().timeIntervalSince1970,forKey:"roads12")
+            } catch {status = "Đường bộ · đang dùng bản đã lưu"}
         }
+        if pending("fee12") {
+            do {
+                let next = try await VEC.fetch()
+                try Task.checkCancellation()
+                try JSONEncoder().encode(next).write(to:fees,options:.atomic)
+                vec = next
+                prefs.set(Date().timeIntervalSince1970,forKey:"fee12")
+                feeStatus = "VEC · " + Date().formatted(date:.numeric,time:.omitted)
+            } catch {feeStatus = "VEC · đang dùng bảng phí đã lưu"}
+        }
+        prefs.set(min(prefs.double(forKey:"roads12"),prefs.double(forKey:"fee12")),forKey:"checked")
+        return !pending("roads12") && !pending("fee12")
+    }
+    func guidance(_ line:String) {
+        let audio = AVAudioSession.sharedInstance()
+        try? audio.setCategory(.playback,mode:.voicePrompt,options:[.mixWithOthers])
+        try? audio.setActive(true)
+        let u = AVSpeechUtterance(string:line)
+        u.voice = AVSpeechSynthesisVoice(language:"vi-VN")
+        voice.speak(u)
+    }
+    func setTrip(_ active:Bool) {
+        trip = active
+        if !active {
+            entered = nil
+            passed = .distantPast
+            clear()
+            try? AVAudioSession.sharedInstance().setActive(false,options:.notifyOthersOnDeactivation)
+        }
+    }
+    private func toll(_ p:CLLocation) -> String? {
+        guard trip, Date().timeIntervalSince(passed)>60 else {return nil}
+        let stops = vec.stations.filter{ $0.lat>0 && p.distance(from:CLLocation(latitude:$0.lat,longitude:$0.lon))<55 }
+        guard stops.count == 1, let stop = stops.first, stop.id != entered?.id else {return nil}
+        passed = Date()
+        if let from = entered, from.road == stop.road, let amount = vec.price(from.id,stop.id) {
+            entered = nil
+            return "Phí dự kiến nhóm một, từ \(from.name) đến \(stop.name), \(amount) đồng"
+        }
+        entered = stop
+        return "Gần trạm \(stop.name)"
     }
     func clear() {
         limit = 0
@@ -84,7 +131,11 @@ struct Inventory: Decodable { let elements:[Site] }
         if now.timeIntervalSince(previous) > 5 { clear() }
         previous = now
         let v = p.speed*3.6
-        var nearby = Signs.shared.nearby(p,0)
+        var nearby = signs.nearby(p,0)
+        for label in Array(nearby.keys) where label.hasPrefix("Trạm thu phí từ") {
+            nearby["Trạm thu phí"] = nearby.removeValue(forKey:label)
+        }
+        if let line = toll(p) { guidance(line); nearby[line] = 0; spoken[line] = now }
         let scale = 111320*cos(p.coordinate.latitude * .pi/180)
         for site in sites where abs(site.lat-p.coordinate.latitude)<0.005 {
             let dx = (site.lon-p.coordinate.longitude)*scale
@@ -108,9 +159,7 @@ struct Inventory: Decodable { let elements:[Site] }
         warning = messages.prefix(2).map { $0.1 }.joined(separator:" • ")
         if !voice.isSpeaking, let (id,line) = messages.first(where:{ now.timeIntervalSince(spoken[$0.0] ?? .distantPast) > 60 }) {
             spoken[id] = now
-            let u = AVSpeechUtterance(string:line)
-            u.voice = AVSpeechSynthesisVoice(language:"vi-VN")
-            voice.speak(u)
+            guidance(line)
         }
     }
 }

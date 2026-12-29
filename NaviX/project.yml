@@ -16,7 +16,10 @@ targets:
       path: App/Info.plist
       properties:
         UILaunchScreen: {}
-        NSLocationWhenInUseUsageDescription: NaviX VN dùng vị trí để tìm đường và cảnh báo khi lái ô tô.
-        UIBackgroundModes: [fetch]
+        NSLocationWhenInUseUsageDescription: NaviX dùng vị trí khi lái xe để dẫn đường và đọc cảnh báo cả khi khóa màn hình.
+        UIBackgroundModes: [fetch, location, audio]
         BGTaskSchedulerPermittedIdentifiers: [vn.demo.navixvn.refresh]
         CFBundleDisplayName: NaviX
+        CFBundleShortVersionString: "1.2"
+        CFBundleVersion: "12"
+        CFBundleDevelopmentRegion: vi
