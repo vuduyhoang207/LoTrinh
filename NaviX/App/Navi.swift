@@ -140,7 +140,7 @@ struct DriveView: View {
                         }.buttonStyle(.bordered).disabled(busy)
                     } else { Label("Ô tô",systemImage:"car.fill") }
                 }
-                Text(traffic.status + " · Ưu tiên biển báo thực tế").font(.caption)
+                Text(traffic.status + " · © OpenStreetMap\nTham khảo · Ưu tiên biển báo thực tế").font(.caption)
             }.padding().foregroundStyle(.white)
                 .background(Color(red:0.03,green:0.11,blue:0.2),in:RoundedRectangle(cornerRadius:22)).padding(.horizontal)
         }
