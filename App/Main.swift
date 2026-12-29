@@ -9,7 +9,7 @@ import AVFoundation
 
 struct Dashboard: View {
     @Environment(\.scenePhase) private var phase
-    @StateObject private var d = Drive()
+    @StateObject private var d = Drive.shared
     @State private var query = ""
     @State private var importing = false
     @State private var report = ""
@@ -50,18 +50,18 @@ struct Dashboard: View {
         }
         .safeAreaInset(edge:.top) {
             HStack {
-                if d.active {
+                if d.active || d.monitor {
                     VStack(alignment:.leading) {
-                        Text(d.instruction).font(.headline)
-                        Text("Còn \(distance(d.next)) trong chặng").font(.caption)
+                        Text(d.monitor ? "Cảnh báo hành trình" : d.instruction).font(.headline)
+                        Text(d.monitor ? "Không đặt điểm đến" : "Còn \(distance(d.next)) trong chặng").font(.caption)
                     }
                     Spacer()
-                    Button { d.muted.toggle(); if d.muted { d.speaker.stopSpeaking(at:.immediate) } else { d.say(d.instruction) } } label: {
+                    Button { d.muted.toggle(); if d.muted { d.speaker.stopSpeaking(at:.immediate) } else if !d.monitor { d.say(d.instruction) } } label: {
                         Image(systemName:d.muted ? "speaker.slash.fill" : "speaker.wave.2.fill")
                     }
                 } else {
                     Image(systemName:"location.north.circle.fill").foregroundStyle(.mint)
-                    Button(d.offline ? "Việt Nam · Offline" : "Lộ Trình") { d.offline.toggle() }.font(.headline).foregroundStyle(.white)
+                    Button(d.offline ? "Việt Nam · Offline" : "Lộ Trình 2.0") { d.offline.toggle() }.font(.headline).foregroundStyle(.white)
                     Spacer()
                     Button { settings = true } label: { Image(systemName:"slider.horizontal.3") }
                     Button { dark.toggle() } label: { Image(systemName:dark ? "sun.max" : "moon") }
@@ -77,7 +77,7 @@ struct Dashboard: View {
             VStack(alignment:.leading,spacing:12) {
                 if d.busy { ProgressView().frame(maxWidth:.infinity) }
                 if !d.notice.isEmpty { Text(d.notice).font(.footnote).foregroundStyle(.secondary) }
-                if d.active && !d.walking {
+                if (d.active || d.monitor) && !d.walking {
                     HStack {
                         if d.roadLimit > 0 {
                             Text("\(d.roadLimit)").bold().foregroundStyle(.black).frame(width:44,height:44).background(.white,in:Circle()).overlay(Circle().stroke(.red,lineWidth:4))
@@ -88,7 +88,8 @@ struct Dashboard: View {
                     }
                 }
                 if !d.warning.isEmpty { Text(d.warning).bold().foregroundStyle(.red) }
-                if d.active { guidance }
+                if d.monitor { monitorPanel }
+                else if d.active { guidance }
                 else if let p = d.target { options(p) }
                 else { searchPanel }
             }.padding().frame(maxWidth:.infinity).background(.regularMaterial,in:RoundedRectangle(cornerRadius:24)).padding(10)
@@ -147,7 +148,7 @@ struct Dashboard: View {
                         Toggle("Tự cập nhật mỗi tuần",isOn:$d.weekly)
                         Text("Khi mở ứng dụng sau 7 ngày, tải camera tốc độ và trạm thu phí toàn quốc từ OpenStreetMap qua Overpass. Không gửi vị trí. Biển báo và mạng đường đi kèm phiên bản ứng dụng.").font(.caption)
                         if let date = d.trafficUpdated { Text("Cập nhật " + date.formatted()) }
-                        Button(d.updating ? "Đang tải…" : "Cập nhật ngay") { d.refreshTraffic(true) }.disabled(d.updating)
+                        Button(d.offline ? "Đang ngoại tuyến" : d.updating ? "Đang tải…" : "Cập nhật ngay") { d.refreshTraffic(true) }.disabled(d.updating || d.offline)
                         if !d.refreshMessage.isEmpty { Text(d.refreshMessage) }
                     }
                     Section("Màn hình khóa") {
@@ -170,7 +171,7 @@ struct Dashboard: View {
                         Button("Kiểm tra lại") { Task { await d.checkAlerts() } }
                         Text("Đeo và mở khóa Watch, bật phản chiếu Lộ Trình trong Watch → Thông báo rồi khóa iPhone. iOS chọn thiết bị hiển thị. Ứng dụng không xác nhận được Watch đã nhận.").font(.caption)
                     }
-                    Section("Lộ Trình 1.7 · iPhone") {
+                    Section("Lộ Trình 2.0 · iPhone") {
                         Text("Bản thử chỉ dùng phản chiếu thông báo của iOS. Không kèm ứng dụng watchOS.")
                     }
                 }.navigationTitle("Cảnh báo").toolbar { Button("Xong") { settings = false } }
@@ -190,7 +191,7 @@ struct Dashboard: View {
         .preferredColorScheme(dark ? .dark : .light)
         .onAppear { d.locate(); d.refreshTraffic() }
         .onChange(of:phase) { _,newPhase in d.inBackground = newPhase == .background; if newPhase == .active { d.refreshTraffic() } }
-        .onChange(of:d.active) { _, value in UIApplication.shared.isIdleTimerDisabled = value }
+        .onChange(of:d.active || d.monitor) { _, value in UIApplication.shared.isIdleTimerDisabled = value }
     }
     var searchPanel: some View {
         VStack(alignment:.leading,spacing:12) {
@@ -202,6 +203,15 @@ struct Dashboard: View {
                 }
                 Button("Tìm") { find(query) }.bold()
             }.padding(12).background(.background,in:Capsule())
+            HStack {
+                Button { focus = false; d.watchRoad() } label: {
+                    Label("Chỉ cảnh báo",systemImage:"bell.badge.fill")
+                }.disabled(d.busy)
+                Spacer()
+                Button { d.offline.toggle() } label: {
+                    Label(d.offline ? "Trực tuyến" : "Ngoại tuyến",systemImage:d.offline ? "network" : "map.fill")
+                }
+            }.font(.subheadline.weight(.semibold)).buttonStyle(.bordered).buttonBorderShape(.capsule)
             if d.offline { Text("Chạm bản đồ để chọn đích · Việt Nam").font(.caption) } else { ScrollView(.horizontal,showsIndicators:false) {
                 HStack {
                     ForEach(["Trạm xăng","Trạm sạc","Cà phê","Bãi đỗ xe","ATM","Bệnh viện","Nhà thuốc"],id: \.self) { q in
@@ -249,6 +259,15 @@ struct Dashboard: View {
                 Text("Xe máy").tag(2)
                 Text("Đi bộ").tag(1)
             }.pickerStyle(.segmented).onChange(of:d.mode) { _,_ in d.plan(p) }
+            HStack {
+                if let url = GoogleRoute.link(p.lat,p.lon,d.mode) {
+                    Link(destination:url) { Label("Tuyến Google Maps",systemImage:"arrow.up.right.square") }
+                }
+                Spacer()
+                Button { d.pin(p) } label: {
+                    Image(systemName:d.saved.contains(where:{$0.id == p.id}) ? "star.fill" : "star")
+                }.accessibilityLabel("Lưu hoặc bỏ lưu điểm đến")
+            }.buttonStyle(.bordered)
             if d.mode == 2 && !d.offline { Text("Gửi vị trí và đích tới Valhalla (OSM). Kiểm tra biển cấm xe máy trước khi đi.").font(.caption) }
             if let r = d.route {
                 ScrollView(.horizontal,showsIndicators:false) {
@@ -271,11 +290,30 @@ struct Dashboard: View {
             } else if !d.busy { Button("Tìm tuyến") { d.plan(p) }.buttonStyle(.borderedProminent) }
         }
     }
+    private var monitorPanel: some View {
+        HStack {
+            VStack(alignment:.leading) {
+                Text(speedText).font(.largeTitle.bold()).monospacedDigit()
+                Text("GPS · " + (d.mode == 2 ? "Xe máy" : "Ô tô")).font(.caption)
+            }
+            Spacer()
+            Button(d.mode == 2 ? "Đổi sang ô tô" : "Đổi sang xe máy") {
+                d.mode = d.mode == 2 ? 0 : 2
+                d.clearLimit()
+                d.warning = ""
+            }.font(.caption).buttonStyle(.bordered)
+            Button("Dừng",role:.destructive) { d.stop() }.buttonStyle(.borderedProminent)
+        }
+    }
+    private var speedText: String {
+        guard let f = d.fix, f.speed >= 0, f.horizontalAccuracy < 35, abs(f.timestamp.timeIntervalSinceNow) < 20 else { return "— km/h" }
+        return "\(Int(f.speed*3.6)) km/h"
+    }
     var guidance: some View {
         HStack {
             VStack(alignment:.leading) {
                 Text(distance(d.remaining)).font(.title.bold())
-                Text("\(Int(max(0,d.fix?.speed ?? 0)*3.6)) km/h").monospacedDigit()
+                Text(speedText).monospacedDigit()
             }
             Spacer()
             Button("Các chặng") { details = true }
@@ -311,7 +349,7 @@ struct StreetCanvas:View {
                             let other = streets.dest(edge)
                             if other <= id { continue }
                             let info = streets.meta(edge)
-                            let k = (info >> 6) & 3
+                            let k = min(2,(info >> 6) & 3)
                             if k == 0 && scale > 4 { continue }
                             let b = xy(streets.point(other))
                             lines[k].move(to:a)
@@ -352,7 +390,7 @@ struct StreetCanvas:View {
                 center = .init(latitude:focus.latitude+v.translation.height*scale/110700,longitude:focus.longitude-v.translation.width*scale/104000)
             })
             .onTapGesture { pt in
-                guard !d.active else { return }
+                guard !d.active, !d.monitor else { return }
                 let c = CLLocationCoordinate2D(latitude:origin.latitude-(pt.y-geo.size.height/2)*scale/110700,longitude:origin.longitude+(pt.x-geo.size.width/2)*scale/104000)
                 d.plan(Place("Điểm đã chọn",c))
             }
@@ -365,7 +403,119 @@ struct StreetCanvas:View {
             }
             .overlay(alignment:.bottomLeading) { Text("Việt Nam · © OpenStreetMap contributors").font(.caption2).padding(4).background(.regularMaterial) }
             .onChange(of:d.target?.id) { _,_ in if !d.active { center = d.target?.point } }
-            .onChange(of:d.active) { _,_ in center = nil }
+            .onChange(of:d.active || d.monitor) { _,_ in center = nil }
+        }
+    }
+}
+
+enum GoogleRoute {
+    static func link(_ lat:Double,_ lon:Double,_ mode:Int) -> URL? {
+        guard (-90...90).contains(lat), (-180...180).contains(lon), (0...2).contains(mode) else { return nil }
+        var url = URLComponents(string:"https://www.google.com/maps/dir/")
+        url?.queryItems = [.init(name:"api",value:"1"),.init(name:"destination",value:"\(lat),\(lon)"),
+            .init(name:"travelmode",value:["driving","walking","two-wheeler"][mode])]
+        return url?.url
+    }
+}
+// End GoogleRoute
+
+import CarPlay
+import Combine
+
+// No restricted entitlement is requested by the sideload build.
+@MainActor final class CarScene: NSObject, CPTemplateApplicationSceneDelegate {
+    private let drive = Drive.shared
+    private var observation: AnyCancellable?
+    private var template: CPMapTemplate?
+    private var navigation: CPNavigationSession?
+    private var lastInstruction = ""
+    private var maneuver: CPManeuver?
+    private var currentLine: MKPolyline?
+    private var actionState = ""
+
+    func templateApplicationScene(_ scene: CPTemplateApplicationScene, didConnect controller: CPInterfaceController, to window: CPWindow) {
+        window.rootViewController = UIHostingController(rootView: CarMap(d:drive))
+        let map = CPMapTemplate()
+        template = map
+        controller.setRootTemplate(map, animated:false) { [weak self] ok,_ in
+            if ok { self?.sync() }
+        }
+        observation = drive.objectWillChange.debounce(for:.milliseconds(120),scheduler:RunLoop.main).sink { [weak self] _ in
+            self?.sync()
+        }
+    }
+    func templateApplicationScene(_ scene: CPTemplateApplicationScene, didDisconnectInterfaceController controller: CPInterfaceController, from window: CPWindow) {
+        observation = nil
+        navigation?.cancelTrip()
+        navigation = nil
+        currentLine = nil
+        template = nil
+        actionState = ""
+        window.rootViewController = nil
+    }
+    private func sync() {
+        guard let map = template else { return }
+        let state = drive.active || drive.monitor ? "Dừng" : drive.route != nil ? "Bắt đầu" : "Cảnh báo"
+        if state != actionState {
+            actionState = state
+            map.trailingNavigationBarButtons = [CPBarButton(title:state) { [weak self] _ in
+                guard let d = self?.drive else { return }
+                if d.active || d.monitor { d.stop() }
+                else if d.route != nil { d.begin() }
+                else if d.target == nil { d.watchRoad() }
+                else if let target = d.target { d.plan(target) }
+            }]
+        }
+        guard drive.active, let dest = drive.target, let route = drive.route else {
+            if drive.notice.hasPrefix("Đã đến") { navigation?.finishTrip() } else { navigation?.cancelTrip() }
+            navigation = nil
+            currentLine = nil
+            return
+        }
+        if currentLine !== route.polyline {
+            navigation?.cancelTrip()
+            let choice = CPRouteChoice(summaryVariants:[route.name.isEmpty ? "Lộ Trình" : route.name],additionalInformationVariants:nil,selectionSummaryVariants:nil)
+            let item = MKMapItem(placemark:MKPlacemark(coordinate:dest.point))
+            item.name = dest.name
+            let trip = CPTrip(origin:MKMapItem.forCurrentLocation(),destination:item,routeChoices:[choice])
+            navigation = map.startNavigationSession(for:trip)
+            currentLine = route.polyline
+            lastInstruction = ""
+        }
+        let index = drive.step+1
+        let text = drive.misses > 0 ? "Đang kiểm tra tuyến" : drive.steps.indices.contains(index) ? drive.steps[index].instructions : "Đến gần điểm đích"
+        if text != lastInstruction {
+            let turn = CPManeuver()
+            turn.instructionVariants = [text]
+            navigation?.upcomingManeuvers = [turn]
+            maneuver = turn
+            lastInstruction = text
+        }
+        if let turn = maneuver {
+            let seconds = route.expectedTravelTime * drive.next / max(route.distance,1)
+            let estimate = CPTravelEstimates(distanceRemaining:Measurement(value:drive.next,unit:UnitLength.meters),timeRemaining:seconds)
+            navigation?.updateEstimates(estimate,for:turn)
+        }
+    }
+}
+private struct CarMap: View {
+    @ObservedObject var d: Drive
+    var body: some View {
+        ZStack(alignment:.bottom) {
+            if d.offline, let streets = d.streets {
+                StreetCanvas(d:d,streets:streets).allowsHitTesting(false)
+            } else {
+                Map(initialPosition:.userLocation(followsHeading:true,fallback:.automatic),interactionModes:[]) {
+                    UserAnnotation()
+                    if let r = d.route { MapPolyline(r.polyline).stroke(.blue,lineWidth:7) }
+                    if let p = d.target { Marker(p.name,coordinate:p.point) }
+                }.mapControlVisibility(.hidden)
+            }
+            HStack {
+                if d.roadLimit > 0 { Text("\(d.roadLimit)").bold().padding(9).background(.white,in:Circle()).foregroundStyle(.black).overlay(Circle().stroke(.red,lineWidth:3)) }
+                Text(!d.warning.isEmpty ? d.warning : d.active ? d.instruction : d.monitor ? "Đang cảnh báo" : d.target?.name ?? "Chọn đích trên iPhone khi dừng xe")
+                    .lineLimit(2).font(.headline)
+            }.padding(10).background(.regularMaterial,in:RoundedRectangle(cornerRadius:16)).padding()
         }
     }
 }

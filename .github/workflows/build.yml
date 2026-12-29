@@ -13,6 +13,12 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Test Google directions
+        run: |
+          echo 'import Foundation' > /tmp/google.swift
+          sed -n '/^enum GoogleRoute {/,/^\/\/ End GoogleRoute/p' App/Main.swift >> /tmp/google.swift
+          cat Tests/Google.swift >> /tmp/google.swift
+          swift /tmp/google.swift
       - name: Test mirrored alerts
         run: |
           echo 'import Foundation' > /tmp/alerts.swift
@@ -52,6 +58,8 @@ jobs:
           xcrun lipo "$app/LoTrinh" -verify_arch arm64
           codesign --force --sign - --timestamp=none "$app"
           codesign --verify --strict "$app"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = 2.0
+          plutil -extract UIApplicationSceneManifest xml1 -o - "$app/Info.plist" | grep CarScene
           zip -qry LoTrinh.ipa Payload
           unzip -tq LoTrinh.ipa
           shasum -a 256 LoTrinh.ipa

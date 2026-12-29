@@ -25,6 +25,8 @@ struct Place: Codable, Identifiable {
 }
 
 @MainActor final class Drive: NSObject, ObservableObject, CLLocationManagerDelegate {
+    static let shared = Drive()
+    @Published var monitor = false
     @Published var streets:Streets?
     @Published var offline = false
     @Published var notificationInfo = "Đang kiểm tra quyền…"
@@ -203,7 +205,7 @@ struct Place: Codable, Identifiable {
     private var recentSigns = [String:Date]()
     private var attempted = Date.distantPast
     func refreshTraffic(_ manual:Bool = false) {
-        guard !updating, manual || (weekly && Date().timeIntervalSince(trafficUpdated ?? .distantPast) >= 604800 && Date().timeIntervalSince(attempted)>3600) else { return }
+        guard !offline, !updating, manual || (weekly && Date().timeIntervalSince(trafficUpdated ?? .distantPast) >= 604800 && Date().timeIntervalSince(attempted)>3600) else { return }
         attempted = Date()
         updating = true
         Task {
@@ -212,7 +214,7 @@ struct Place: Codable, Identifiable {
                 var url = URLComponents(string:"https://overpass-api.de/api/interpreter")!
                 url.queryItems = [URLQueryItem(name:"data",value:#"[out:json][timeout:35];area["ISO3166-1"="VN"][admin_level=2]->.vn;(node(area.vn)[highway=speed_camera];node(area.vn)[enforcement=maxspeed];node(area.vn)[barrier=toll_booth];node(area.vn)[highway=toll_gantry];);out body;"#)]
                 var req = URLRequest(url:url.url!,timeoutInterval:55)
-                req.setValue("LoTrinh/1.7 (github.com/vuduyhoang207/LoTrinh)",forHTTPHeaderField:"User-Agent")
+                req.setValue("LoTrinh/2.0 (github.com/vuduyhoang207/LoTrinh)",forHTTPHeaderField:"User-Agent")
                 let (data,res) = try await URLSession.shared.data(for:req)
                 struct Node:Decodable { let id:Int,lat,lon:Double,tags:[String:String] }
                 struct Response:Decodable { let remark:String?, elements:[Node] }
@@ -441,6 +443,19 @@ struct Place: Codable, Identifiable {
         msg.voice = AVSpeechSynthesisVoice(language:"vi-VN")
         speaker.speak(msg)
     }
+    func watchRoad() {
+        guard !busy, !active else { return }
+        locate()
+        guard gps.authorizationStatus == .authorizedAlways || gps.authorizationStatus == .authorizedWhenInUse else { return }
+        if walking { mode = 0 }
+        monitor = true
+        gps.activityType = .automotiveNavigation
+        gps.showsBackgroundLocationIndicator = true
+        gps.allowsBackgroundLocationUpdates = true
+        gps.pausesLocationUpdatesAutomatically = false
+        gps.startUpdatingLocation()
+        camera = .userLocation(followsHeading:true, fallback:.automatic)
+    }
     func begin() {
         guard let route else { return }
         step = 0
@@ -469,6 +484,8 @@ struct Place: Codable, Identifiable {
         pending?.cancel()
         speaker.stopSpeaking(at:.immediate)
         active = false
+        monitor = false
+        lastAlert = .distantPast
         gps.allowsBackgroundLocationUpdates = false
         gps.pausesLocationUpdatesAutomatically = true
         try? AVAudioSession.sharedInstance().setActive(false,options:.notifyOthersOnDeactivation)
@@ -493,6 +510,11 @@ struct Place: Codable, Identifiable {
         guard p.horizontalAccuracy >= 0, p.horizontalAccuracy < 65, abs(p.timestamp.timeIntervalSinceNow) < 20 else { return }
         if fix == nil { camera = .userLocation(fallback:.automatic); notice = "" }
         fix = p
+        if monitor && !active && p.horizontalAccuracy < 35 {
+            alerts.removeAll(keepingCapacity:true)
+            checkSafety(p)
+            if !alerts.isEmpty { notifyTurn(alerts.joined(separator:" • "),heading:"Cảnh báo") }
+        }
         guard active, let route, let target, p.horizontalAccuracy < 35 else { return }
 
         let point = MKMapPoint(p.coordinate)
@@ -510,8 +532,10 @@ struct Place: Codable, Identifiable {
             if d < best { best = d; progress = total + length*t }
             total += length
         }
+        alerts.removeAll(keepingCapacity:true)
+        checkSafety(p)
         if best > (walking ? 45 : 75) {
-            clearLimit(); warning = ""
+            if !alerts.isEmpty { notifyTurn(alerts.joined(separator:" • "),heading:"Cảnh báo") }
             misses += 1
             if misses >= 3 && !busy && Date().timeIntervalSince(lastAttempt) > 20 {
                 say("Đang tìm lại tuyến")
@@ -520,14 +544,13 @@ struct Place: Codable, Identifiable {
             return
         }
         misses = 0
-        alerts.removeAll(keepingCapacity:true)
         defer {
             if active {
                 adjustGPS()
                 if !alerts.isEmpty { notifyTurn(alerts.joined(separator:"\n"),heading:"Lộ Trình · Dẫn đường") }
             }
         }
-        if best <= 25 { checkSafety(p) } else { clearLimit(); warning = "" }
+
         let traveled = progress / max(total,1) * route.distance
         remaining = max(0,route.distance-traveled)
         if AlertRules.arrived(remaining,point.distance(to:MKMapPoint(target.point))) {
@@ -649,7 +672,7 @@ struct Trip {
         var url = URLComponents(string:"https://valhalla1.openstreetmap.de/route")!
         url.queryItems = [.init(name:"json",value:String(decoding:data,as:UTF8.self))]
         var req = URLRequest(url:url.url!,timeoutInterval:18)
-        req.setValue("LoTrinh/1.1 (github.com/vuduyhoang207/LoTrinh)",forHTTPHeaderField:"User-Agent")
+        req.setValue("LoTrinh/2.0 (github.com/vuduyhoang207/LoTrinh)",forHTTPHeaderField:"User-Agent")
         let (raw,_) = try await URLSession.shared.data(for:req)
         let reply = try JSONDecoder().decode(Reply.self,from:raw)
         guard let leg = reply.trip.legs.first else { throw URLError(.badServerResponse) }
