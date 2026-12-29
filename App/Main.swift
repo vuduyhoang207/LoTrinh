@@ -146,7 +146,7 @@ struct Dashboard: View {
                     Section("Dữ liệu giao thông") {
                         Toggle("Tự cập nhật mỗi tuần",isOn:$d.weekly)
                         Text("Khi mở ứng dụng sau 7 ngày, tải camera tốc độ và trạm thu phí toàn quốc từ OpenStreetMap qua Overpass. Không gửi vị trí. Biển báo và mạng đường đi kèm phiên bản ứng dụng.").font(.caption)
-                        if let date = d.refreshed { Text("Cập nhật " + date.formatted()) }
+                        if let date = d.trafficUpdated { Text("Cập nhật " + date.formatted()) }
                         Button(d.updating ? "Đang tải…" : "Cập nhật ngay") { d.refreshTraffic(true) }.disabled(d.updating)
                         if !d.refreshMessage.isEmpty { Text(d.refreshMessage) }
                     }

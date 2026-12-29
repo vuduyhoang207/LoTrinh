@@ -34,3 +34,5 @@ precondition(traffic17.turns.count > 500 && !traffic17.zones.isEmpty)
 for row in traffic17.turns.values.flatMap({$0}) where row[3] == 0 && testTime.active(row[5],row[6],row[7]) {
     precondition(traffic17.blocked(row[0],row[1],row[2],row[4],testTime))
 }
+precondition(traffic17.blocked(1403113,1403129,1403106,1,testTime))
+precondition(!traffic17.blocked(1403113,1403129,1403106,4,testTime))

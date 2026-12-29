@@ -198,12 +198,12 @@ struct Place: Codable, Identifiable {
     }
     @Published var updating = false
     @Published var refreshMessage = ""
-    @Published var refreshed = UserDefaults.standard.object(forKey:"updated17") as? Date
+    @Published var trafficUpdated = UserDefaults.standard.object(forKey:"updated17") as? Date
     @Published var extra = (try? JSONDecoder().decode([Camera].self,from:UserDefaults.standard.data(forKey:"extra17") ?? Data())) ?? []
     private var recentSigns = [String:Date]()
     private var attempted = Date.distantPast
     func refreshTraffic(_ manual:Bool = false) {
-        guard !updating, manual || (weekly && Date().timeIntervalSince(refreshed ?? .distantPast) >= 604800 && Date().timeIntervalSince(attempted)>3600) else { return }
+        guard !updating, manual || (weekly && Date().timeIntervalSince(trafficUpdated ?? .distantPast) >= 604800 && Date().timeIntervalSince(attempted)>3600) else { return }
         attempted = Date()
         updating = true
         Task {
@@ -223,13 +223,13 @@ struct Place: Codable, Identifiable {
                 var added = [Camera]()
                 for node in feed.elements where (8...24).contains(node.lat) && (102...118).contains(node.lon) {
                     let toll = node.tags["barrier"] == "toll_booth" || node.tags["highway"] == "toll_gantry"
-                    if !toll && database.contains(where:{abs($0.lat-node.lat)<0.0002 && abs($0.lon-node.lon)<0.0002 && $0.label == "Camera tốc độ"}) { continue }
+                    if !toll && database.contains(where:{$0.id == node.id || abs($0.lat-node.lat)<0.0002 && abs($0.lon-node.lon)<0.0002 && $0.label == "Camera tốc độ"}) { continue }
                     added.append(Camera(id:-node.id,label:toll ? "Trạm thu phí" : "Camera tốc độ",lat:node.lat,lon:node.lon))
                 }
                 UserDefaults.standard.set(try JSONEncoder().encode(added),forKey:"extra17")
                 extra = added
-                refreshed = Date()
-                UserDefaults.standard.set(refreshed,forKey:"updated17")
+                trafficUpdated = Date()
+                UserDefaults.standard.set(trafficUpdated,forKey:"updated17")
                 refreshMessage = "Đã cập nhật camera tốc độ và trạm thu phí."
             } catch { refreshMessage = "Không thể cập nhật. Vẫn dùng dữ liệu đã lưu." }
         }
