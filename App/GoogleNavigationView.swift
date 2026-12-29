@@ -61,7 +61,7 @@ struct GoogleCredentials: View {
     }
 }
 
-@MainActor private final class GoogleSession: NSObject, ObservableObject, GMSNavigatorListener {
+@MainActor private final class GoogleSession: NSObject, ObservableObject, @preconcurrency GMSNavigatorListener {
     enum Phase { case setup, loading, preview, guiding, arrived, failed }
     @Published var phase: Phase = .setup
     @Published var message = ""
@@ -113,12 +113,18 @@ struct GoogleCredentials: View {
         nav.add(self)
         nav.stopGuidanceAtArrival = true
         let options = GMSNavigationRoutingOptions(alternateRoutesStrategy:.all)
+        DispatchQueue.main.asyncAfter(deadline:.now()+45) { [weak self] in
+            guard let self, self.ticket == id, self.phase == .loading else { return }
+            self.close()
+            self.fail("Quá thời gian chờ Google. Hãy kiểm tra mạng và GPS rồi thử lại.")
+        }
         nav.setDestinations([end],routingOptions:options) { [weak self] status in
             guard let self, self.ticket == id else { return }
             guard status == .OK else {
                 switch status {
                 case .networkError: self.fail("Mất kết nối mạng. Kiểm tra mạng hoặc quay lại dùng bản đồ ngoại tuyến.")
                 case .noRouteFound: self.fail("Không tìm thấy tuyến phù hợp. Thử đổi đích hoặc phương tiện.")
+                case _ where status.rawValue == 5: self.fail("Google từ chối khóa. Hãy kiểm tra mã ứng dụng sau khi ký và quyền Navigation SDK for iOS.")
                 case .quotaExceeded: self.fail("Đã hết hạn mức Google Navigation.")
                 case .locationUnavailable: self.fail("Chưa xác định được vị trí GPS.")
                 case .travelModeUnsupported: self.fail("Google chưa hỗ trợ phương tiện này trong khu vực.")
@@ -146,7 +152,9 @@ struct GoogleCredentials: View {
     func start(mode:Int) {
         guard phase == .preview, let view = map, let nav = view.navigator, let d = drive else { return }
         if d.active { fail("Vui lòng dừng tuyến đang chạy trên xe trước."); return }
-        if mode != 1 && !d.busy {
+        d.pending?.cancel()
+        d.busy = false
+        if mode != 1 {
             d.watchRoad()
             monitoring = d.monitor
         }

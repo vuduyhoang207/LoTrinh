@@ -40,6 +40,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export DEVELOPER_DIR=/Applications/Xcode_26.3.app/Contents/Developer
+          xcodebuild -version
           xcodebuild -project LoTrinh.xcodeproj -scheme LoTrinh -resolvePackageDependencies
           xcodebuild -project LoTrinh.xcodeproj -scheme LoTrinh -destination 'generic/platform=iOS'  -configuration Release -sdk iphoneos ARCHS=arm64 IPHONEOS_DEPLOYMENT_TARGET=17.0 CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/out" build
           mkdir Payload
