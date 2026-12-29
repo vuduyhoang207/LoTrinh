@@ -1,0 +1,13 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+ <application android:label="Lộ Trình" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false">
+  <meta-data android:name="com.google.android.gms.car.application" android:resource="@xml/automotive_app_desc"/>
+  <meta-data android:name="androidx.car.app.minCarApiLevel" android:value="3"/>
+  <activity android:name=".SavePlace" android:exported="true">
+   <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+   <intent-filter><action android:name="android.intent.action.SEND"/><category android:name="android.intent.category.DEFAULT"/><data android:mimeType="text/plain"/></intent-filter>
+  </activity>
+  <service android:name=".AutoService" android:exported="true">
+   <intent-filter><action android:name="androidx.car.app.CarAppService"/><category android:name="androidx.car.app.category.POI"/></intent-filter>
+  </service>
+ </application>
+</manifest>
