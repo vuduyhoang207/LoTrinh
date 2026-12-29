@@ -9,6 +9,7 @@ import AVFoundation
 struct Dashboard: View {
     @StateObject private var d = Drive()
     @State private var query = ""
+    @State private var settings = false
     @State private var details = false
     @AppStorage("dark") private var dark = false
     @FocusState private var focus: Bool
@@ -24,6 +25,9 @@ struct Dashboard: View {
     var body: some View {
         Map(position:$d.camera) {
             UserAnnotation()
+            ForEach(d.cameras) { cam in
+                Marker("Camera",systemImage:"camera.fill",coordinate:cam.point).tint(.red)
+            }
             if let p = d.target { Marker(p.name,coordinate:p.point).tint(.orange) }
             if let r = d.route {
                 MapPolyline(r.polyline).stroke(.white,lineWidth:10)
@@ -47,6 +51,7 @@ struct Dashboard: View {
                     Image(systemName:"location.north.circle.fill").foregroundStyle(.mint)
                     Text("Lộ Trình").font(.headline)
                     Spacer()
+                    Button { settings = true } label: { Image(systemName:"slider.horizontal.3") }
                     Button { dark.toggle() } label: { Image(systemName:dark ? "sun.max" : "moon") }
                 }
                 Button {
@@ -60,10 +65,30 @@ struct Dashboard: View {
             VStack(alignment:.leading,spacing:12) {
                 if d.busy { ProgressView().frame(maxWidth:.infinity) }
                 if !d.notice.isEmpty { Text(d.notice).font(.footnote).foregroundStyle(.secondary) }
+                if !d.warning.isEmpty { Text(d.warning).bold().foregroundStyle(.red) }
                 if d.active { guidance }
                 else if let p = d.target { options(p) }
                 else { searchPanel }
             }.padding().frame(maxWidth:.infinity).background(.regularMaterial,in:RoundedRectangle(cornerRadius:24)).padding(10)
+        }
+        .sheet(isPresented:$settings) {
+            NavigationStack {
+                Form {
+                    Section("Cảnh báo khi dẫn đường") {
+                        Stepper(d.limit == 0 ? "Tốc độ · Tắt" : "Ngưỡng \(d.limit) km/h",value:$d.limit,in:0...130,step:5)
+                        Text("Ngưỡng cá nhân. Luôn tuân thủ biển báo.").font(.caption)
+                    }
+                    Section("Camera · bán kính 300 m") {
+                        Text("\(d.database.count) điểm tốc độ tại Việt Nam. Dữ liệu cộng đồng có thể thiếu, sai chiều hoặc thuộc đường bên cạnh.")
+                        Link("© OpenStreetMap contributors · ODbL",destination:URL(string:"https://www.openstreetmap.org/copyright")!)
+                        Button("Lưu camera tại vị trí hiện tại") {
+                            if let c = d.fix?.coordinate { d.own.append(.init(id:-Int(Date().timeIntervalSince1970*1000),lat:c.latitude,lon:c.longitude)) }
+                        }.disabled(d.fix == nil)
+                        ForEach(d.own) { c in Text("\(c.lat), \(c.lon)") }.onDelete { d.own.remove(atOffsets:$0) }
+                    }
+                    Section("Apple Watch") { Text("Mở Lộ Trình trên đồng hồ đã ghép đôi để nhận hướng rẽ, tốc độ và cảnh báo từ iPhone.") }
+                }.navigationTitle("Cảnh báo").toolbar { Button("Xong") { settings = false } }
+            }
         }
         .sheet(isPresented:$details) {
             NavigationStack {
@@ -131,10 +156,12 @@ struct Dashboard: View {
                 ShareLink(item:URL(string:"https://maps.apple.com/?ll="+p.id)!)
                 Button("Đóng") { query = ""; d.stop() }
             }
-            Picker("Phương tiện",selection:$d.walking) {
-                Text("Ô tô").tag(false)
-                Text("Đi bộ").tag(true)
-            }.pickerStyle(.segmented).onChange(of:d.walking) { _,_ in d.plan(p) }
+            Picker("Phương tiện",selection:$d.mode) {
+                Text("Ô tô").tag(0)
+                Text("Xe máy").tag(2)
+                Text("Đi bộ").tag(1)
+            }.pickerStyle(.segmented).onChange(of:d.mode) { _,_ in d.plan(p) }
+            if d.mode == 2 { Text("Gửi vị trí và đích tới Valhalla (OSM). Kiểm tra biển cấm xe máy trước khi đi.").font(.caption) }
             if let r = d.route {
                 ScrollView(.horizontal,showsIndicators:false) {
                     HStack {

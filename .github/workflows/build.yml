@@ -2,7 +2,7 @@ name: LoTrinh iOS 17
 on:
   workflow_dispatch:
   push:
-    paths: ['App/**', 'LoTrinh.xcodeproj/**', '.github/workflows/build.yml']
+    paths: ['Watch/**', 'Watch.xcodeproj/**', 'App/**', 'LoTrinh.xcodeproj/**', '.github/workflows/build.yml']
 permissions:
   contents: read
 jobs:
@@ -21,6 +21,14 @@ jobs:
           mkdir Payload
           ditto out/LoTrinh.app Payload/LoTrinh.app
           app=Payload/LoTrinh.app
+          cp App/cameras.json "$app/"
+          xcodebuild -project Watch.xcodeproj -target LoTrinhWatch -configuration Release -sdk watchos CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/watchout" build
+          watch="$app/Watch/LoTrinhWatch.app"
+          ditto watchout/LoTrinhWatch.app "$watch"
+          plutil -replace WKApplication -bool YES "$watch/Info.plist"
+          plutil -replace WKCompanionAppBundleIdentifier -string vn.example.LoTrinh "$watch/Info.plist"
+          codesign --force --sign - --timestamp=none "$watch"
+          codesign --verify --strict "$watch"
           plutil -lint "$app/Info.plist"
           test "$(plutil -extract MinimumOSVersion raw "$app/Info.plist")" = 17.0
           xcrun lipo "$app/LoTrinh" -verify_arch arm64
