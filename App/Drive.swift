@@ -27,24 +27,84 @@ struct Place: Codable, Identifiable {
 @MainActor final class Drive: NSObject, ObservableObject, CLLocationManagerDelegate {
     @Published var streets:Streets?
     @Published var offline = false
+    @Published var notificationInfo = "Đang kiểm tra quyền…"
+    @Published var lastAlertResult = UserDefaults.standard.string(forKey:"lastAlertResult") ?? ""
     @Published var mirror = UserDefaults.standard.bool(forKey:"mirror") {
         didSet {
             UserDefaults.standard.set(mirror,forKey:"mirror")
             if mirror {
-                UNUserNotificationCenter.current().requestAuthorization(options:[.alert,.sound]) { allowed,_ in
-                    if !allowed { Task { @MainActor in self.mirror = false; self.notice = "Bật thông báo trong Cài đặt iPhone." } }
-                }
+                Task { await checkAlerts(request:true) }
+            } else {
+                UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers:["demo"])
             }
         }
     }
-    func notifyTurn(_ message:String) {
+    private func record(_ text:String) {
+        lastAlertResult = Date().formatted(date:.omitted,time:.standard) + " · " + text
+        UserDefaults.standard.set(lastAlertResult,forKey:"lastAlertResult")
+    }
+    func checkAlerts(request:Bool = false) async {
+        let center = UNUserNotificationCenter.current()
+        if request {
+            do { _ = try await center.requestAuthorization(options:[.alert,.sound]) }
+            catch { record(error.localizedDescription) }
+        }
+        let settings = await center.notificationSettings()
+        guard settings.authorizationStatus == .authorized else {
+            switch settings.authorizationStatus {
+            case .notDetermined: notificationInfo = "Bật thông báo trước khi rẽ để xin quyền."
+            case .denied: notificationInfo = "iOS đang chặn thông báo. Mở Cài đặt và bật Cho phép thông báo."
+            default: notificationInfo = "Chưa có quyền thông báo đầy đủ. Kiểm tra Cài đặt."
+            }
+            return
+        }
+        var info = ["iPhone đã cấp quyền"]
+        if settings.lockScreenSetting != .enabled { info.append("Màn hình khóa đang tắt") }
+        if settings.notificationCenterSetting != .enabled { info.append("Trung tâm thông báo đang tắt") }
+        if settings.soundSetting != .enabled { info.append("Âm thanh đang tắt") }
+        if settings.scheduledDeliverySetting == .enabled { info.append("Đang dùng tóm tắt theo lịch") }
+        let pending = await center.pendingNotificationRequests()
+        let delivered = await center.deliveredNotifications()
+        if pending.contains(where:{$0.identifier == "demo"}) {
+            info.append("Đang chờ gửi thử")
+        } else if delivered.contains(where:{$0.request.identifier == "demo"}) {
+            info.append("Có thông báo thử trong Trung tâm thông báo")
+        }
+        notificationInfo = info.joined(separator:" • ")
+    }
+    func notifyTurn(_ message:String, test:Bool = false) {
         guard mirror else { return }
+        let center = UNUserNotificationCenter.current()
         let content = UNMutableNotificationContent()
-        content.title = "Lộ Trình"
+        content.title = test ? "Lộ Trình · Thử phản chiếu" : "Lộ Trình · Sắp chuyển hướng"
         content.body = message
         content.threadIdentifier = "guidance"
-        content.sound = muted ? nil : .default
-        UNUserNotificationCenter.current().add(.init(identifier:"turn",content:content,trigger:nil),withCompletionHandler:nil)
+        content.sound = test || !muted ? .default : nil
+        content.interruptionLevel = .active
+        let id = test ? "demo" : "turn-" + UUID().uuidString
+        let trigger = test ? UNTimeIntervalNotificationTrigger(timeInterval:15,repeats:false) : nil
+        let req = UNNotificationRequest(identifier:id,content:content,trigger:trigger)
+        Task {
+            let settings = await center.notificationSettings()
+            guard settings.authorizationStatus == .authorized, mirror else {
+                record("Chưa gửi. Kiểm tra quyền thông báo.")
+                await checkAlerts()
+                return
+            }
+            if test { center.removeDeliveredNotifications(withIdentifiers:["demo"]) }
+            else if !active { return }
+            else { clearTurns(); previousTurnID = id }
+            do {
+                try await center.add(req)
+                record(test ? "Đã hẹn sau 15 giây. Khóa iPhone ngay." : "iOS đã nhận yêu cầu báo rẽ.")
+            } catch { record("Lỗi gửi · " + error.localizedDescription) }
+            if test { await checkAlerts() }
+        }
+    }
+    private var previousTurnID:String?
+    private func clearTurns() {
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers:["turn",previousTurnID ?? "turn"])
+        previousTurnID = nil
     }
     func loadOffline() {
         stop()
@@ -336,7 +396,7 @@ struct Place: Codable, Identifiable {
         spokenLimit = 0
         warning = ""
         announced.removeAll()
-        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers:["turn"])
+        clearTurns()
         wrist.send("Đã dừng")
         busy = false
         gps.distanceFilter = 5
@@ -394,9 +454,9 @@ struct Place: Codable, Identifiable {
             if end > traveled || index == list.count-1 {
                 if index > step { step = index; warned = false; say(instruction) }
                 next = max(0,end-traveled)
-                if !warned && next < (walking ? 35 : 160) && next > 12 && list.indices.contains(index+1) && !list[index+1].instructions.isEmpty {
+                if !warned && next < (walking ? 35 : 160) && next > 0 && list.indices.contains(index+1) && !list[index+1].instructions.isEmpty {
                     warned = true
-                    notifyTurn("Sau \(Int(next)) m · " + list[index+1].instructions)
+                    notifyTurn((next < 12 ? "Ngay phía trước · " : "Sau \(Int(next)) m · ") + list[index+1].instructions)
                     say("Sau \(Int(next)) mét, " + list[index+1].instructions)
                 }
                 break

@@ -8,6 +8,7 @@ import AVFoundation
 }
 
 struct Dashboard: View {
+    @Environment(\.scenePhase) private var phase
     @StateObject private var d = Drive()
     @State private var query = ""
     @State private var importing = false
@@ -141,15 +142,23 @@ struct Dashboard: View {
                     }
                     Section("Apple Watch") {
                         Toggle("Thông báo trước khi rẽ",isOn:$d.mirror)
-                        Text("Không cần app đồng hồ để nhận thông báo phản chiếu. Bật trong Watch → Thông báo, đeo và mở khóa đồng hồ, khóa iPhone.")
-                        Button("Gửi thử sau 10 giây") {
-                            let c = UNMutableNotificationContent()
-                            c.title = "Lộ Trình · Thử thông báo"
-                            c.body = "Đồng hồ đã nhận chỉ dẫn thử."
-                            UNUserNotificationCenter.current().add(.init(identifier:"demo",content:c,trigger:UNTimeIntervalNotificationTrigger(timeInterval:10,repeats:false)),withCompletionHandler:nil)
+                        Text(d.notificationInfo).font(.footnote).task { await d.checkAlerts() }
+                            .onChange(of:phase) { _,v in if v == .active { Task { await d.checkAlerts() } } }
+                        Button("Mở cài đặt thông báo iPhone") {
+                            if let url = URL(string:UIApplication.openNotificationSettingsURLString) {
+                                UIApplication.shared.open(url)
+                            }
+                        }
+                        Button("Gửi thử sau 15 giây") {
+                            d.notifyTurn("Chỉ dẫn thử · Rẽ phải sau 100 mét.",test:true)
                         }.disabled(!d.mirror)
-                        Text("Trong Watch → Đồng hồ của tôi → Ứng dụng có sẵn, chọn Cài đặt. Nếu thiếu ứng dụng, hãy kiểm tra chữ ký watchOS.")
-                        Button("Kiểm tra kết nối") { d.notice = d.wrist.status; settings = false }
+                        if !d.lastAlertResult.isEmpty { Text(d.lastAlertResult).font(.footnote.bold()) }
+                        Button("Kiểm tra lại") { Task { await d.checkAlerts() } }
+                        Text("Đeo và mở khóa Watch, bật phản chiếu Lộ Trình trong Watch → Thông báo rồi khóa iPhone. iOS chọn thiết bị hiển thị. Ứng dụng không xác nhận được Watch đã nhận.").font(.caption)
+                    }
+                    Section("Ứng dụng riêng trên Watch") {
+                        Text("Chỉ dành cho đồng hồ có cài Lộ Trình. Phản chiếu thông báo không cần bước này.").font(.caption)
+                        Button("Kiểm tra ứng dụng Watch") { d.notice = d.wrist.status; settings = false }
                     }
                 }.navigationTitle("Cảnh báo").toolbar { Button("Xong") { settings = false } }
             }
