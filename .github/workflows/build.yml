@@ -53,13 +53,26 @@ jobs:
           plutil -extract UIBackgroundModes xml1 -o - "$app/Info.plist"
           cp App/Notices.txt "$app/"
           cp vn.bin vn.names App/speeds.bin App/cameras.json App/traffic.json "$app/"
+          python3 - "$app/Info.plist" <<'PY'
+          import sys, plistlib, pathlib
+          file = pathlib.Path(sys.argv[1])
+          info = plistlib.loads(file.read_bytes())
+          manifest = plistlib.loads(pathlib.Path('App/Info.plist').read_bytes())['UIApplicationSceneManifest']
+          entry = manifest['UISceneConfigurations']['CPTemplateApplicationSceneSessionRoleApplication'][0]
+          entry['UISceneDelegateClassName'] = 'LoTrinh.CarScene'
+          info['UIApplicationSceneManifest'] = manifest
+          print(info)
+          assert info['CFBundleShortVersionString'] == '2.0'
+          assert info['MinimumOSVersion'] == '17.0'
+          file.write_bytes(plistlib.dumps(info,fmt=plistlib.FMT_BINARY))
+          PY
           plutil -lint "$app/Info.plist"
           test "$(plutil -extract MinimumOSVersion raw "$app/Info.plist")" = 17.0
           xcrun lipo "$app/LoTrinh" -verify_arch arm64
           codesign --force --sign - --timestamp=none "$app"
           codesign --verify --strict "$app"
-          test "$(plutil -extract CFBundleShortVersionString raw "$app/Info.plist")" = 2.0
-          plutil -extract UIApplicationSceneManifest xml1 -o - "$app/Info.plist" | grep CarScene
+          set -x
+          plutil -p "$app/Info.plist" | grep LoTrinh.CarScene
           zip -qry LoTrinh.ipa Payload
           unzip -tq LoTrinh.ipa
           shasum -a 256 LoTrinh.ipa
