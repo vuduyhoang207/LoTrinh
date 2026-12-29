@@ -14,7 +14,7 @@ struct Place: Codable, Identifiable {
     init(_ title:String,_ c:CLLocationCoordinate2D) {
         name = title
         lat = c.latitude; lon = c.longitude
-        address = String(format:"Hà Nội · %.5f, %.5f",lat,lon)
+        address = String(format:"Việt Nam · %.5f, %.5f",lat,lon)
     }
     init(_ item: MKMapItem) {
         name = item.name ?? "Điểm đến"
@@ -120,7 +120,7 @@ struct Place: Codable, Identifiable {
         busy = true
         pending = Task {
             let result = await Task.detached { () -> Streets? in
-                guard let url = Bundle.main.url(forResource:"hanoi",withExtension:"json") else { return nil }
+                guard let url = Bundle.main.url(forResource:"vn",withExtension:"bin") else { return nil }
                 return try? Streets(url)
             }.value
             guard !Task.isCancelled else { return }
@@ -297,8 +297,15 @@ struct Place: Codable, Identifiable {
         if offline {
             guard let streets,!text.isEmpty else { return }
             let origin = fix?.coordinate ?? CLLocationCoordinate2D(latitude:21.025,longitude:105.81)
-            places = streets.search(text,near:origin).map { Place($0.0,$0.1) }
-            notice = places.isEmpty ? "Thử tên đường hoặc chạm vào bản đồ." : ""
+            pending?.cancel()
+            busy = true
+            pending = Task {
+                let matches = await Task.detached { streets.search(text,near:origin) }.value
+                guard !Task.isCancelled else { return }
+                places = matches.map { Place($0.0,$0.1) }
+                busy = false
+                notice = places.isEmpty ? "Thử tên đường hoặc chạm vào bản đồ." : ""
+            }
             return
         }
         guard !text.trimmingCharacters(in:.whitespacesAndNewlines).isEmpty else { return }
@@ -346,7 +353,8 @@ struct Place: Codable, Identifiable {
                 if offline {
                     guard let streets else { throw URLError(.resourceUnavailable) }
                     let vehicle = mode
-                    let path = await Task.detached { streets.path(start.coordinate,p.point,vehicle) }.value
+                    let worker = Task.detached { streets.path(start.coordinate,p.point,vehicle) }
+                    let path = await withTaskCancellationHandler(operation:{ await worker.value },onCancel:{worker.cancel()})
                     guard let path else { throw URLError(.resourceUnavailable) }
                     result = [Trip(path,vehicle)]
                 } else if mode == 2 {
@@ -362,7 +370,7 @@ struct Place: Codable, Identifiable {
                 if active { begin() } else { camera = .rect(routes[0].polyline.boundingMapRect) }
             } catch {
                 guard !Task.isCancelled else { return }
-                notice = offline ? "Chưa tìm được đường. Chọn điểm gần đường trong vùng Hà Nội đã lưu." : mode == 2 ? "Valhalla chưa tìm được tuyến xe máy. Thử lại sau." : "Không có tuyến mới. Kiểm tra mạng và vùng hỗ trợ Apple Maps."
+                notice = offline ? "Chưa tìm được đường. Chọn điểm gần đường trong dữ liệu Việt Nam." : mode == 2 ? "Valhalla chưa tìm được tuyến xe máy. Thử lại sau." : "Không có tuyến mới. Kiểm tra mạng và vùng hỗ trợ Apple Maps."
             }
             busy = false
         }

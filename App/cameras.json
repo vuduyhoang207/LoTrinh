@@ -5629,7 +5629,81 @@
       "lat": 16.46572,
       "lon": 107.59148,
       "label": "Quan sát giao thông"
+    },
+    {
+      "id": 50000000000,
+      "lat": 20.813889,
+      "lon": 106.62379,
+      "label": "Nút giao thí điểm",
+      "junction": "Phan Đăng Lưu – Hoàng Quốc Việt"
+    },
+    {
+      "id": 50000000001,
+      "lat": 20.79283,
+      "lon": 106.71545,
+      "label": "Nút giao phạt nguội",
+      "junction": "Phạm Văn Đồng – Đường 363"
+    },
+    {
+      "id": 50000000002,
+      "lat": 20.82449,
+      "lon": 106.68968,
+      "label": "Nút giao phạt nguội",
+      "junction": "Bùi Viện – Võ Nguyên Giáp"
+    },
+    {
+      "id": 50000000003,
+      "lat": 20.849347,
+      "lon": 106.671285,
+      "label": "Nút giao phạt nguội",
+      "junction": "Tô Hiệu – Trần Nguyên Hãn"
+    },
+    {
+      "id": 50000000004,
+      "lat": 20.854007,
+      "lon": 106.670264,
+      "label": "Nút giao phạt nguội",
+      "junction": "Nguyễn Đức Cảnh – Trần Nguyên Hãn"
+    },
+    {
+      "id": 50000000005,
+      "lat": 21.021561,
+      "lon": 105.85028,
+      "label": "Nút giao camera AI",
+      "junction": "Bà Triệu – Trần Hưng Đạo"
+    },
+    {
+      "id": 50000000006,
+      "lat": 20.97472,
+      "lon": 105.78082,
+      "label": "Nút giao camera AI",
+      "junction": "Trần Phú – Phùng Hưng"
+    },
+    {
+      "id": 50000000008,
+      "lat": 21.024944,
+      "lon": 105.822866,
+      "label": "Nút giao camera AI",
+      "junction": "Giảng Võ – La Thành"
+    },
+    {
+      "id": 50000000009,
+      "lat": 21.032952,
+      "lon": 105.832907,
+      "label": "Nút giao camera AI",
+      "junction": "Sơn Tây – Lê Trực"
+    },
+    {
+      "id": 50000000010,
+      "lat": 21.0334,
+      "lon": 105.78005,
+      "label": "Nút giao camera AI",
+      "junction": "Mai Dịch – Phạm Hùng"
     }
   ],
-  "hanoi": "https://dantri.com.vn/thoi-su/chi-tiet-danh-sach-vi-tri-lap-dat-gan-4300-camera-ai-o-ha-noi-20260401235825954.htm"
+  "hanoi": "https://dantri.com.vn/thoi-su/chi-tiet-danh-sach-vi-tri-lap-dat-gan-4300-camera-ai-o-ha-noi-20260401235825954.htm",
+  "haiphong": [
+    "https://dantri.com.vn/thoi-su/hai-phong-lap-camera-phat-nguoi-tai-5-nut-giao-20230401082811253.htm",
+    "https://dantri.com.vn/thoi-su/phat-hien-223-truong-hop-vi-pham-sau-3-tuan-lap-camera-phat-nguoi-20230608212812784.htm"
+  ]
 }

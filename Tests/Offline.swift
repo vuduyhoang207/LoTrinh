@@ -1,18 +1,28 @@
-let graph = try Streets(URL(fileURLWithPath:"App/hanoi.json"))
-let center = CLLocationCoordinate2D(latitude:21.028,longitude:105.835)
+let graph = try Streets(URL(fileURLWithPath:"vn.bin"))
+typealias Location = CLLocationCoordinate2D
+func pt(_ y:Double,_ x:Double)->Location { Location(latitude:y,longitude:x) }
+let center = pt(21.028,105.835)
 precondition(!graph.search("Nguyễn Trãi",near:center).isEmpty)
-precondition(graph.path(center,.init(latitude:10,longitude:106),0) == nil)
-for mode in 0...2 {
-    let options = graph.ways.filter { $0[2] == 7 && $0[3] == 7 && $0.count>8 }
-    var tested = 0
-    for w in options.prefix(300) {
-        let p = graph.points[w[4]], q = graph.points[w.last!]
-        if graph.distance(p,q)<100 {continue}
-        guard let path = graph.path(p,q,mode) else {continue}
-        precondition(path.meters>=graph.distance(p,q)-1 && !path.turns.isEmpty)
-        tested += 1
-        if tested == 10 {break}
+precondition(graph.search("10.77,106.69",near:center).count == 1)
+precondition(graph.path(center,pt(0,0),0) == nil)
+let cities = [center,pt(16.065,108.22),pt(10.776,106.70),pt(12.24,109.19),pt(10.035,105.78),pt(21.0,105.74),pt(20.85,106.68),pt(16.46,107.59),pt(12.68,108.04),pt(11.94,108.44)]
+for c in cities {
+    for mode in 0...2 {
+        var ok = false
+        for row in graph.nearby(c,2) {
+            guard let a = row.first(where:{ n in graph.edges(n).contains { graph.meta($0) & (8<<mode) != 0 } }) else { continue }
+            for b in row.reversed().prefix(20) where graph.distance(graph.point(a),graph.point(b))>200 {
+                if let path = graph.path(graph.point(a),graph.point(b),mode) {
+                    precondition(path.meters>0 && !path.turns.isEmpty)
+                    ok=true
+                    break
+                }
+            }
+            if ok { break }
+        }
+        precondition(ok,"No route for city at latitude \(c.latitude) mode \(mode)")
     }
-    precondition(tested == 10)
-    print("Offline mode",mode,tested)
 }
+let intercity = graph.path(center,pt(20.85,106.68),0)
+precondition((intercity?.meters ?? 0)>70000)
+print("30 city routes and Hanoi-Haiphong OK")

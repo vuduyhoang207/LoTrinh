@@ -31,7 +31,7 @@ struct Dashboard: View {
         if d.offline, let streets = d.streets {
             StreetCanvas(d:d,streets:streets)
         } else if d.offline {
-            ProgressView("Đang mở bản đồ Hà Nội…")
+            ProgressView("Đang mở bản đồ Việt Nam…")
         } else {
         Map(position:$d.camera) {
             UserAnnotation()
@@ -61,7 +61,7 @@ struct Dashboard: View {
                     }
                 } else {
                     Image(systemName:"location.north.circle.fill").foregroundStyle(.mint)
-                    Button(d.offline ? "Hà Nội · Offline" : "Lộ Trình") { d.offline.toggle() }.font(.headline).foregroundStyle(.white)
+                    Button(d.offline ? "Việt Nam · Offline" : "Lộ Trình") { d.offline.toggle() }.font(.headline).foregroundStyle(.white)
                     Spacer()
                     Button { settings = true } label: { Image(systemName:"slider.horizontal.3") }
                     Button { dark.toggle() } label: { Image(systemName:dark ? "sun.max" : "moon") }
@@ -97,9 +97,9 @@ struct Dashboard: View {
         .sheet(isPresented:$settings) {
             NavigationStack {
                 Form {
-                    Section("Bản đồ Hà Nội") {
+                    Section("Bản đồ Việt Nam") {
                         Toggle("Dùng ngoại tuyến",isOn:$d.offline)
-                        Text("Tây Mỗ và nội thành. Tìm tên đường hoặc chạm bản đồ. Tuyến thử nghiệm chưa xét đủ biển cấm rẽ và hạn chế theo giờ.")
+                        Text("Dữ liệu OSM Việt Nam, không cần mạng. Nhập vĩ độ,kinh độ để đến điểm ở xa. Tìm tên đường hoặc chạm bản đồ. Tuyến thử nghiệm chưa xét đủ biển cấm rẽ và hạn chế theo giờ.")
                     }
                     Section("Cảnh báo khi dẫn đường") {
                         Stepper(d.limit == 0 ? "Tốc độ · Tắt" : "Ngưỡng \(d.limit) km/h",value:$d.limit,in:0...130,step:5)
@@ -109,6 +109,7 @@ struct Dashboard: View {
                         Toggle("Thêm camera quan sát TP.HCM và Đà Nẵng",isOn:$d.observations)
                         Text("Nút giao AI là vị trí ước tính, không phải tọa độ từng thiết bị.").font(.caption)
                         Link("Danh sách Công an Hà Nội qua Dân trí",destination:URL(string:"https://dantri.com.vn/thoi-su/chi-tiet-danh-sach-vi-tri-lap-dat-gan-4300-camera-ai-o-ha-noi-20260401235825954.htm")!)
+                        Link("Điểm phạt nguội Hải Phòng · Dân trí",destination:URL(string:"https://dantri.com.vn/thoi-su/phat-hien-223-truong-hop-vi-pham-sau-3-tuan-lap-camera-phat-nguoi-20230608212812784.htm")!)
                         Text("Camera quan sát · tranlong5252 (MIT)").font(.caption)
                         Text("\(d.database.count) điểm trên bản đồ Việt Nam gồm camera tốc độ và giám sát giao thông. Không phải mọi camera đều xử phạt. Dữ liệu cộng đồng có thể thiếu, sai chiều hoặc thuộc đường bên cạnh.")
                         Link("© OpenStreetMap contributors · ODbL",destination:URL(string:"https://www.openstreetmap.org/copyright")!)
@@ -157,7 +158,7 @@ struct Dashboard: View {
                         Button("Kiểm tra lại") { Task { await d.checkAlerts() } }
                         Text("Đeo và mở khóa Watch, bật phản chiếu Lộ Trình trong Watch → Thông báo rồi khóa iPhone. iOS chọn thiết bị hiển thị. Ứng dụng không xác nhận được Watch đã nhận.").font(.caption)
                     }
-                    Section("Lộ Trình 1.5 · iPhone") {
+                    Section("Lộ Trình 1.6 · iPhone") {
                         Text("Bản thử chỉ dùng phản chiếu thông báo của iOS. Không kèm ứng dụng watchOS.")
                     }
                 }.navigationTitle("Cảnh báo").toolbar { Button("Xong") { settings = false } }
@@ -183,13 +184,13 @@ struct Dashboard: View {
         VStack(alignment:.leading,spacing:12) {
             HStack {
                 Image(systemName:"magnifyingglass")
-                TextField(d.offline ? "Tên đường tại Hà Nội" : "Bạn muốn đi đâu?",text:$query).focused($focus).submitLabel(.search).onSubmit { find(query) }
+                TextField(d.offline ? "Tên đường hoặc vĩ độ,kinh độ" : "Bạn muốn đi đâu?",text:$query).focused($focus).submitLabel(.search).onSubmit { find(query) }
                 if !query.isEmpty {
                     Button { query = ""; d.stop() } label: { Image(systemName:"xmark.circle.fill") }
                 }
                 Button("Tìm") { find(query) }.bold()
             }.padding(12).background(.background,in:Capsule())
-            if d.offline { Text("Chạm bản đồ để chọn đích · Hà Nội").font(.caption) } else { ScrollView(.horizontal,showsIndicators:false) {
+            if d.offline { Text("Chạm bản đồ để chọn đích · Việt Nam").font(.caption) } else { ScrollView(.horizontal,showsIndicators:false) {
                 HStack {
                     ForEach(["Trạm xăng","Trạm sạc","Cà phê","Bãi đỗ xe","ATM","Bệnh viện","Nhà thuốc"],id: \.self) { q in
                         Button(q) { find(q) }.buttonStyle(.bordered).buttonBorderShape(.capsule)
@@ -291,16 +292,27 @@ struct StreetCanvas:View {
                 var lines = [Path(),Path(),Path()]
                 var used = Set<Int>()
                 var labels = [(String,CGPoint)]()
-                for id in streets.nearby(origin,radius).sorted() {
-                    let w = streets.ways[id], k = w[1]
-                    if k == 0 && scale>4 { continue }
-                    lines[k].move(to:xy(streets.points[w[4]]))
-                    for i in w.dropFirst(5) { lines[k].addLine(to:xy(streets.points[i])) }
-                    let mid = xy(streets.points[w[4+(w.count-4)/2]])
-                    let label = streets.names[w[0]]
-                    if !label.isEmpty && bounds.contains(mid) && !used.contains(w[0]) && (k>0 || scale<=1) &&
-                        !labels.contains(where:{ abs($0.1.x-mid.x)<125 && abs($0.1.y-mid.y)<34 }) {
-                        used.insert(w[0]); labels.append((label,mid))
+                for row in streets.nearby(origin,radius) {
+                    for id in row {
+                        let a = xy(streets.point(id))
+                        for edge in streets.edges(id) {
+                            let other = streets.dest(edge)
+                            if other <= id { continue }
+                            let info = streets.meta(edge)
+                            let k = (info >> 6) & 3
+                            if k == 0 && scale > 4 { continue }
+                            let b = xy(streets.point(other))
+                            lines[k].move(to:a)
+                            lines[k].addLine(to:b)
+                            let nameID = info >> 8
+                            if used.contains(nameID) || !(k>0 || scale<=1) { continue }
+                            let label = streets.names[nameID]
+                            let mid = CGPoint(x:(a.x+b.x)/2,y:(a.y+b.y)/2)
+                            if !label.isEmpty && bounds.contains(mid) &&
+                                !labels.contains(where:{ abs($0.1.x-mid.x)<125 && abs($0.1.y-mid.y)<34 }) {
+                                used.insert(nameID); labels.append((label,mid))
+                            }
+                        }
                     }
                 }
                 for k in 0...2 {
@@ -339,7 +351,8 @@ struct StreetCanvas:View {
                     Button { center = nil } label:{ Image(systemName:"location.fill") }
                 }.font(.title2).padding().background(.regularMaterial,in:Capsule()).padding(8)
             }
-            .overlay(alignment:.bottomLeading) { Text("Hà Nội · © OpenStreetMap contributors").font(.caption2).padding(4).background(.regularMaterial) }
+            .overlay(alignment:.bottomLeading) { Text("Việt Nam · © OpenStreetMap contributors").font(.caption2).padding(4).background(.regularMaterial) }
+            .onChange(of:d.target?.id) { _,_ in if !d.active { center = d.target?.point } }
             .onChange(of:d.active) { _,_ in center = nil }
         }
     }
