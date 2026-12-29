@@ -26,3 +26,11 @@ for c in cities {
 let intercity = graph.path(center,pt(20.85,106.68),0)
 precondition((intercity?.meters ?? 0)>70000)
 print("30 city routes and Hanoi-Haiphong OK")
+
+let testTime = TrafficClock(Date(timeIntervalSince1970:0))
+precondition(testTime.active(8,420,480) && !testTime.active(8,360,420))
+let traffic17 = Traffic.shared
+precondition(traffic17.turns.count > 500 && !traffic17.zones.isEmpty)
+for row in traffic17.turns.values.flatMap({$0}) where row[3] == 0 && testTime.active(row[5],row[6],row[7]) {
+    precondition(traffic17.blocked(row[0],row[1],row[2],row[4],testTime))
+}

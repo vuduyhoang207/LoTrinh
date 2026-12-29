@@ -193,7 +193,48 @@ struct Place: Codable, Identifiable {
     @Published var observations = UserDefaults.standard.bool(forKey:"observations") {
         didSet { UserDefaults.standard.set(observations,forKey:"observations") }
     }
-    var cameras:[Camera] { (observations ? database : database.filter { $0.label != "Quan sát giao thông" }) + own }
+    @Published var weekly = UserDefaults.standard.object(forKey:"weekly") as? Bool ?? true {
+        didSet { UserDefaults.standard.set(weekly,forKey:"weekly") }
+    }
+    @Published var updating = false
+    @Published var refreshMessage = ""
+    @Published var refreshed = UserDefaults.standard.object(forKey:"updated17") as? Date
+    @Published var extra = (try? JSONDecoder().decode([Camera].self,from:UserDefaults.standard.data(forKey:"extra17") ?? Data())) ?? []
+    private var recentSigns = [String:Date]()
+    private var attempted = Date.distantPast
+    func refreshTraffic(_ manual:Bool = false) {
+        guard !updating, manual || (weekly && Date().timeIntervalSince(refreshed ?? .distantPast) >= 604800 && Date().timeIntervalSince(attempted)>3600) else { return }
+        attempted = Date()
+        updating = true
+        Task {
+            defer { updating = false }
+            do {
+                var url = URLComponents(string:"https://overpass-api.de/api/interpreter")!
+                url.queryItems = [URLQueryItem(name:"data",value:#"[out:json][timeout:35];area["ISO3166-1"="VN"][admin_level=2]->.vn;(node(area.vn)[highway=speed_camera];node(area.vn)[enforcement=maxspeed];node(area.vn)[barrier=toll_booth];node(area.vn)[highway=toll_gantry];);out body;"#)]
+                var req = URLRequest(url:url.url!,timeoutInterval:55)
+                req.setValue("LoTrinh/1.7 (github.com/vuduyhoang207/LoTrinh)",forHTTPHeaderField:"User-Agent")
+                let (data,res) = try await URLSession.shared.data(for:req)
+                struct Node:Decodable { let id:Int,lat,lon:Double,tags:[String:String] }
+                struct Response:Decodable { let remark:String?, elements:[Node] }
+                let feed = try JSONDecoder().decode(Response.self,from:data)
+                guard (res as? HTTPURLResponse)?.statusCode == 200, feed.remark == nil,
+                      feed.elements.count < 20000, feed.elements.contains(where:{$0.tags["highway"] == "speed_camera"}),
+                      feed.elements.contains(where:{$0.tags["barrier"] == "toll_booth"}) else { throw URLError(.badServerResponse) }
+                var added = [Camera]()
+                for node in feed.elements where (8...24).contains(node.lat) && (102...118).contains(node.lon) {
+                    let toll = node.tags["barrier"] == "toll_booth" || node.tags["highway"] == "toll_gantry"
+                    if !toll && database.contains(where:{abs($0.lat-node.lat)<0.0002 && abs($0.lon-node.lon)<0.0002 && $0.label == "Camera tốc độ"}) { continue }
+                    added.append(Camera(id:-node.id,label:toll ? "Trạm thu phí" : "Camera tốc độ",lat:node.lat,lon:node.lon))
+                }
+                UserDefaults.standard.set(try JSONEncoder().encode(added),forKey:"extra17")
+                extra = added
+                refreshed = Date()
+                UserDefaults.standard.set(refreshed,forKey:"updated17")
+                refreshMessage = "Đã cập nhật camera tốc độ và trạm thu phí."
+            } catch { refreshMessage = "Không thể cập nhật. Vẫn dùng dữ liệu đã lưu." }
+        }
+    }
+    var cameras:[Camera] { (observations ? database : database.filter { $0.label != "Quan sát giao thông" }) + own + extra.filter { $0.label != "Trạm thu phí" } }
     func checkSafety(_ p:CLLocation) {
         let speed = Int(max(0,p.speed)*3.6)
         var messages = [String]()
@@ -232,6 +273,24 @@ struct Place: Codable, Identifiable {
                 if rules.camera(cam.id,meters:dist) {
                     alerts.append("📷 " + line)
                     say("Chú ý, " + title + " cách khoảng \(Int(dist)) mét")
+                }
+            }
+        }
+        if !walking {
+            var signs = Traffic.shared.nearby(p,mode)
+            for booth in extra where booth.label == "Trạm thu phí" && abs(booth.lat-p.coordinate.latitude)<0.004 && abs(booth.lon-p.coordinate.longitude)<0.004 {
+                let distance = p.distance(from:CLLocation(latitude:booth.lat,longitude:booth.lon))
+                if distance < 250 { signs["Trạm thu phí"] = min(Int(distance),signs["Trạm thu phí"] ?? 999) }
+            }
+            if signs.keys.contains(where:{$0.hasPrefix("Trạm thu phí từ")}) { signs.removeValue(forKey:"Trạm thu phí") }
+            for (name,meters) in signs.sorted(by:{$0.value<$1.value}).prefix(3) {
+                let line = "Gần khu vực · " + name + " · \(meters) m"
+                messages.append(line)
+                let key = name.hasPrefix("Trạm") ? "Trạm" : name
+                if Date().timeIntervalSince(recentSigns[key] ?? .distantPast)>90 {
+                    recentSigns[key] = Date()
+                    if alerts.isEmpty && !speaker.isSpeaking && !warning.hasPrefix("Vượt") { say("Chú ý gần khu vực " + name) }
+                    alerts.append(line)
                 }
             }
         }
@@ -417,6 +476,7 @@ struct Place: Codable, Identifiable {
         clearLimit()
         spokenLimit = 0
         warning = ""
+        recentSigns.removeAll()
         rules = AlertRules()
         alerts.removeAll()
         clearTurns()

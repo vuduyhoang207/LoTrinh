@@ -138,6 +138,18 @@ struct Dashboard: View {
                         Text(report).font(.caption)
                         ForEach(d.own) { c in Text("\(c.lat), \(c.lon)") }.onDelete { d.own.remove(atOffsets:$0) }
                     }
+                    Section("Biển báo và phí đường bộ") {
+                        Text("Tuyến ngoại tuyến xét một số lệnh cấm rẽ và giờ cấm tại lúc tính tuyến theo giờ Việt Nam. Cảnh báo gần đường cấm, cấm vượt, dừng đỗ và trạm có thể thuộc chiều hoặc đường bên cạnh. Kiểm tra biển thực tế.")
+                        Text("Phí tham khảo tùy xe khi có giá. Bốn đoạn Mai Sơn – QL45, QL45 – Nghi Sơn, Nghi Sơn – Diễn Châu và Vĩnh Hảo – Phan Thiết áp dụng khoảng 900–3.600 đồng/km theo công bố tháng 3/2026.")
+                        Link("Nguồn mức phí · Dân trí",destination:URL(string:"https://dantri.com.vn/thoi-su/thu-phi-cao-toc-o-thanh-hoa-he-thong-bo-tay-khi-xe-chay-qua-nhanh-20260303142010317.htm")!)
+                    }
+                    Section("Dữ liệu giao thông") {
+                        Toggle("Tự cập nhật mỗi tuần",isOn:$d.weekly)
+                        Text("Khi mở ứng dụng sau 7 ngày, tải camera tốc độ và trạm thu phí toàn quốc từ OpenStreetMap qua Overpass. Không gửi vị trí. Biển báo và mạng đường đi kèm phiên bản ứng dụng.").font(.caption)
+                        if let date = d.refreshed { Text("Cập nhật " + date.formatted()) }
+                        Button(d.updating ? "Đang tải…" : "Cập nhật ngay") { d.refreshTraffic(true) }.disabled(d.updating)
+                        if !d.refreshMessage.isEmpty { Text(d.refreshMessage) }
+                    }
                     Section("Màn hình khóa") {
                         Text("Bấm Bắt đầu trước khi khóa máy. Bật Hoạt động trực tiếp trong Cài đặt để xem chỉ dẫn. Vị trí được cập nhật khi đang dẫn đường. Nhấn Dừng để kết thúc.")
                     }
@@ -158,7 +170,7 @@ struct Dashboard: View {
                         Button("Kiểm tra lại") { Task { await d.checkAlerts() } }
                         Text("Đeo và mở khóa Watch, bật phản chiếu Lộ Trình trong Watch → Thông báo rồi khóa iPhone. iOS chọn thiết bị hiển thị. Ứng dụng không xác nhận được Watch đã nhận.").font(.caption)
                     }
-                    Section("Lộ Trình 1.6 · iPhone") {
+                    Section("Lộ Trình 1.7 · iPhone") {
                         Text("Bản thử chỉ dùng phản chiếu thông báo của iOS. Không kèm ứng dụng watchOS.")
                     }
                 }.navigationTitle("Cảnh báo").toolbar { Button("Xong") { settings = false } }
@@ -176,8 +188,8 @@ struct Dashboard: View {
         }
         .tint(dark ? .mint : ocean)
         .preferredColorScheme(dark ? .dark : .light)
-        .onAppear { d.locate() }
-        .onChange(of:phase) { _,newPhase in d.inBackground = newPhase == .background }
+        .onAppear { d.locate(); d.refreshTraffic() }
+        .onChange(of:phase) { _,newPhase in d.inBackground = newPhase == .background; if newPhase == .active { d.refreshTraffic() } }
         .onChange(of:d.active) { _, value in UIApplication.shared.isIdleTimerDisabled = value }
     }
     var searchPanel: some View {
