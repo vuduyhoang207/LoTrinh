@@ -7,7 +7,7 @@ xcodegen generate
 xcodebuild -quiet -project NaviXVN.xcodeproj -target NaviXVN -configuration Release -sdk iphoneos ARCHS=arm64 CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/out" build
 app=Payload/NaviXVN.app
 ditto out/NaviXVN.app "$app"
-cp ../App/{speeds.bin,cameras.json,Notices.txt} "$app/"
+cp ../App/Notices.txt "$app/"
 plutil -lint "$app/Info.plist"
 test "$(plutil -extract MinimumOSVersion raw "$app/Info.plist")" = 17.0
 xcrun lipo "$app/NaviXVN" -verify_arch arm64

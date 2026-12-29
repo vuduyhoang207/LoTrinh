@@ -11,7 +11,7 @@ struct Site: Codable {
 struct Inventory: Decodable { let elements:[Site] }
 @MainActor final class Traffic: ObservableObject {
     static let shared = Traffic()
-    @Published var status = "Dữ liệu đường bộ · 28/12/2026"
+    @Published var status = "Dữ liệu đường bộ · 29/12/2026"
     @Published var warning = ""
     @Published var limit = 0
     @Published var fast = false

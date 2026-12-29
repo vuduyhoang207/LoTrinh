@@ -31,6 +31,7 @@ import BackgroundTasks
 
 final class GPS: NSObject, ObservableObject, CLLocationManagerDelegate {
     let manager = CLLocationManager()
+    let updates = PassthroughSubject<CLLocation,Never>()
     @Published var fix: CLLocation?
     @Published var denied = false
     override init() {
@@ -47,6 +48,7 @@ final class GPS: NSObject, ObservableObject, CLLocationManagerDelegate {
     }
     func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
         fix = locations.last
+        if let fix { updates.send(fix) }
     }
     func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) { fix = nil }
 }
@@ -150,7 +152,7 @@ struct DriveView: View {
         }
         .onAppear { gps.manager.requestWhenInUseAuthorization() }
         .sheet(isPresented:$showFees) { TollSheet(traffic:traffic) }
-        .onReceive(gps.$fix.compactMap { $0 }) { tick($0) }
+        .onReceive(gps.updates) { tick($0) }
         .onReceive(timer) { _ in
             if abs(gps.fix?.timestamp.timeIntervalSinceNow ?? 10) >= 5 {
                 speed = "–"; traffic.clear()
@@ -207,9 +209,9 @@ struct DriveView: View {
         }
         speed = p.speed < 0 ? "–" : String(Int((p.speed*3.6).rounded()))
         traffic.evaluate(p)
-        guard let route, let target, !busy else { return }
+        guard let route, let target, !arrived, !busy else { return }
         if p.distance(from:CLLocation(latitude:target.placemark.coordinate.latitude,longitude:target.placemark.coordinate.longitude)) < 30 {
-            if !arrived { traffic.guidance("Đã gần điểm đến"); arrived = true }
+            if !arrived { gps.manager.allowsBackgroundLocationUpdates = false; traffic.guidance("Đã gần điểm đến"); arrived = true }
             note = "Đã gần điểm đến"; return
         }
         if route.polyline.distanceFrom(p.coordinate) > 60 {
