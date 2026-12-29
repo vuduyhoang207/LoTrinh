@@ -1,0 +1,21 @@
+name: NaviX iPhone
+on:
+  push:
+    branches: ['navix/ios17']
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: command -v xcodegen || brew install xcodegen
+      - run: bash NaviX/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NaviX-iOS17
+          path: NaviX/NaviX.ipa
+          if-no-files-found: error

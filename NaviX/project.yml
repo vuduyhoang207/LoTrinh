@@ -1,0 +1,21 @@
+name: NaviXVN
+targets:
+  NaviXVN:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.demo.navixvn
+        SWIFT_VERSION: "5.0"
+        SWIFT_OBJC_BRIDGING_HEADER: App/Rules.h
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: App/Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSLocationWhenInUseUsageDescription: NaviX VN dùng vị trí để tìm đường và cảnh báo khi lái ô tô.
+        UIBackgroundModes: [fetch]
+        BGTaskSchedulerPermittedIdentifiers: [vn.demo.navixvn.refresh]
+        TrafficURL: ""
