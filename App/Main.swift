@@ -10,6 +10,7 @@ import AVFoundation
 struct Dashboard: View {
     @Environment(\.scenePhase) private var phase
     @StateObject private var d = Drive.shared
+    @State private var googleDestination: Place?
     @State private var query = ""
     @State private var importing = false
     @State private var report = ""
@@ -99,6 +100,9 @@ struct Dashboard: View {
         .sheet(isPresented:$settings) {
             NavigationStack {
                 Form {
+                    Section("Google Navigation") {
+                        GoogleCredentials()
+                    }
                     Section("Bản đồ Việt Nam") {
                         Toggle("Dùng ngoại tuyến",isOn:$d.offline)
                         Text("Dữ liệu OSM Việt Nam, không cần mạng. Nhập vĩ độ,kinh độ để đến điểm ở xa. Tìm tên đường hoặc chạm bản đồ. Tuyến thử nghiệm chưa xét đủ biển cấm rẽ và hạn chế theo giờ.")
@@ -177,6 +181,9 @@ struct Dashboard: View {
                     }
                 }.navigationTitle("Cảnh báo").toolbar { Button("Xong") { settings = false } }
             }
+        }
+        .fullScreenCover(item:$googleDestination) { place in
+            GoogleTripView(d:d, destination:place, mode:d.mode)
         }
         .sheet(isPresented:$details) {
             NavigationStack {
@@ -261,14 +268,17 @@ struct Dashboard: View {
                 Text("Đi bộ").tag(1)
             }.pickerStyle(.segmented).onChange(of:d.mode) { _,_ in d.plan(p) }
             HStack {
-                if let url = GoogleRoute.link(p.lat,p.lon,d.mode) {
-                    Link(destination:url) { Label("Tuyến Google Maps",systemImage:"arrow.up.right.square") }
-                }
+                Button {
+                    googleDestination = p
+                } label: {
+                    Label("Chọn tuyến Google",systemImage:"point.topleft.down.to.point.bottomright.curvepath")
+                }.disabled(d.offline)
                 Spacer()
                 Button { d.pin(p) } label: {
                     Image(systemName:d.saved.contains(where:{$0.id == p.id}) ? "star.fill" : "star")
                 }.accessibilityLabel("Lưu hoặc bỏ lưu điểm đến")
             }.buttonStyle(.bordered)
+            if d.offline { Text("Bật trực tuyến để dùng Google.").font(.caption) }
             if d.mode == 2 && !d.offline { Text("Gửi vị trí và đích tới Valhalla (OSM). Kiểm tra biển cấm xe máy trước khi đi.").font(.caption) }
             if let r = d.route {
                 ScrollView(.horizontal,showsIndicators:false) {
@@ -429,12 +439,8 @@ enum GoogleRoute {
               (-90...90).contains(y),(-180...180).contains(x) else { return nil }
         return (y,x)
     }
-    static func link(_ lat:Double,_ lon:Double,_ mode:Int) -> URL? {
-        guard (-90...90).contains(lat), (-180...180).contains(lon), (0...2).contains(mode) else { return nil }
-        var url = URLComponents(string:"https://www.google.com/maps/dir/")
-        url?.queryItems = [.init(name:"api",value:"1"),.init(name:"destination",value:"\(lat),\(lon)"),
-            .init(name:"travelmode",value:["driving","walking","two-wheeler"][mode])]
-        return url?.url
+    static func modeName(_ mode:Int) -> String {
+        switch mode { case 1: return "Đi bộ"; case 2: return "Xe máy"; default: return "Ô tô" }
     }
 }
 // End GoogleRoute

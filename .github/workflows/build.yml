@@ -40,7 +40,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          xcodebuild -project LoTrinh.xcodeproj -target LoTrinh -configuration Release -sdk iphoneos ARCHS=arm64 IPHONEOS_DEPLOYMENT_TARGET=17.0 CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/out" build
+          xcodebuild -project LoTrinh.xcodeproj -scheme LoTrinh -resolvePackageDependencies
+          xcodebuild -project LoTrinh.xcodeproj -scheme LoTrinh -destination 'generic/platform=iOS'  -configuration Release -sdk iphoneos ARCHS=arm64 IPHONEOS_DEPLOYMENT_TARGET=17.0 CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/out" build
           mkdir Payload
           ditto out/LoTrinh.app Payload/LoTrinh.app
           app=Payload/LoTrinh.app
@@ -69,6 +70,12 @@ jobs:
           plutil -lint "$app/Info.plist"
           test "$(plutil -extract MinimumOSVersion raw "$app/Info.plist")" = 17.0
           xcrun lipo "$app/LoTrinh" -verify_arch arm64
+          find "$app" -name '*Google*.bundle'
+          test -n "$(find "$app" -name 'GoogleNavigation.bundle')"
+          test -n "$(find "$app" -name 'GoogleMaps.bundle')"
+          for lib in "$app"/Frameworks/*.framework; do
+            if [ -d "$lib" ]; then codesign --force --sign - --timestamp=none "$lib"; fi
+          done
           codesign --force --sign - --timestamp=none "$app"
           codesign --verify --strict "$app"
           set -x
