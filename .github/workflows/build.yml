@@ -13,6 +13,12 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+      - name: Test mirrored alerts
+        run: |
+          echo 'import Foundation' > /tmp/alerts.swift
+          sed -n '/^struct AlertRules {/,/^\/\/ End alert rules/p' App/Drive.swift >> /tmp/alerts.swift
+          cat Tests/Alerts.swift >> /tmp/alerts.swift
+          swift /tmp/alerts.swift
       - name: Check speed matching
         run: |
           echo 'import CoreLocation' > /tmp/test.swift

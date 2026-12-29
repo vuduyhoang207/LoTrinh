@@ -105,7 +105,7 @@ struct Dashboard: View {
                         Stepper(d.limit == 0 ? "Tốc độ · Tắt" : "Ngưỡng \(d.limit) km/h",value:$d.limit,in:0...130,step:5)
                         Text("GPS tự tra giới hạn OSM khi xe đang chạy. Nếu đặt thêm ngưỡng cá nhân, ứng dụng cảnh báo theo mức thấp hơn. Luôn tuân thủ biển báo thực tế.").font(.caption)
                     }
-                    Section("Camera · bán kính 300 m") {
+                    Section("Camera · bán kính 500 m") {
                         Toggle("Thêm camera quan sát TP.HCM và Đà Nẵng",isOn:$d.observations)
                         Text("Nút giao AI là vị trí ước tính, không phải tọa độ từng thiết bị.").font(.caption)
                         Link("Danh sách Công an Hà Nội qua Dân trí",destination:URL(string:"https://dantri.com.vn/thoi-su/chi-tiet-danh-sach-vi-tri-lap-dat-gan-4300-camera-ai-o-ha-noi-20260401235825954.htm")!)
@@ -141,7 +141,8 @@ struct Dashboard: View {
                         Text("Bấm Bắt đầu trước khi khóa máy. Bật Hoạt động trực tiếp trong Cài đặt để xem chỉ dẫn. Vị trí được cập nhật khi đang dẫn đường. Nhấn Dừng để kết thúc.")
                     }
                     Section("Apple Watch") {
-                        Toggle("Thông báo trước khi rẽ",isOn:$d.mirror)
+                        Toggle("Phản chiếu chỉ dẫn và cảnh báo",isOn:$d.mirror)
+                        Text("Mốc rẽ 500, 200 và 50 m · Vượt tốc độ · Camera trong 500 m · Đến đích").font(.footnote)
                         Text(d.notificationInfo).font(.footnote).task { await d.checkAlerts() }
                             .onChange(of:phase) { _,v in if v == .active { Task { await d.checkAlerts() } } }
                         Button("Mở cài đặt thông báo iPhone") {
@@ -156,7 +157,7 @@ struct Dashboard: View {
                         Button("Kiểm tra lại") { Task { await d.checkAlerts() } }
                         Text("Đeo và mở khóa Watch, bật phản chiếu Lộ Trình trong Watch → Thông báo rồi khóa iPhone. iOS chọn thiết bị hiển thị. Ứng dụng không xác nhận được Watch đã nhận.").font(.caption)
                     }
-                    Section("Lộ Trình 1.4.2 · iPhone") {
+                    Section("Lộ Trình 1.5 · iPhone") {
                         Text("Bản thử chỉ dùng phản chiếu thông báo của iOS. Không kèm ứng dụng watchOS.")
                     }
                 }.navigationTitle("Cảnh báo").toolbar { Button("Xong") { settings = false } }
@@ -175,6 +176,7 @@ struct Dashboard: View {
         .tint(dark ? .mint : ocean)
         .preferredColorScheme(dark ? .dark : .light)
         .onAppear { d.locate() }
+        .onChange(of:phase) { _,newPhase in d.inBackground = newPhase == .background }
         .onChange(of:d.active) { _, value in UIApplication.shared.isIdleTimerDisabled = value }
     }
     var searchPanel: some View {

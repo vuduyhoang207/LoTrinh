@@ -72,11 +72,19 @@ struct Place: Codable, Identifiable {
         }
         notificationInfo = info.joined(separator:" • ")
     }
-    func notifyTurn(_ message:String, test:Bool = false) {
+    private var rules = AlertRules()
+    private var alerts = [String]()
+    var inBackground = false { didSet { adjustGPS() } }
+    func adjustGPS() {
+        guard active else { return }
+        let meters = AlertRules.filter(background:inBackground,walking:walking,next:min(next,remaining),speed:fix?.speed ?? 0)
+        if gps.distanceFilter != meters { gps.distanceFilter = meters }
+    }
+    func notifyTurn(_ message:String, test:Bool = false, heading:String = "Lộ Trình", arrival:Bool = false) {
         guard mirror else { return }
         let center = UNUserNotificationCenter.current()
         let content = UNMutableNotificationContent()
-        content.title = test ? "Lộ Trình · Thử phản chiếu" : "Lộ Trình · Sắp chuyển hướng"
+        content.title = test ? "Lộ Trình · Thử phản chiếu" : heading
         content.body = message
         content.threadIdentifier = "guidance"
         content.sound = test || !muted ? .default : nil
@@ -92,11 +100,11 @@ struct Place: Codable, Identifiable {
                 return
             }
             if test { center.removeDeliveredNotifications(withIdentifiers:["demo"]) }
-            else if !active { return }
+            else if !active && !arrival { return }
             else { clearTurns(); previousTurnID = id }
             do {
                 try await center.add(req)
-                record(test ? "Đã hẹn sau 15 giây. Khóa iPhone ngay." : "iOS đã nhận yêu cầu báo rẽ.")
+                record(test ? "Đã hẹn sau 15 giây. Khóa iPhone ngay." : "iOS đã nhận yêu cầu thông báo.")
             } catch { record("Lỗi gửi · " + error.localizedDescription) }
             if test { await checkAlerts() }
         }
@@ -128,7 +136,7 @@ struct Place: Codable, Identifiable {
     private func refreshLive(start:Bool = false) {
         guard active else { return }
         let turn = misses > 0 ? "Đang kiểm tra lại tuyến" : instruction
-        guard start || turn != liveTurn || Date().timeIntervalSince(refreshed) >= 5 else { return }
+        guard start || turn != liveTurn || Date().timeIntervalSince(refreshed) >= (inBackground && next > 550 ? 12 : 5) else { return }
         refreshed = Date()
         liveTurn = turn
         func dist(_ d:Double) -> String { d < 1000 ? "\(Int(d)) m" : String(format:"%.1f km",d/1000) }
@@ -161,9 +169,9 @@ struct Place: Codable, Identifiable {
         pendingLimit = 0
         roadLimit = 0
     }
-    var lastPush = Date.distantPast
+
     var lastAlert = Date.distantPast
-    var announced = Set<Int>()
+
     @Published var limit = UserDefaults.standard.integer(forKey:"limit") {
         didSet { UserDefaults.standard.set(limit,forKey:"limit") }
     }
@@ -194,28 +202,39 @@ struct Place: Codable, Identifiable {
         pendingLimit = candidate
         let personal = limit > 0 && (roadLimit == 0 || limit < roadLimit)
         let threshold = personal ? limit : roadLimit
+        if !walking && mirror && rules.speed(speed,threshold:threshold,now:Date()) {
+            let source = personal ? "cá nhân" : "bản đồ"
+            alerts.append("⚠️ Giảm tốc · \(speed) km/h · Mức \(source) \(threshold) km/h")
+        }
         if !walking && threshold > 0 && speed > threshold {
             let title = personal ? "Vượt ngưỡng cá nhân" : "Vượt mức trên bản đồ"
             messages.append("\(title) \(threshold) km/h")
         }
 
         if !walking {
-            for cam in cameras.filter({ abs($0.lat-p.coordinate.latitude)<0.005 && abs($0.lon-p.coordinate.longitude)<0.005 }).sorted(by:{
-                MKMapPoint(p.coordinate).distance(to:MKMapPoint($0.point)) < MKMapPoint(p.coordinate).distance(to:MKMapPoint($1.point))
-            }) {
-                let dist = MKMapPoint(p.coordinate).distance(to:MKMapPoint(cam.point))
-
-                guard dist < 300 else { continue }
+            let point = MKMapPoint(p.coordinate)
+            var nearby = Set<Int>()
+            var nearest: (Camera,Double)?
+            for cam in cameras where abs(cam.lat-p.coordinate.latitude)<0.007 && abs(cam.lon-p.coordinate.longitude)<0.007 {
+                let dist = point.distance(to:MKMapPoint(cam.point))
+                if dist < 650 { nearby.insert(cam.id) }
+                guard dist <= 500 else { continue }
                 let dx = (cam.lon-p.coordinate.longitude)*cos(p.coordinate.latitude * .pi/180)
                 let bearing = atan2(dx,cam.lat-p.coordinate.latitude)
                 if p.course >= 0 && p.speed > 2 && cos(bearing-p.course * .pi/180) < 0.6 { continue }
+                if dist < (nearest?.1 ?? .infinity) { nearest = (cam,dist) }
+            }
+            rules.cameras.formIntersection(nearby)
+            if let (cam,dist) = nearest {
                 let title = cam.label ?? "Camera đã lưu"
-                messages.append("\(title) · \(Int(dist)) m")
-                if announced.insert(cam.id).inserted { say("Chú ý, " + title + " cách khoảng \(Int(dist)) mét") }
-                break
+                let line = "\(title) · \(Int(dist)) m"
+                messages.append(line)
+                if rules.camera(cam.id,meters:dist) {
+                    alerts.append("📷 " + line)
+                    say("Chú ý, " + title + " cách khoảng \(Int(dist)) mét")
+                }
             }
         }
-        announced = announced.filter { id in cameras.contains { $0.id == id && MKMapPoint(p.coordinate).distance(to:MKMapPoint($0.point)) < 500 } }
         warning = messages.joined(separator:" • ")
         if warning.hasPrefix("Vượt") && Date().timeIntervalSince(lastAlert)>25 && !speaker.isSpeaking {
             lastAlert = Date()
@@ -367,12 +386,14 @@ struct Place: Codable, Identifiable {
         try? audio.setCategory(.playback,mode:.voicePrompt,options:[.mixWithOthers])
         try? audio.setActive(true)
         speaker.usesApplicationAudioSession = true
+        rules.lastStep = -1
+        rules.lastBand = 501
         active = true
         warned = false
         misses = 0
         remaining = route.distance
         next = steps.first?.distance ?? remaining
-        gps.distanceFilter = 3
+        adjustGPS()
         camera = .userLocation(followsHeading:true, fallback:.automatic)
         refreshLive(start:true)
         say(instruction)
@@ -388,7 +409,8 @@ struct Place: Codable, Identifiable {
         clearLimit()
         spokenLimit = 0
         warning = ""
-        announced.removeAll()
+        rules = AlertRules()
+        alerts.removeAll()
         clearTurns()
         busy = false
         gps.distanceFilter = 5
@@ -430,11 +452,19 @@ struct Place: Codable, Identifiable {
             return
         }
         misses = 0
+        alerts.removeAll(keepingCapacity:true)
+        defer {
+            if active {
+                adjustGPS()
+                if !alerts.isEmpty { notifyTurn(alerts.joined(separator:"\n"),heading:"Lộ Trình · Dẫn đường") }
+            }
+        }
         if best <= 25 { checkSafety(p) } else { clearLimit(); warning = "" }
         let traveled = progress / max(total,1) * route.distance
         remaining = max(0,route.distance-traveled)
-        if remaining < 28 && point.distance(to:MKMapPoint(target.point)) < 55 {
+        if AlertRules.arrived(remaining,point.distance(to:MKMapPoint(target.point))) {
             stop()
+            notifyTurn(target.name,heading:"🏁 Đã đến gần điểm đích",arrival:true)
             notice = "Đã đến gần điểm đích."
             say(notice)
             return
@@ -446,10 +476,16 @@ struct Place: Codable, Identifiable {
             if end > traveled || index == list.count-1 {
                 if index > step { step = index; warned = false; say(instruction) }
                 next = max(0,end-traveled)
-                if !warned && next < (walking ? 35 : 160) && next > 0 && list.indices.contains(index+1) && !list[index+1].instructions.isEmpty {
-                    warned = true
-                    notifyTurn((next < 12 ? "Ngay phía trước · " : "Sau \(Int(next)) m · ") + list[index+1].instructions)
-                    say("Sau \(Int(next)) mét, " + list[index+1].instructions)
+                if best <= 25 && index == step && list.indices.contains(index+1) {
+                    let action = list[index+1].instructions
+                    if !action.isEmpty && list[index+1].distance > 0 && rules.turn(step:index,meters:next) {
+                        let range = next < 12 ? "Ngay phía trước" : "Sau \(Int(next)) m"
+                        alerts.insert(AlertRules.icon(action)+" "+range+" · "+action,at:0)
+                    }
+                    if !warned && next < (walking ? 35 : 160) && next > 0 && !action.isEmpty {
+                        warned = true
+                        say("Sau \(Int(next)) mét, " + action)
+                    }
                 }
                 break
             }
@@ -457,6 +493,50 @@ struct Place: Codable, Identifiable {
     }
 }
 
+
+// Alert rules shared with macOS regression tests.
+struct AlertRules {
+    var lastStep = -1
+    var lastBand = 501
+    var speeding = false
+    var lastSpeed = Date.distantPast
+    var cameras = Set<Int>()
+    mutating func turn(step:Int, meters:Double) -> Bool {
+        guard step >= lastStep, meters > 0, meters <= 500 else { return false }
+        if step > lastStep { lastStep = step; lastBand = 501 }
+        let band = meters <= 50 ? 50 : meters <= 200 ? 200 : 500
+        guard band < lastBand else { return false }
+        lastBand = band
+        return true
+    }
+    mutating func speed(_ value:Int, threshold:Int, now:Date) -> Bool {
+        guard threshold > 0 else { return false }
+        if value <= threshold-2 { speeding = false }
+        guard value > threshold, !speeding, now.timeIntervalSince(lastSpeed) >= 30 else { return false }
+        speeding = true
+        lastSpeed = now
+        return true
+    }
+    mutating func camera(_ id:Int, meters:Double) -> Bool {
+        meters <= 500 && cameras.insert(id).inserted
+    }
+    static func arrived(_ left:Double,_ direct:Double)->Bool { left < 28 && direct < 55 }
+    static func icon(_ text:String)->String {
+        let s = text.lowercased()
+        if s.contains("quay đầu") || s.contains("u-turn") { return "↩️" }
+        if s.contains("vòng xuyến") || s.contains("roundabout") || s.contains("vòng xoay") { return "🔄" }
+        if s.contains("trái") || s.contains("left") { return "⬅️" }
+        if s.contains("phải") || s.contains("right") { return "➡️" }
+        return "⬆️"
+    }
+    static func filter(background:Bool,walking:Bool,next:Double,speed:Double)->Double {
+        guard background else { return 3 }
+        if walking { return next > 80 ? 7 : 3 }
+        if next <= 80 { return 3 }
+        return next > 550 && speed > 8 ? 18 : 8
+    }
+}
+// End alert rules
 
 struct Segment {
     let instructions: String
@@ -484,7 +564,7 @@ struct Trip {
     struct Reply: Decodable {
         struct Body: Decodable {
             struct Leg: Decodable {
-                struct Turn: Decodable { let instruction:String; let length:Double }
+                struct Turn: Decodable { let instruction:String; let length:Double; let street_names:[String]? }
                 struct Summary: Decodable { let time, length:Double }
                 let shape:String
                 let maneuvers:[Turn]
@@ -532,7 +612,13 @@ struct Trip {
         distance = leg.summary.length*1000
         expectedTravelTime = leg.summary.time
         name = "Xe máy · Valhalla · © OpenStreetMap contributors"
-        steps = leg.maneuvers.map { Segment(instructions:$0.instruction,distance:$0.length*1000) }
+        steps = leg.maneuvers.map { turn in
+            var text = turn.instruction
+            if let street = turn.street_names?.first, !street.isEmpty, !text.localizedCaseInsensitiveContains(street) {
+                text += " · " + street
+            }
+            return Segment(instructions:text,distance:turn.length*1000)
+        }
     }
 }
 
