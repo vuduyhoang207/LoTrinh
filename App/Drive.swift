@@ -131,9 +131,16 @@ struct Place: Codable, Identifiable {
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers:["turn",previousTurnID ?? "turn"])
         previousTurnID = nil
     }
+    var offlineDestination: Place?
     func loadOffline() {
+        let destination = offlineDestination
+        offlineDestination = nil
         stop()
-        if !offline || streets != nil { return }
+        guard offline else { return }
+        if streets != nil {
+            if let destination { plan(destination) }
+            return
+        }
         busy = true
         pending = Task {
             let result = await Task.detached { () -> Streets? in
@@ -144,6 +151,7 @@ struct Place: Codable, Identifiable {
             streets = result
             busy = false
             if result == nil { offline = false; notice = "Không mở được bản đồ." }
+            else if let destination { plan(destination) }
         }
     }
     let gps = CLLocationManager()

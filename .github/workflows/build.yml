@@ -80,6 +80,8 @@ jobs:
           done
           codesign --force --sign - --timestamp=none "$app"
           codesign --verify --strict "$app"
+          test ! -e "$app/LocalNavigation.plist"
+          test "$(plutil -extract CFBundleVersion raw "$app/Info.plist")" = 22
           set -x
           plutil -p "$app/Info.plist" | grep LoTrinh.CarScene
           zip -qry LoTrinh.ipa Payload

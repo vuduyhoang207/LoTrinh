@@ -11,7 +11,15 @@ import CoreLocation
         kSecAttrAccount as String:"iOS"
     ]
     static var loaded: String?
+    static let embedded: String? = {
+        guard let url = Bundle.main.url(forResource:"LocalNavigation",withExtension:"plist"),
+              let data = try? Data(contentsOf:url),
+              let config = try? PropertyListDecoder().decode([String:String].self,from:data),
+              let key = config["iOSKey"], !key.isEmpty else { return nil }
+        return key
+    }()
     static func read() -> String {
+        if let embedded { return embedded }
         var q = query
         q[kSecReturnData as String] = true
         var result: CFTypeRef?
@@ -46,6 +54,14 @@ struct GoogleCredentials: View {
     }
     var body: some View {
         VStack(alignment:.leading,spacing:12) {
+            if GoogleKey.embedded != nil {
+                Label("Đã tích hợp khóa iOS",systemImage:"checkmark.shield.fill").font(.headline)
+                Text("Mã ứng dụng sau khi ký").font(.caption)
+                Text(Bundle.main.bundleIdentifier ?? "").font(.footnote.monospaced()).textSelection(.enabled)
+                if Bundle.main.bundleIdentifier != "vn.example.LoTrinh" {
+                    Text("Mã này khác bản gốc. Cần cập nhật giới hạn iOS trong Google Cloud trước khi dùng Google.").font(.footnote)
+                }
+            } else {
             Label(hasKey ? "Đã lưu khóa iOS" : "Cần khóa Google Maps Platform",systemImage:"key.fill").font(.headline)
             Text("Bật Navigation SDK for iOS và Maps SDK for iOS trên dự án có thanh toán. Giới hạn khóa theo mã ứng dụng sau khi ký.").font(.footnote)
             Text(Bundle.main.bundleIdentifier ?? "").textSelection(.enabled).font(.system(.footnote, design:.monospaced))
@@ -57,6 +73,7 @@ struct GoogleCredentials: View {
                 if hasKey { Button("Xóa khóa",role:.destructive) { change("") } }
             }.buttonStyle(.bordered)
             if !feedback.isEmpty { Text(feedback).font(.footnote) }
+            }
         }
     }
 }
@@ -124,7 +141,7 @@ struct GoogleCredentials: View {
                 switch status {
                 case .networkError: self.fail("Mất kết nối mạng. Kiểm tra mạng hoặc quay lại dùng bản đồ ngoại tuyến.")
                 case .noRouteFound: self.fail("Không tìm thấy tuyến phù hợp. Thử đổi đích hoặc phương tiện.")
-                case _ where status.rawValue == 5: self.fail("Google từ chối khóa. Hãy kiểm tra mã ứng dụng sau khi ký và quyền Navigation SDK for iOS.")
+                case _ where status.rawValue == 5: self.fail("Google từ chối yêu cầu. Kiểm tra trạng thái thanh toán và mã ứng dụng sau khi ký, hoặc dùng tuyến ngoại tuyến.")
                 case .quotaExceeded: self.fail("Đã hết hạn mức Google Navigation.")
                 case .locationUnavailable: self.fail("Chưa xác định được vị trí GPS.")
                 case .travelModeUnsupported: self.fail("Google chưa hỗ trợ phương tiện này trong khu vực.")
@@ -215,11 +232,21 @@ struct GoogleTripView: View {
                         Label("Chọn tuyến trong Lộ Trình",systemImage:"map.fill").font(.title2.bold())
                         Text("Google sẽ nhận vị trí và điểm đến để tính tuyến. Dịch vụ cần mạng và có thể tính phí theo dự án Google Cloud.")
                         if session.phase == .failed { Text(session.message).foregroundStyle(.orange) }
+                        if GoogleKey.embedded != nil {
+                            GoogleCredentials()
+                        } else {
                         DisclosureGroup("Thiết lập khóa Google",isExpanded:$settings) {
                             GoogleCredentials().padding(.top)
                         }
+                        }
                         Button("Tìm tuyến Google") { session.request(destination,mode:mode,drive:d) }
                             .buttonStyle(.borderedProminent).controlSize(.large)
+                        Button("Dùng tuyến ngoại tuyến miễn phí") {
+                            session.close()
+                            d.offlineDestination = destination
+                            d.offline = true
+                            dismiss()
+                        }.buttonStyle(.bordered).disabled(d.active || d.monitor)
                     }.padding()
                 }
             case .loading:
