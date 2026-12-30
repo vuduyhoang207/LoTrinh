@@ -8,6 +8,15 @@ final class Streets: @unchecked Sendable {
         let coords:[Point]
         let turns:[(String,Double)]
         let meters:Double
+        let duration:Double
+        let segments:[Int]
+        let lengths:[Double]
+        let via:String
+        func overlap(with edges:Set<Int>) -> Double {
+            var shared = 0.0
+            for i in segments.indices where edges.contains(segments[i]) { shared += lengths[i] }
+            return shared/max(1,meters)
+        }
     }
     let storage:NSData, ptr:UnsafePointer<UInt32>, count:Int, edgeBase:Int, samples:Int
     let names:[String], normalized:[String]
@@ -70,8 +79,28 @@ final class Streets: @unchecked Sendable {
         }
         return found.sorted { $0.value.0 < $1.value.0 }.prefix(30).map { (names[$0.key],$0.value.1) }
     }
-    func path(_ start:Point,_ end:Point,_ mode:Int)->PathData? {
-        let time = TrafficClock(), traffic = Traffic.shared
+    func options(_ start:Point,_ end:Point,_ mode:Int, alternatives:Bool = true)->[PathData] {
+        let time = TrafficClock()
+        guard let primary = path(start,end,mode,time:time) else { return [] }
+        var routes = [primary]
+        guard alternatives, primary.meters > 250, !Task.isCancelled else { return routes }
+        var used = Set(primary.segments)
+        var accepted = [used]
+        // Penalize only previously traversed directed edges. All legal restrictions still apply.
+        for factor in [1.55,2.35] {
+            if Task.isCancelled { return [] }
+            guard let other = path(start,end,mode,penalty:factor,used:used,time:time),
+                  other.meters <= primary.meters*1.55, other.duration <= primary.duration*1.7,
+                  accepted.allSatisfy({other.overlap(with:$0) < 0.88}) else { continue }
+            routes.append(other)
+            accepted.append(Set(other.segments))
+            used.formUnion(other.segments)
+        }
+        return routes
+    }
+    func path(_ start:Point,_ end:Point,_ mode:Int,penalty:Double = 1,used:Set<Int> = [],time:TrafficClock = TrafficClock())->PathData? {
+        guard (0...2).contains(mode), !Task.isCancelled else { return nil }
+        let traffic = Traffic.shared
         let bit=1<<mode
         func snap(_ p:Point,_ source:Bool)->Int? {
             var best=180.0
@@ -117,24 +146,27 @@ final class Streets: @unchecked Sendable {
                 let there=point(v)
                 let kind=(flags>>6)&3
                 let weight=mode==1 ? 1.0 : (kind==0 ? 1.6 : kind==1 ? 1.15 : 1.0)
-                let candidate=cost[u]+Float(distance(here,there)*weight)
+                let candidate=cost[u]+Float(distance(here,there)*weight*(used.contains(e) ? penalty : 1))
                 if candidate>=cost[v] { continue }
                 cost[v]=candidate
                 previous[v]=Int32(u)
-                heap.append((Double(candidate)+distance(there,goal)*1.12,v))
+                heap.append((Double(candidate)+distance(there,goal),v))
                 i=heap.count-1
                 while i>0 && heap[(i-1)/2].0>heap[i].0 {
                     heap.swapAt(i,(i-1)/2); i=(i-1)/2
                 }
             }
         }
-        var nodes=[b],roads=[Int]()
+        var nodes=[b],roads=[Int](),edgeIDs=[Int]()
         while let u=nodes.last,u != a {
             let v=Int(previous[u])
             guard v>=0,let edge=edges(v).first(where:{ dest($0)==u && meta($0) & (bit<<3) != 0 }) else { return nil }
-            nodes.append(v);roads.append(meta(edge)>>8)
+            nodes.append(v);roads.append(meta(edge)>>8);edgeIDs.append(edge)
         }
         let coords=nodes.reversed().map { point($0) }
+        let segments = Array(edgeIDs.reversed())
+        var durations = 0.0, lengths = [Double](), named = [String:Double]()
+        let rates:[Double] = mode == 1 ? [4.7,4.7,4.7] : mode == 2 ? [18,28,37] : [17,32,50]
         var turns = [(String,Double)]()
         var prev = 0.0, total = 0.0, last = ""
         for (i,r) in roads.reversed().enumerated() {
@@ -144,13 +176,18 @@ final class Streets: @unchecked Sendable {
             let label = names[r]
             let meters = distance(p,q)
             total += meters
+            lengths.append(meters)
+            let level = min(2,(meta(segments[i])>>6)&3)
+            durations += meters*3.6/rates[level]
+            if !label.isEmpty { named[label,default:0] += meters }
             if i == 0 || abs(diff)>0.80 || (!label.isEmpty && label != last) {
                 let text = i == 0 || abs(diff)<0.55 ? "Đi tiếp" : (abs(diff)>2.65 ? "Quay đầu" : (diff>0 ? "Rẽ phải" : "Rẽ trái"))
                 turns.append((text+(label.isEmpty ? "" : " · "+label),meters))
             } else { turns[turns.count-1].1 += meters }
             last = label; prev = angle
         }
-        return PathData(coords:coords,turns:turns,meters:total)
+        let via = named.max(by:{$0.value < $1.value})?.key ?? ""
+        return PathData(coords:coords,turns:turns,meters:total,duration:durations,segments:segments,lengths:lengths,via:via)
     }
 }
 

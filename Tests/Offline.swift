@@ -36,3 +36,15 @@ for row in traffic17.turns.values.flatMap({$0}) where row[3] == 0 && testTime.ac
 }
 precondition(traffic17.blocked(1403113,1403129,1403106,1,testTime))
 precondition(!traffic17.blocked(1403113,1403129,1403106,4,testTime))
+
+let choices = graph.options(center,pt(21.005,105.818),0)
+precondition((2...3).contains(choices.count),"Expected distinct alternatives in Hanoi")
+for (index, route) in choices.enumerated() {
+    precondition(route.duration > 0 && route.coords.count == route.segments.count + 1)
+    precondition(abs(route.lengths.reduce(0,+) - route.meters) < 0.1)
+    for prior in choices.prefix(index) { precondition(route.overlap(with:Set(prior.segments)) < 0.88) }
+    for edge in route.segments { precondition(graph.meta(edge) & 8 != 0) }
+}
+let reroute = graph.options(center,pt(21.005,105.818),0,alternatives:false)
+precondition(reroute.count == 1 && reroute[0].segments == choices[0].segments)
+print("Offline alternatives and rerouting OK",choices.count)

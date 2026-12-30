@@ -43,7 +43,7 @@ struct Place: Codable, Identifiable {
         }
     }
     @Published var streets:Streets?
-    @Published var offline = false
+    @Published var offline = true
     @Published var notificationInfo = "Đang kiểm tra quyền…"
     @Published var lastAlertResult = UserDefaults.standard.string(forKey:"lastAlertResult") ?? ""
     @Published var mirror = UserDefaults.standard.bool(forKey:"mirror") {
@@ -444,10 +444,11 @@ struct Place: Codable, Identifiable {
                 if offline {
                     guard let streets else { throw URLError(.resourceUnavailable) }
                     let vehicle = mode
-                    let worker = Task.detached { streets.path(start.coordinate,p.point,vehicle) }
-                    let path = await withTaskCancellationHandler(operation:{ await worker.value },onCancel:{worker.cancel()})
-                    guard let path else { throw URLError(.resourceUnavailable) }
-                    result = [Trip(path,vehicle)]
+                    let alternatives = !active
+                    let worker = Task.detached { streets.options(start.coordinate,p.point,vehicle,alternatives:alternatives) }
+                    let paths = await withTaskCancellationHandler(operation:{ await worker.value },onCancel:{worker.cancel()})
+                    guard !Task.isCancelled else { return }
+                    result = paths.map { Trip($0,vehicle) }
                 } else if mode == 2 {
                     result = [try await Trip(from:start.coordinate,to:p.point)]
                 } else {
@@ -674,9 +675,9 @@ struct Trip {
     let polyline: MKPolyline
     let steps: [Segment]
     init(_ path:Streets.PathData,_ mode:Int) {
-        name = "Ngoại tuyến · Kiểm tra biển cấm rẽ và đường hạn chế"
+        name = path.via.isEmpty ? "Ngoại tuyến · Thời gian ước tính" : "Qua " + path.via
         distance = path.meters
-        expectedTravelTime = path.meters / [8.0,1.3,7.0][mode]
+        expectedTravelTime = path.duration
         polyline = MKPolyline(coordinates:path.coords,count:path.coords.count)
         steps = path.turns.map { Segment(instructions:$0.0,distance:$0.1) }
     }

@@ -10,7 +10,6 @@ import AVFoundation
 struct Dashboard: View {
     @Environment(\.scenePhase) private var phase
     @StateObject private var d = Drive.shared
-    @State private var googleDestination: Place?
     @State private var query = ""
     @State private var importing = false
     @State private var report = ""
@@ -100,9 +99,6 @@ struct Dashboard: View {
         .sheet(isPresented:$settings) {
             NavigationStack {
                 Form {
-                    Section("Google Navigation") {
-                        GoogleCredentials()
-                    }
                     Section("Bản đồ Việt Nam") {
                         Toggle("Dùng ngoại tuyến",isOn:$d.offline)
                         Text("Dữ liệu OSM Việt Nam, không cần mạng. Nhập vĩ độ,kinh độ để đến điểm ở xa. Tìm tên đường hoặc chạm bản đồ. Tuyến thử nghiệm chưa xét đủ biển cấm rẽ và hạn chế theo giờ.")
@@ -182,9 +178,6 @@ struct Dashboard: View {
                 }.navigationTitle("Cảnh báo").toolbar { Button("Xong") { settings = false } }
             }
         }
-        .fullScreenCover(item:$googleDestination) { place in
-            GoogleTripView(d:d, destination:place, mode:d.mode)
-        }
         .sheet(isPresented:$details) {
             NavigationStack {
                 List(Array(d.steps.enumerated()),id: \.offset) { pair in
@@ -197,7 +190,7 @@ struct Dashboard: View {
         }
         .tint(dark ? .mint : ocean)
         .preferredColorScheme(dark ? .dark : .light)
-        .onAppear { d.locate(); d.refreshTraffic() }
+        .onAppear { d.locate(); if d.offline && d.streets == nil && !d.busy { d.loadOffline() }; d.refreshTraffic() }
         .onChange(of:phase) { _,newPhase in d.inBackground = newPhase == .background; if newPhase == .active { d.refreshTraffic() } }
         .onChange(of:d.active || d.monitor) { _, value in UIApplication.shared.isIdleTimerDisabled = value }
     }
@@ -268,31 +261,44 @@ struct Dashboard: View {
                 Text("Đi bộ").tag(1)
             }.pickerStyle(.segmented).onChange(of:d.mode) { _,_ in d.plan(p) }
             HStack {
-                Button {
-                    googleDestination = p
-                } label: {
-                    Label("Chọn tuyến Google",systemImage:"point.topleft.down.to.point.bottomright.curvepath")
-                }.disabled(d.offline)
+                if d.offline {
+                    Label("Ngoại tuyến · Không cần API",systemImage:"map.fill").font(.caption.bold())
+                } else {
+                    Button {
+                        d.offlineDestination = p
+                        d.offline = true
+                    } label: { Label("Tính tuyến ngoại tuyến",systemImage:"map.fill") }
+                }
                 Spacer()
                 Button { d.pin(p) } label: {
                     Image(systemName:d.saved.contains(where:{$0.id == p.id}) ? "star.fill" : "star")
                 }.accessibilityLabel("Lưu hoặc bỏ lưu điểm đến")
             }.buttonStyle(.bordered)
-            if d.offline { Text("Bật trực tuyến để dùng Google.").font(.caption) }
             if d.mode == 2 && !d.offline { Text("Gửi vị trí và đích tới Valhalla (OSM). Kiểm tra biển cấm xe máy trước khi đi.").font(.caption) }
             if let r = d.route {
                 ScrollView(.horizontal,showsIndicators:false) {
                     HStack {
                         ForEach(d.routes.indices,id: \.self) { i in
                             let item = d.routes[i]
-                            Button("\(Int(ceil(item.expectedTravelTime/60))) phút · \(distance(item.distance))") {
+                            Button {
                                 d.choice = i
                                 d.camera = .rect(item.polyline.boundingMapRect)
-                            }.buttonStyle(.bordered).tint(i == d.choice ? ocean : Color.gray)
+                            } label: {
+                                VStack(alignment:.leading,spacing:4) {
+                                    HStack {
+                                        Image(systemName:i == d.choice ? "checkmark.circle.fill" : "circle")
+                                        Text(i == 0 ? "Đề xuất" : "Tuyến \(i+1)")
+                                    }.font(.caption.bold())
+                                    Text("\(max(1,Int(ceil(item.expectedTravelTime/60)))) phút · \(distance(item.distance))")
+                                        .font(.subheadline.bold()).monospacedDigit()
+                                }.padding(10).foregroundStyle(i == d.choice ? Color.white : Color.primary)
+                                    .background(i == d.choice ? ocean : Color.secondary.opacity(0.12),in:RoundedRectangle(cornerRadius:14))
+                            }.buttonStyle(.plain).accessibilityAddTraits(i == d.choice ? .isSelected : [])
                         }
                     }
                 }
-                Text(r.name).font(.caption)
+                Text(r.name).font(.caption).lineLimit(1)
+                if d.offline { Text("Ước tính không xét ùn tắc. Tuân thủ biển báo thực tế.").font(.caption2).foregroundStyle(.secondary) }
                 HStack {
                     Button("Các chặng") { details = true }
                     Spacer()
@@ -342,11 +348,15 @@ struct StreetCanvas:View {
     let streets:Streets
     @State private var center:CLLocationCoordinate2D?
     @State private var scale = 2.0
+    @State private var showAll = true
     @GestureState private var offset:CGSize = .zero
     var body:some View {
         let focus = center ?? d.fix?.coordinate ?? .init(latitude:21.025,longitude:105.81)
         let origin = CLLocationCoordinate2D(latitude:focus.latitude+offset.height*scale/110700,longitude:focus.longitude-offset.width*scale/104000)
         GeometryReader { geo in
+            if showAll && !d.active && !d.monitor && d.route != nil {
+                RouteOverview(d:d) { showAll = false; center = d.fix?.coordinate }
+            } else {
             Canvas { context,size in
                 func xy(_ c:CLLocationCoordinate2D)->CGPoint {
                     CGPoint(x:size.width/2+(c.longitude-origin.longitude)*104000/scale,y:size.height/2-(c.latitude-origin.latitude)*110700/scale)
@@ -417,9 +427,17 @@ struct StreetCanvas:View {
                 }.font(.title2).padding().background(.regularMaterial,in:Capsule()).padding(8)
             }
             .overlay(alignment:.bottomLeading) { Text("Việt Nam · © OpenStreetMap contributors").font(.caption2).padding(4).background(.regularMaterial) }
-            .onChange(of:d.target?.id) { _,_ in if !d.active { center = d.target?.point } }
-            .onChange(of:d.active || d.monitor) { _,_ in center = nil }
+            .overlay(alignment:.topLeading) {
+                if !d.active && d.route != nil {
+                    Button("Toàn tuyến") { showAll = true }.buttonStyle(.borderedProminent).padding(8)
+                }
+            }
+            }
         }
+            .onChange(of:d.routes.count) { _,count in if count > 0 { showAll = true } }
+            .onChange(of:d.choice) { _,_ in showAll = true }
+            .onChange(of:d.target?.id) { _,_ in if !d.active { center = d.target?.point } }
+            .onChange(of:d.active || d.monitor) { _,_ in center = nil; scale = 2.0 }
     }
 }
 
@@ -543,5 +561,56 @@ private struct CarMap: View {
                     .lineLimit(2).font(.headline)
             }.padding(10).background(.regularMaterial,in:RoundedRectangle(cornerRadius:16)).padding()
         }
+    }
+}
+
+private struct RouteOverview: View {
+    @ObservedObject var d: Drive
+    let detail: () -> Void
+    var body: some View {
+        Canvas { ctx,size in
+            let rect = d.routes.reduce(MKMapRect.null) { $0.union($1.polyline.boundingMapRect) }
+            guard !rect.isNull else { return }
+            let scale = min(max(1,size.width-64)/max(rect.width,1),max(1,size.height-98)/max(rect.height,1))
+            func screen(_ p: MKMapPoint) -> CGPoint {
+                CGPoint(x:size.width/2+(p.x-rect.midX)*scale,y:size.height/2+6+(p.y-rect.midY)*scale)
+            }
+            ctx.fill(Path(CGRect(origin:.zero,size:size)),with:.color(Color(uiColor:.secondarySystemBackground)))
+            var grid = Path()
+            for x in stride(from:0.0,to:Double(size.width),by:32) {
+                grid.move(to:CGPoint(x:x,y:0));grid.addLine(to:CGPoint(x:x,y:size.height))
+            }
+            for y in stride(from:0.0,to:Double(size.height),by:32) {
+                grid.move(to:CGPoint(x:0,y:y));grid.addLine(to:CGPoint(x:size.width,y:y))
+            }
+            ctx.stroke(grid,with:.color(.secondary.opacity(0.12)),lineWidth:0.6)
+            for i in d.routes.indices.filter({$0 != d.choice}) + [d.choice] where d.routes.indices.contains(i) {
+                let line = d.routes[i].polyline
+                guard line.pointCount>1 else { continue }
+                var path = Path()
+                for j in 0..<line.pointCount {
+                    let p = screen(line.points()[j])
+                    if j == 0 { path.move(to:p) } else { path.addLine(to:p) }
+                }
+                let chosen = i == d.choice
+                ctx.stroke(path,with:.color(.white),style:StrokeStyle(lineWidth:chosen ? 10 : 7,lineCap:.round,lineJoin:.round))
+                ctx.stroke(path,with:.color(chosen ? Color(red:0.0,green:0.52,blue:0.48) : .gray),style:StrokeStyle(lineWidth:chosen ? 7 : 4,lineCap:.round,lineJoin:.round))
+                if chosen {
+                    for j in [0,line.pointCount-1] {
+                        let point = screen(line.points()[j])
+                        let pin = Path(ellipseIn:CGRect(x:point.x-9,y:point.y-9,width:18,height:18))
+                        ctx.fill(pin,with:.color(j == 0 ? .blue : .red))
+                        ctx.stroke(pin,with:.color(.white),lineWidth:3)
+                    }
+                }
+            }
+        }
+        .overlay(alignment:.topLeading) {
+            Text("Sơ đồ tuyến · \(d.routes.count) lựa chọn").font(.caption.bold()).padding(10).background(.regularMaterial,in:Capsule()).padding(6)
+        }
+        .overlay(alignment:.bottomTrailing) {
+            Button("Xem đường phố",action:detail).buttonStyle(.borderedProminent).padding(6)
+        }
+        .overlay(alignment:.bottomLeading) { Text("© OpenStreetMap contributors").font(.caption2).padding(6) }
     }
 }
